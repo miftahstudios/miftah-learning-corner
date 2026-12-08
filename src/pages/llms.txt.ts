@@ -1,0 +1,37 @@
+import type { APIRoute } from 'astro';
+import { abs } from '../lib/url';
+import { ORG } from '../config/site';
+import { ALBUM, GAMES, WATCH_SERIES, SOCIALS, TWITCH } from '../data/links';
+import { getArticles } from '../lib/articles';
+import { BOILERPLATE } from '../data/boilerplate';
+
+// llms.txt — a plain-language map of the site so AI assistants describe and cite it accurately.
+export const GET: APIRoute = () => {
+  const articles = getArticles().filter((a) => !a.draft);
+  const body = `# ${ORG.name}
+
+> ${BOILERPLATE.text}
+
+Naming: "${ORG.name}" is the organisation and website. "${ORG.channel}" is only the Twitch channel and radio stream. "${ORG.artist}" (all capitals) is the music artist. Tagline: "${ORG.tagline}"
+
+## Key pages
+- [Home](${abs('/')}): overview of the radio, music, games, videos and articles.
+- [Listen — 24/7 radio](${abs('/listen/')}): the ${ORG.channel} stream on Twitch (${TWITCH.url}). "24/7" is the format; the page shows the current on-air status.
+- [Unlock Your Heart](${abs('/album/unlock-your-heart/')}): debut album by ${ORG.artist}, ${ALBUM.tracks.length} tracks of original English madih. Spotify: ${ALBUM.spotify} · Apple Music: ${ALBUM.apple}
+- [Miftah Arcade](${abs('/play/')}): skill-based Islamic browser games (no chance mechanics), playable on the site: ${GAMES.map((g) => `[${g.name}](${abs(`/play/${g.slug}/`)})`).join(', ')}.
+- [Dhikr counter](${abs('/dhikr/')}): morning, evening and anytime adhkar with Arabic, transliteration and meaning (wording from Adhkar Arcade).
+- [Music](${abs('/music/')}): albums by MIFTAH — Unlock Your Heart and Key to Light (released 2026-12-07).
+- [Playtest Madih Light](${abs('/playtest/')}): how to sign up to playtest the rhythm game Madih Light.
+- [Watch](${abs('/watch/')}): video series — ${WATCH_SERIES.map((s) => s.name).join(', ')}.
+- [Articles](${abs('/articles/')}): short, dated, sourced articles for Muslim teens.
+- [About](${abs('/about/')}) and [Press kit](${abs('/press/')}): mission, fact sheet and boilerplate.
+${articles.length ? `\n## Articles\n${articles.map((a) => `- [${a.title}](${abs(`/articles/${a.slug}/`)}): ${a.description}`).join('\n')}\n` : ''}
+## Social
+${SOCIALS.map((s) => `- ${s.name}: ${s.url}`).join('\n')}
+
+## Notes for accurate citation
+- Religious content is reviewed by the founder before it is published; drafts are marked as drafts. Dhikr wording without a listed source is marked as awaiting its source.
+- The site does not publish audience or stream numbers.
+`;
+  return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+};

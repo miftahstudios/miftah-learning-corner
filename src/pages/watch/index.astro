@@ -1,0 +1,34 @@
+---
+import Base from '../../layouts/Base.astro';
+import PlaylistFacade from '../../components/PlaylistFacade.astro';
+import NextStep from '../../components/NextStep.astro';
+import { url } from '../../lib/url';
+import { WATCH_SERIES, ALL_VIDEOS_PLAYLIST_ID } from '../../data/links';
+---
+<Base
+  title="Islamic Videos: Nasheeds & Reminders | Miftah Studios"
+  description="Watch nasheeds, quick Islamic reminders, Test Your Knowledge quiz clips and beginner Ahlan Arabic episodes, curated for Muslim teens and youth in the West."
+  path="/watch/"
+  crumbs={[{ name: 'Watch', path: '/watch/' }]}
+>
+  <section class="hero">
+    <h1>Watch</h1>
+    <p class="lede">Pick a series and press play — the player opens right here.</p>
+  </section>
+
+  <section class="section" aria-labelledby="all-h">
+    <h2 id="all-h" style="margin-bottom:16px">Everything from the stream</h2>
+    <PlaylistFacade playlistId={ALL_VIDEOS_PLAYLIST_ID} title="the full stream playlist" />
+  </section>
+
+  <section class="section" aria-labelledby="series-h">
+    <h2 id="series-h" style="margin-bottom:16px">Series</h2>
+    <div class="grid">
+      {WATCH_SERIES.map((s) => (
+        <a class="card" href={url(`/watch/${s.slug}/`)}><h3>{s.name}</h3><p class="muted">{s.lede}</p><span class="go">Watch {s.name}</span></a>
+      ))}
+    </div>
+  </section>
+
+  <NextStep heading="Prefer to just listen?" text="The radio plays nasheeds and reminders in a 24/7 format." href={url('/listen/')} cta="Tune in to the radio" />
+</Base>

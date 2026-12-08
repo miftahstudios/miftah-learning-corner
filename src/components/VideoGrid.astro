@@ -1,0 +1,113 @@
+---
+// One series of videos: a player at the top, a search box and a tap-to-play grid.
+// Every video is in the HTML (searchable, crawlable, works without JS as a link to YouTube).
+// The YouTube player (youtube-nocookie) only loads when a video is tapped.
+interface Video { id: string; title: string; sub?: string }
+interface Props { videos: Video[]; name: string; pageSize?: number }
+const { videos, name, pageSize = 24 } = Astro.props;
+const first = videos[0];
+---
+<div class="vg" data-page={pageSize}>
+  <div class="facade vg-player" data-name={name}>
+    {first && <img src={`https://i.ytimg.com/vi/${first.id}/hqdefault.jpg`} alt="" width="480" height="360" loading="lazy" decoding="async" />}
+    <div>
+      <button type="button" class="btn btn-gold" data-play={first?.id} data-title={first?.title}>Play {name}</button>
+      <p class="small muted" style="margin-top:10px;position:relative">Or tap any video below. The player loads from YouTube when you tap.</p>
+    </div>
+  </div>
+  <p class="vg-now small muted" aria-live="polite"></p>
+
+  <div class="vg-search">
+    <label for={`q-${name}`} class="small">Search {name}</label>
+    <input id={`q-${name}`} type="search" placeholder="Type a title, in English or Arabic" autocomplete="off" />
+  </div>
+
+  <ul class="vg-list" role="list">
+    {videos.map((v, i) => (
+      <li hidden={i >= pageSize} data-q={`${v.title} ${v.sub ?? ''}`.toLowerCase()}>
+        <a class="vg-item" href={`https://www.youtube.com/watch?v=${v.id}`} data-play={v.id} data-title={v.title}>
+          <img src={`https://i.ytimg.com/vi/${v.id}/mqdefault.jpg`} alt="" width="320" height="180" loading="lazy" decoding="async" />
+          <span class="vg-title" dir="auto">{v.title}</span>
+          {v.sub && <span class="vg-sub small muted" dir="auto">{v.sub}</span>}
+        </a>
+      </li>
+    ))}
+  </ul>
+  <p class="vg-empty muted" hidden>No videos match that search. Try a shorter word.</p>
+  <button type="button" class="btn vg-more" hidden={videos.length <= pageSize}>Show more</button>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.vg').forEach((root) => {
+    const page = Number(root.dataset.page) || 24;
+    const player = root.querySelector<HTMLElement>('.vg-player')!;
+    const now = root.querySelector<HTMLElement>('.vg-now')!;
+    const items = [...root.querySelectorAll<HTMLLIElement>('.vg-list li')];
+    const more = root.querySelector<HTMLButtonElement>('.vg-more')!;
+    const empty = root.querySelector<HTMLElement>('.vg-empty')!;
+    const input = root.querySelector<HTMLInputElement>('input[type=search]')!;
+    let shown = page;
+
+    const play = (id: string, title: string) => {
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0`;
+      f.title = `${title} — YouTube video`;
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.setAttribute('allowfullscreen', '');
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      player.replaceChildren(f);
+      now.textContent = `Now playing: ${title}`;
+      player.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+      f.focus();
+    };
+
+    root.addEventListener('click', (e) => {
+      const el = (e.target as HTMLElement).closest<HTMLElement>('[data-play]');
+      if (!el || !el.dataset.play) return;
+      e.preventDefault();
+      play(el.dataset.play, el.dataset.title || '');
+    });
+
+    const render = () => {
+      const q = input.value.trim().toLowerCase();
+      let visible = 0;
+      let matches = 0;
+      for (const li of items) {
+        const hit = !q || (li.dataset.q || '').includes(q);
+        if (hit) matches++;
+        const show = hit && (q ? true : visible < shown);
+        li.hidden = !show;
+        if (show) visible++;
+      }
+      empty.hidden = matches > 0;
+      more.hidden = !!q || shown >= items.length;
+    };
+
+    more.addEventListener('click', () => { shown += page * 2; render(); });
+    input.addEventListener('input', render);
+  });
+</script>
+
+<style>
+  .vg-player { scroll-margin-top: 80px; }
+  .vg-player > div { position: relative; background: rgba(6, 20, 14, 0.82); padding: 16px 18px; border-radius: 14px; max-width: 420px; }
+  .vg-now { min-height: 1.4em; margin: 8px 0 0; }
+  .vg-search { display: grid; gap: 6px; margin: 20px 0 16px; max-width: 520px; }
+  .vg-search input {
+    min-height: 48px; padding: 10px 14px; border-radius: 12px; font: inherit; color: var(--text);
+    background: var(--surface); border: 1px solid var(--line-strong);
+  }
+  .vg-search input:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .vg-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr)); }
+  .vg-item { display: flex; flex-direction: column; gap: 6px; height: 100%; color: var(--text); text-decoration: none; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; padding-bottom: 12px; }
+  .vg-item:hover, .vg-item:focus-visible { border-color: var(--gold); }
+  .vg-item img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: var(--bg); }
+  .vg-title { padding: 0 12px; font-weight: 600; line-height: 1.35; }
+  .vg-sub { padding: 0 12px; }
+  .vg-more { margin-top: 18px; }
+  @media (max-width: 599px) {
+    .vg-list { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .vg-title { padding: 0 10px; font-size: 0.9rem; }
+    .vg-sub { padding: 0 10px; }
+  }
+</style>

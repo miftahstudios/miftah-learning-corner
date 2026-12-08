@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import StreamStatus from '../components/StreamStatus.astro';
+import TwitchFacade from '../components/TwitchFacade.astro';
+import NextStep from '../components/NextStep.astro';
+import { url } from '../lib/url';
+import { TWITCH, ALBUM } from '../data/links';
+---
+<Base
+  title="Islamic Youth Radio 24/7 on Twitch | Miftah Studios"
+  description="Listen to Miftah Learning Corner, a 24/7-format Islamic youth radio on Twitch with nasheeds and short reminders. Honest live status, one tap in."
+  path="/listen/"
+  crumbs={[{ name: 'Listen', path: '/listen/' }]}
+>
+  <section class="hero">
+    <StreamStatus />
+    <h1 style="margin-top:16px">Miftah Learning Corner radio</h1>
+    <p class="lede">Nasheeds and reminders on Twitch. "24/7" is the format — the status above tells you whether it’s on air right now.</p>
+  </section>
+
+  <section class="section" aria-label="Stream player">
+    <TwitchFacade />
+    <div class="btn-row" style="margin-top:16px">
+      <a class="btn btn-gold" href={TWITCH.url}>Follow on Twitch</a>
+      <a class="btn" href={url('/album/unlock-your-heart/')}>Off air? Play the album</a>
+    </div>
+  </section>
+
+  <section class="section grid">
+    <div class="card"><h2>What you’ll hear</h2><p class="muted" style="margin-top:8px">Nasheeds in English, Arabic and more, plus short Islamic reminders, curated for Muslim teens and youth in the West.</p></div>
+    <div class="card"><h2>No account needed</h2><p class="muted" style="margin-top:8px">Listen right here or in the Twitch app. Following the channel is optional.</p></div>
+  </section>
+
+  <NextStep heading={`Hear ${ALBUM.artist}’s debut album`} text={`${ALBUM.title} — original English madih.`} href={ALBUM.spotify} cta="Listen on Spotify" />
+</Base>

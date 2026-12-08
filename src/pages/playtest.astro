@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import ShareButton from '../components/ShareButton.astro';
+import { PLAYTEST_FORM, GAMES } from '../data/links';
+const ml = GAMES.find((g) => g.slug === 'madih-light')!;
+---
+<Base
+  title="Playtest Madih Light — Islamic Rhythm Game | Miftah Studios"
+  description="Help test Madih Light, a skill-based rhythm game set to madih. Play for about 15 minutes with headphones, answer a few questions, shape the game."
+  path="/playtest/"
+  crumbs={[{ name: 'Play', path: '/play/' }, { name: 'Playtest', path: '/playtest/' }]}
+>
+  <section class="hero">
+    <p class="eyebrow">Playtesters wanted</p>
+    <h1 style="margin-top:8px">Help us test Madih Light</h1>
+    <p class="lede">Madih Light is a rhythm game set to madih. We need players to tell us what works and what doesn’t before the next version.</p>
+  </section>
+
+  <section class="section grid">
+    <div class="card"><p class="eyebrow">1 · Play</p><h2 style="margin-top:6px">About 15 minutes</h2><p class="muted" style="margin-top:8px">Put your headphones on and play Madih Light in your browser.</p></div>
+    <div class="card"><p class="eyebrow">2 · Tell us</p><h2 style="margin-top:6px">Answer the questions</h2><p class="muted" style="margin-top:8px">The sign-up form asks what felt fun, what felt hard and what broke.</p></div>
+    <div class="card"><p class="eyebrow">3 · See it change</p><h2 style="margin-top:6px">Your feedback ships</h2><p class="muted" style="margin-top:8px">Your answers decide what gets fixed and improved next.</p></div>
+  </section>
+
+  <p class="card section"><strong>Under 18?</strong> Please get a parent or guardian’s OK before you fill in the playtest form.</p>
+
+  <div class="btn-row section">
+    <a class="btn btn-gold" href={PLAYTEST_FORM}>Sign up to playtest</a>
+    <a class="btn" href={ml.url}>Try Madih Light first</a>
+    <ShareButton title="Playtest Madih Light" text="Help test Madih Light, a rhythm game set to madih" path="/playtest/" label="Invite a friend" />
+  </div>
+  <p class="section muted">Thank you — every playtest makes the game better.</p>
+</Base>

@@ -1,0 +1,61 @@
+---
+import Base from '../../layouts/Base.astro';
+import VideoGrid from '../../components/VideoGrid.astro';
+import VIDEOS from '../../data/videos.json';
+import NextStep from '../../components/NextStep.astro';
+import { url } from '../../lib/url';
+import { WATCH_SERIES } from '../../data/links';
+
+export function getStaticPaths() {
+  return WATCH_SERIES.map((s) => ({ params: { series: s.slug } }));
+}
+
+// Per-series SEO copy (titles ≤ 60, descriptions 140–155).
+const SEO: Record<string, { title: string; description: string }> = {
+  nasheeds: {
+    title: 'Nasheeds to Watch — English & Arabic | Miftah Studios',
+    description: 'Watch nasheeds from the Miftah Learning Corner stream in English, Arabic and more. One tap opens the player here, for Muslim teens and youth.',
+  },
+  reminders: {
+    title: 'Quick Islamic Reminders for Teens | Miftah Studios',
+    description: 'Short Islamic reminder videos for Muslim teens and youth in the West, quick enough to watch on a short break. Search by topic and tap to play.',
+  },
+  'shaykh-gilles': {
+    title: 'Test Your Knowledge: Quiz Clips | Miftah Studios',
+    description: 'Test Your Knowledge: short Islamic quiz clips with Shaykh Gilles. Watch a question, answer it yourself, then check. Quick learning for teens.',
+  },
+  'ahlan-arabic': {
+    title: 'Ahlan Arabic: Beginner Arabic Episodes | Miftah Studios',
+    description: 'Learn beginner Arabic with Ahlan Arabic, episodes from Kuttab Academy featured on Miftah Studios. Press play and follow along at your own pace.',
+  },
+};
+
+const s = WATCH_SERIES.find((x) => x.slug === Astro.params.series)!;
+const others = WATCH_SERIES.filter((x) => x.slug !== s.slug);
+const path = `/watch/${s.slug}/`;
+---
+<Base
+  title={SEO[s.slug].title}
+  description={SEO[s.slug].description}
+  path={path}
+  crumbs={[{ name: 'Watch', path: '/watch/' }, { name: s.name, path }]}
+>
+  <section class="hero">
+    <p class="eyebrow">Series</p>
+    <h1 style="margin-top:8px">{s.name}</h1>
+    <p class="lede">{s.lede}</p>
+  </section>
+
+  <section class="section" aria-label={`${s.name} videos`}>
+    <VideoGrid videos={VIDEOS[s.slug as keyof typeof VIDEOS]} name={s.name} />
+  </section>
+
+  <section class="section" aria-labelledby="more-h">
+    <h2 id="more-h" style="margin-bottom:16px">More series</h2>
+    <div class="grid">
+      {others.map((o) => <a class="card" href={url(`/watch/${o.slug}/`)}><h3>{o.name}</h3><p class="muted">{o.lede}</p></a>)}
+    </div>
+  </section>
+
+  <NextStep heading="Put it into practice" text="A tap-to-count dhikr counter for your phone." href={url('/dhikr/')} cta="Open the dhikr counter" />
+</Base>

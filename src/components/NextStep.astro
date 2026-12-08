@@ -1,0 +1,18 @@
+---
+// Every page ends with ONE specific next step.
+interface Props { heading: string; href: string; cta: string; text?: string; external?: boolean }
+const { heading, href, cta, text } = Astro.props;
+---
+<aside class="next card" aria-label="Next step">
+  <div>
+    <p class="eyebrow">Next</p>
+    <p class="h">{heading}</p>
+    {text && <p class="muted">{text}</p>}
+  </div>
+  <a class="btn btn-gold" href={href}>{cta}</a>
+</aside>
+
+<style>
+  .next { margin-top: 56px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; background: var(--surface-2); }
+  .h { font: 700 1.4rem/1.2 var(--heading); margin-top: 4px; }
+</style>

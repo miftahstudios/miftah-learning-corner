@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro';
+import NextStep from '../../components/NextStep.astro';
+import { getArticles, SUBJECTS } from '../../lib/articles';
+import { url } from '../../lib/url';
+
+const all = getArticles();
+const groups = SUBJECTS.map((s) => ({ subject: s, items: all.filter((a) => a.subject === s) })).filter((g) => g.items.length);
+---
+<Base
+  title="Islamic Articles for Muslim Teens | Miftah Studios"
+  description="Short articles for Muslim teens and youth in the West on dhikr, prayer, youth life and madih, each one dated and sourced from a reviewed Islamic library."
+  path="/articles/"
+  crumbs={[{ name: 'Articles', path: '/articles/' }]}
+>
+  <section class="hero">
+    <h1>Articles</h1>
+    <p class="lede">Short reads on dhikr, prayer and youth life — every one dated, sourced and reviewed.</p>
+  </section>
+
+  {groups.map((g) => (
+    <section class="section" aria-labelledby={`g-${g.subject}`}>
+      <h2 id={`g-${g.subject}`} style="margin-bottom:16px">{g.subject}</h2>
+      <div class="grid">
+        {g.items.map((a) => (
+          <a class="card" href={url(`/articles/${a.slug}/`)}>
+            <p class="eyebrow">{a.draft ? 'Draft · coming soon' : a.subject}</p>
+            <h3 style="margin-top:6px">{a.title}</h3>
+            <p class="muted small" style="margin-top:6px">{a.description}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+  ))}
+
+  <p class="small muted section">Sources &amp; corrections: every piece of religious content on Miftah Studios is sourced and reviewed by our founder before it is published. Mistakes are corrected openly.</p>
+
+  <NextStep heading="Put the reading into practice" href={url('/dhikr/')} cta="Open the dhikr counter" />
+</Base>

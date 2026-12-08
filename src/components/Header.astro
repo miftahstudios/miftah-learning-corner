@@ -1,0 +1,56 @@
+---
+import { url } from '../lib/url';
+import { TWITCH } from '../data/links';
+import { Image } from 'astro:assets';
+import logo from '../assets/logo-dark.png';
+
+// Goal order (confirmed by Hannah 2026-12-08): Listen → Music → Play → Watch.
+const items = [
+  { label: 'Listen', path: '/listen/' },
+  { label: 'Music', path: '/music/' },
+  { label: 'Play', path: '/play/' },
+  { label: 'Watch', path: '/watch/' },
+  { label: 'Read', path: '/articles/' },
+];
+const here = Astro.url.pathname;
+const isHere = (p: string) => here.startsWith(url(p));
+---
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href={url('/')}>
+      <Image class="mark" src={logo} alt="" width={40} height={40} densities={[1, 2]} loading="eager" />
+      <span>Miftah Studios</span>
+    </a>
+    <nav class="top-nav" aria-label="Main">
+      {items.map((i) => <a href={url(i.path)} aria-current={isHere(i.path) ? 'page' : undefined}>{i.label}</a>)}
+    </nav>
+    <a class="btn btn-gold listen" href={TWITCH.url}>Listen now</a>
+  </div>
+</header>
+
+<nav class="tab-bar" aria-label="Main (mobile)">
+  {items.map((i) => <a href={url(i.path)} aria-current={isHere(i.path) ? 'page' : undefined}>{i.label}</a>)}
+</nav>
+
+<style>
+  .site-header { position: sticky; top: 0; z-index: 5; background: rgba(6, 23, 15, 0.95); border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; gap: 16px; padding-top: 10px; padding-bottom: 10px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--text); text-decoration: none; font: 700 1.1rem var(--heading); margin-right: auto; }
+  /* Official circular logo (brand/…-logo-dark-transparent.png), resized only. */
+  .mark { width: 40px; height: 40px; }
+  .top-nav { display: none; gap: 4px; }
+  .top-nav a, .tab-bar a { color: var(--text); text-decoration: none; font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; padding: 0 12px; border-radius: 999px; }
+  .top-nav a[aria-current='page'], .tab-bar a[aria-current='page'] { color: var(--gold-bright); }
+  .top-nav a:hover { background: var(--surface); }
+  .listen { min-height: 44px; padding: 0 18px; }
+
+  .tab-bar { position: fixed; z-index: 5; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(5, 1fr); background: rgba(6, 23, 15, 0.97); border-top: 1px solid var(--line); padding: 4px 4px calc(4px + env(safe-area-inset-bottom)); }
+  .tab-bar a { justify-content: center; padding: 0 4px; font-size: 0.85rem; min-height: 52px; }
+  :global(body) { padding-bottom: 72px; }
+
+  @media (min-width: 720px) {
+    .top-nav { display: flex; }
+    .tab-bar { display: none; }
+    :global(body) { padding-bottom: 0; }
+  }
+</style>

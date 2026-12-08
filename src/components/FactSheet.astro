@@ -1,0 +1,30 @@
+---
+// Verified facts only (answers PDF, Dec 8 2026). No follower, stream or video counts.
+import { url, abs } from '../lib/url';
+import { ORG } from '../config/site';
+import { ALBUM, KEY_TO_LIGHT, TWITCH, GAMES, PARTNERS, PRESS_EMAIL } from '../data/links';
+---
+<dl class="facts">
+  <div><dt>Name</dt><dd>{ORG.name}</dd></div>
+  <div><dt>Description</dt><dd>A multimedia production company making Islamic content for Muslim teens and English-speaking youth in the West.</dd></div>
+  <div><dt>Objective</dt><dd>To help youth in the West keep themselves rooted in Islam.</dd></div>
+  <div><dt>Radio</dt><dd>{ORG.channel}: a 24/7 nasheed stream on Twitch (<a href={TWITCH.url}>{TWITCH.channel}</a>), a Twitch Affiliate channel.</dd></div>
+  <div><dt>Music</dt><dd>Two albums by {ORG.artist}: <a href={url('/album/unlock-your-heart/')}>{ALBUM.title}</a> (2026; {ALBUM.tracks.length} tracks plus a Suno-exclusive track) and <a href={url('/music/')}>{KEY_TO_LIGHT.title}</a> ({KEY_TO_LIGHT.trackCount} tracks, released December 7, 2026).</dd></div>
+  <div><dt>Games</dt><dd>Live in the <a href={url('/play/')}>Miftah Arcade</a>: {GAMES.map((g) => g.name).join(' and ')}.</dd></div>
+  <div><dt>Also</dt><dd><a href={url('/watch/')}>Reminder videos</a>, a <a href={url('/dhikr/')}>dhikr counter</a> and <a href={url('/articles/')}>articles</a>.</dd></div>
+  <div><dt>Founder</dt><dd>{ORG.founder}</dd></div>
+  <div><dt>Tagline</dt><dd>{ORG.tagline}</dd></div>
+  <div><dt>Works with</dt><dd>{PARTNERS.map((p) => p.name).join(', ')}. <a href={url('/partners/')}>More</a></dd></div>
+  <div><dt>Location</dt><dd>Philadelphia, PA</dd></div>
+  <div><dt>Press contact</dt><dd><a href={`mailto:${PRESS_EMAIL}`}>{PRESS_EMAIL}</a></dd></div>
+  <div><dt>History</dt><dd><span class="open">[OPEN: founding year and key milestones — from you]</span></dd></div>
+  <div><dt>Website</dt><dd>{abs('/')}</dd></div>
+</dl>
+
+<style>
+  .facts { margin: 0; display: grid; gap: 0; border-top: 1px solid var(--line); }
+  .facts > div { display: grid; grid-template-columns: minmax(110px, 180px) 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  dt { font-weight: 600; color: var(--gold); }
+  dd { margin: 0; overflow-wrap: anywhere; }
+  @media (max-width: 480px) { .facts > div { grid-template-columns: 1fr; gap: 4px; } }
+</style>

@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import FactSheet from '../components/FactSheet.astro';
+import NextStep from '../components/NextStep.astro';
+import { BOILERPLATE, REVIEW_NOTE } from '../data/boilerplate';
+import { PRESS_EMAIL } from '../data/links';
+import { url } from '../lib/url';
+
+// Exact brand files, copied untouched into public/press/ by scripts/og-images.mjs.
+const DOWNLOADS = [
+  { label: 'Logo — for dark backgrounds', file: 'miftah-learning-corner-logo-dark-transparent.png' },
+  { label: 'Logo — for light backgrounds', file: 'miftah-learning-corner-logo-light-transparent.png' },
+  { label: 'Branding key', file: 'miftah-branding-key.png' },
+  { label: 'Branding key — transparent', file: 'miftah-branding-key-transparent.png' },
+  { label: 'Unlock Your Heart album art', file: 'unlock-your-heart-album-cover.jpg' },
+];
+---
+<Base
+  title="Press Kit — Fact Sheet & Brand Assets | Miftah Studios"
+  description="The Miftah Studios press kit: fact sheet, boilerplate paragraph, downloadable logo, branding key and album art, press contact and corrections note."
+  path="/press/"
+  crumbs={[{ name: 'About', path: '/about/' }, { name: 'Press kit', path: '/press/' }]}
+>
+  <section class="hero">
+    <h1>Press kit</h1>
+    <p class="lede">Everything you need to write about Miftah Studios accurately.</p>
+  </section>
+
+  <section class="section" aria-labelledby="fs-h">
+    <h2 id="fs-h" style="margin-bottom:16px">Fact sheet</h2>
+    <FactSheet />
+  </section>
+
+  <section class="section prose" aria-labelledby="bp-h">
+    <h2 id="bp-h">Boilerplate</h2>
+    {!BOILERPLATE.approved && <p class="open small">[DRAFT — awaiting your approval of this wording]</p>}
+    <p>{BOILERPLATE.text}</p>
+  </section>
+
+  <section class="section" aria-labelledby="dl-h">
+    <h2 id="dl-h" style="margin-bottom:16px">Downloads</h2>
+    <p class="muted" style="margin-bottom:12px">Use these files as they are — please don’t redraw, recolour or crop the logo or the key.</p>
+    <ul class="downloads">
+      {DOWNLOADS.map((d) => <li><a href={url(`/press/${d.file}`)} download>{d.label}</a> <span class="small muted">PNG/JPG</span></li>)}
+    </ul>
+  </section>
+
+  <section class="section prose" aria-labelledby="names-h">
+    <h2 id="names-h">How to name us</h2>
+    <ul>
+      <li><strong>Miftah Studios</strong> — the organisation and this website.</li>
+      <li><strong>Miftah Learning Corner</strong> — the Twitch channel and radio stream only.</li>
+      <li><strong>MIFTAH</strong> — the music artist, always in capitals.</li>
+    </ul>
+  </section>
+
+  <section class="section prose" aria-labelledby="pc-h">
+    <h2 id="pc-h">Press contact</h2>
+    <p>Email <a href={`mailto:${PRESS_EMAIL}`}>{PRESS_EMAIL}</a>. You can also find us on our <a href={url('/connect/')}>Connect page</a>.</p>
+  </section>
+
+  <section class="section prose" aria-labelledby="sc-h">
+    <h2 id="sc-h">Sources &amp; corrections</h2>
+    <p>{REVIEW_NOTE} When we get something wrong, we correct it on the page and note the change.</p>
+  </section>
+
+  <NextStep heading="Hear the music you’re writing about" href={url('/album/unlock-your-heart/')} cta="Open Unlock Your Heart" />
+</Base>

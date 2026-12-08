@@ -1,0 +1,51 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import NextStep from '../components/NextStep.astro';
+import cover from '../assets/unlock-your-heart-album-cover.jpg';
+import { ALBUM, KEY_TO_LIGHT } from '../data/links';
+import { musicGroup } from '../lib/schema';
+import { url } from '../lib/url';
+---
+<Base
+  title="Music by MIFTAH — English Madih Albums | Miftah Studios"
+  description="Original English madih from MIFTAH: the albums Unlock Your Heart and Key to Light. Listen on Spotify, Apple Music and Suno, and share them with friends."
+  path="/music/"
+  schema={[musicGroup()]}
+  crumbs={[{ name: 'Music', path: '/music/' }]}
+>
+  <section class="hero">
+    <p class="eyebrow">MIFTAH</p>
+    <h1 style="margin-top:8px">Music</h1>
+    <p class="lede">Original English madih — songs in praise of the Prophet ﷺ, made for young Muslims in the West.</p>
+  </section>
+
+  <section class="section grid albums" aria-label="Albums">
+    <article class="card">
+      <p class="eyebrow">New · Released December 7, 2026</p>
+      <div class="cover-slot" aria-hidden="true">Cover art coming soon</div>
+      <h2>{KEY_TO_LIGHT.title}</h2>
+      <p class="muted">{KEY_TO_LIGHT.trackCount} tracks of English madih from {KEY_TO_LIGHT.artist}.</p>
+      {KEY_TO_LIGHT.spotify
+        ? <div class="btn-row"><a class="btn btn-gold" href={KEY_TO_LIGHT.spotify}>Listen on Spotify</a>{KEY_TO_LIGHT.apple && <a class="btn" href={KEY_TO_LIGHT.apple}>Apple Music</a>}</div>
+        : <p class="open small">[OPEN: Key to Light links (Spotify, Apple Music) and cover art — added once verified]</p>}
+    </article>
+
+    <a class="card album-link" href={url('/album/unlock-your-heart/')}>
+      <p class="eyebrow">2026 · Debut album</p>
+      <Image src={cover} alt="Unlock Your Heart album cover" width={480} height={480} class="cover" />
+      <h2>{ALBUM.title}</h2>
+      <p class="muted">{ALBUM.tracks.length} tracks of original English madih, plus a Suno-exclusive track.</p>
+      <span class="go">See the tracklist and listen</span>
+    </a>
+  </section>
+
+  <NextStep heading="Hear it live" text="Nasheeds and madih around the clock on the radio." href={url('/listen/')} cta="Listen to the radio" />
+</Base>
+
+<style>
+  .albums .card { display: grid; gap: 10px; align-content: start; }
+  .album-link { color: var(--text); text-decoration: none; }
+  .albums :global(.cover), .cover-slot { width: 100%; aspect-ratio: 1 / 1; height: auto; object-fit: cover; border-radius: 16px; }
+  .cover-slot { display: grid; place-items: center; border: 1px dashed var(--line-strong); color: var(--muted); font-size: 0.9rem; }
+</style>

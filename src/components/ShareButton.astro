@@ -1,0 +1,25 @@
+---
+// Native share sheet on phones (Web Share API); copies the link elsewhere.
+// Shared links carry utm_source=share so analytics can count word-of-mouth.
+import { abs } from '../lib/url';
+interface Props { title: string; text: string; path: string; label?: string }
+const { title, text, path, label = 'Share' } = Astro.props;
+const shareUrl = `${abs(path)}?utm_source=share`;
+---
+<button type="button" class="btn btn-ghost share" data-share data-title={title} data-text={text} data-url={shareUrl}>
+  <span data-label>{label}</span>
+</button>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-share]').forEach((b) => {
+    b.addEventListener('click', async () => {
+      const { title, text, url } = b.dataset as Record<string, string>;
+      const lbl = b.querySelector('[data-label]')!;
+      try {
+        if (navigator.share) { await navigator.share({ title, text, url }); return; }
+        await navigator.clipboard.writeText(url);
+        const old = lbl.textContent; lbl.textContent = 'Link copied'; setTimeout(() => (lbl.textContent = old), 2000);
+      } catch { /* share sheet dismissed */ }
+    });
+  });
+</script>

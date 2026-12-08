@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import NextStep from '../components/NextStep.astro';
+import { SOCIALS, PRESS_EMAIL } from '../data/links';
+import { url } from '../lib/url';
+---
+<Base
+  title="Connect with Miftah Studios — Instagram, Threads, Twitch"
+  description="Follow Miftah Studios on Instagram, Threads and Twitch for new music from MIFTAH, game updates, playtests and reminders, and find how to reach us."
+  path="/connect/"
+  crumbs={[{ name: 'Connect', path: '/connect/' }]}
+>
+  <section class="hero">
+    <h1>Connect</h1>
+    <p class="lede">Follow along for new music, game updates and playtests.</p>
+  </section>
+
+  <section class="section grid">
+    {SOCIALS.map((s) => (
+      <a class="card" href={s.url} rel="me noopener"><p class="eyebrow">{s.name}</p><h2 style="margin-top:6px; font-size:1.3rem">{s.handle}</h2><span class="go">Follow on {s.name}</span></a>
+    ))}
+  </section>
+
+  <section class="section prose" aria-labelledby="ct-h">
+    <h2 id="ct-h">Get in touch</h2>
+    <p>Email <a href={`mailto:${PRESS_EMAIL}`}>{PRESS_EMAIL}</a>, or message us on Instagram or Threads.</p>
+  </section>
+
+  <NextStep heading="Join the next playtest" href={url('/playtest/')} cta="Become a playtester" />
+</Base>

@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import NextStep from '../components/NextStep.astro';
+import { url } from '../lib/url';
+import { PARTNERS, AICP_TILE } from '../data/links';
+---
+<Base
+  title="Partners — Who We Work With | Miftah Studios"
+  description="The organisations Miftah Studios works with, including DigiTIES and Kuttab Academy, to bring Islamic learning and media to Muslim teens in the West today."
+  path="/partners/"
+  crumbs={[{ name: 'Partners', path: '/partners/' }]}
+>
+  <section class="hero">
+    <h1>Partners</h1>
+    <p class="lede">The organisations we work with to bring Islamic learning, music and media to young Muslims in the West.</p>
+  </section>
+
+  <section class="section grid" aria-label="Partners">
+    {PARTNERS.map((p) => (
+      <article class="card">
+        <div class="logo-slot" aria-hidden="true">Logo pending</div>
+        <h2 style="font-size:1.3rem; margin-top:12px">{p.url ? <a href={p.url}>{p.name}</a> : p.name}</h2>
+        {p.note && <p class="muted" style="margin-top:6px">{p.note}</p>}
+      </article>
+    ))}
+  </section>
+
+  <section class="section" aria-label="Also">
+    <a class="card tile-logo" href={AICP_TILE.url}>
+      <div class="logo-slot" aria-hidden="true">Logo pending</div>
+      <strong>{AICP_TILE.name}</strong>
+    </a>
+  </section>
+
+  <NextStep heading="Want to work with us?" href={url('/connect/')} cta="Get in touch" />
+</Base>
+
+<style>
+  .logo-slot { display: grid; place-items: center; height: 72px; border: 1px dashed var(--line-strong); border-radius: 12px; color: var(--muted); font-size: 0.8rem; }
+  .tile-logo { display: inline-grid; gap: 10px; min-width: 200px; text-align: center; color: var(--text); text-decoration: none; }
+</style>

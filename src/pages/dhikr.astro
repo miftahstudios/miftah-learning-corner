@@ -1,0 +1,65 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import DhikrCounter from '../components/DhikrCounter.astro';
+import NextStep from '../components/NextStep.astro';
+import { url } from '../lib/url';
+import { DHIKR_SETS } from '../data/dhikr';
+import arcadeArt from '../assets/games/adhkar-arcade.jpg';
+---
+<Base
+  title="Morning & Evening Adhkar Counter — Tap to Count | Miftah"
+  description="A dhikr counter for your phone with the morning and evening adhkar: Arabic, transliteration and meaning, each counted to its own number. Works offline."
+  path="/dhikr/"
+  crumbs={[{ name: 'Dhikr counter', path: '/dhikr/' }]}
+>
+  <section class="section" style="max-width:600px; margin-inline:auto; margin-top:24px">
+    <DhikrCounter headingLevel="h1" />
+    <p class="small muted" style="margin-top:16px; text-align:center">Tip: use your browser’s “Add to Home screen” to open the counter like an app, even offline. Your count stays on your device only. Wording from Adhkar Arcade.</p>
+  </section>
+
+  <section class="section" aria-labelledby="arcade-h">
+    <a class="card cabinet" href={url('/play/adhkar-arcade/')}>
+      <Image src={arcadeArt} alt="" width={480} height={270} class="art" />
+      <div>
+        <p class="eyebrow">Miftah Arcade</p>
+        <h2 id="arcade-h" style="margin-top:6px">Play the full game: Adhkar Arcade</h2>
+        <p class="muted">Count your dhikr, raise a companion and earn arcade time for skill games.</p>
+        <span class="go">Play Adhkar Arcade</span>
+      </div>
+    </a>
+  </section>
+
+  <section class="section" aria-labelledby="all-h">
+    <h2 id="all-h" style="margin-bottom:12px">Read the full sets</h2>
+    {DHIKR_SETS.filter((s) => s.items.length).map((s) => (
+      <details class="card set">
+        <summary><strong>{s.label} adhkar</strong></summary>
+        <ol>
+          {s.items.map((d) => (
+            <li>
+              <p lang="ar" dir="rtl" class="ar">{d.arabic}</p>
+              <p><strong>{d.transliteration}</strong></p>
+              <p class="muted">{d.meaning}</p>
+              <p class="small">{d.count > 1 ? `Say it ${d.count} times.` : 'Say it once.'}{d.note ? ` ${d.note}` : ''}</p>
+              <p class="small src">{d.source ? `Source: ${d.source}` : "[Source: to be added from Hannah's library]"}</p>
+            </li>
+          ))}
+        </ol>
+      </details>
+    ))}
+  </section>
+
+  <NextStep heading="Learn the morning adhkar" href={url('/articles/morning-adhkar-before-school/')} cta="Read: Morning Adhkar Before School" />
+</Base>
+
+<style>
+  .cabinet { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; text-decoration: none; color: var(--text); }
+  .cabinet > div { flex: 1 1 260px; }
+  .cabinet :global(.art) { width: 100%; max-width: 320px; height: auto; border-radius: 14px; }
+  .set { margin-bottom: 12px; }
+  .set summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+  .set ol { padding-left: 1.2em; display: grid; gap: 22px; margin-top: 12px; }
+  .set .ar { font-family: 'Amiri', serif; font-size: 1.5rem; line-height: 1.8; }
+  .src { color: var(--gold); }
+</style>

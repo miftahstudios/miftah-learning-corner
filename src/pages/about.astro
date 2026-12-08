@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import FactSheet from '../components/FactSheet.astro';
+import NextStep from '../components/NextStep.astro';
+import { ORG } from '../config/site';
+import { BOILERPLATE, LAST_UPDATED } from '../data/boilerplate';
+import { url } from '../lib/url';
+import { organization } from '../lib/schema';
+---
+<Base
+  title="About Miftah Studios — Islamic Media for Youth"
+  description="Miftah Studios makes Islamic radio, English madih, skill-based games and articles to help Muslim youth in the West stay rooted in Islam. Fact sheet."
+  path="/about/"
+  schema={[{ ...organization(), '@type': 'Organization' }]}
+  crumbs={[{ name: 'About', path: '/about/' }]}
+>
+  <section class="hero">
+    <h1>About Miftah Studios</h1>
+  </section>
+
+  <aside class="card section" aria-labelledby="kp-h" style="margin-top:20px">
+    <h2 id="kp-h">Key points</h2>
+    <ul style="margin:12px 0 0; padding-left:1.2em">
+      <li>Miftah Studios is a multimedia production company for Muslim teens and English-speaking youth in the West.</li>
+      <li>It runs the Miftah Learning Corner radio stream on Twitch.</li>
+      <li>Its music artist, MIFTAH, released the debut album Unlock Your Heart.</li>
+      <li>It makes skill-based Islamic games, short videos and articles.</li>
+    </ul>
+  </aside>
+
+  <section class="section prose" aria-labelledby="m-h">
+    <h2 id="m-h">Our mission</h2>
+    <blockquote style="margin:16px 0 0; font-size:1.2rem; border-left:0; padding:0"><p>“{ORG.mission}”</p><footer class="small muted" style="margin-top:8px">— {ORG.founder}, founder</footer></blockquote>
+    <p>We carry that out through:</p>
+    <ul>
+      <li><a href={url('/listen/')}>The radio</a> — nasheeds and reminders in a 24/7 format on Twitch.</li>
+      <li><a href={url('/album/unlock-your-heart/')}>The music</a> — original English madih from MIFTAH.</li>
+      <li><a href={url('/play/')}>The games</a> — skill-based, never chance-based.</li>
+      <li><a href={url('/watch/')}>The videos</a> and <a href={url('/articles/')}>articles</a> — short, sourced reminders.</li>
+    </ul>
+  </section>
+
+  <section class="section" aria-labelledby="fs-h">
+    <h2 id="fs-h" style="margin-bottom:16px">Miftah at a glance</h2>
+    <FactSheet />
+  </section>
+
+  <section class="section prose" aria-labelledby="bp-h">
+    <h2 id="bp-h">About Miftah Studios (boilerplate)</h2>
+    {!BOILERPLATE.approved && <p class="open small">[DRAFT — awaiting your approval of this wording]</p>}
+    <p>{BOILERPLATE.text}</p>
+    <p class="small muted">Last updated — <time datetime={LAST_UPDATED}>8 December 2026</time></p>
+  </section>
+
+  <NextStep heading="Writing about us?" href={url('/press/')} cta="Open the press kit" />
+</Base>

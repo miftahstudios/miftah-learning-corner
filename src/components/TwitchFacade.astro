@@ -1,0 +1,25 @@
+---
+// Click-to-load: no Twitch script or iframe until the visitor asks for it. Chat is never embedded.
+import { TWITCH } from '../data/links';
+---
+<div class="facade twitch-facade" data-channel={TWITCH.channel}>
+  <div>
+    <button type="button" class="btn btn-gold" data-load>Load the stream here</button>
+    <p class="small muted" style="margin-top:10px">Loads the Twitch player. Prefer the app? <a href={TWITCH.url}>Open Miftah Learning Corner on Twitch</a></p>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.twitch-facade').forEach((box) => {
+    box.querySelector('[data-load]')?.addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      const parent = location.hostname || 'localhost';
+      f.src = `https://player.twitch.tv/?channel=${box.dataset.channel}&parent=${parent}&autoplay=true`;
+      f.title = 'Miftah Learning Corner stream on Twitch';
+      f.allow = 'autoplay; fullscreen';
+      f.setAttribute('allowfullscreen', '');
+      box.replaceChildren(f);
+      f.focus();
+    });
+  });
+</script>

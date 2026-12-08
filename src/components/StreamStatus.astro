@@ -1,0 +1,5 @@
+---
+import { streamLabel } from '../config/site';
+const s = streamLabel();
+---
+<p class="pill" role="status"><span class:list={['dot', { live: s.tone === 'live' }]} aria-hidden="true"></span>{s.text}</p>

@@ -1,0 +1,148 @@
+/**
+ * Verified links and facts. Source: miftah-studios-claude-code-brief-v2 (Drive), Dec 7 2026.
+ * Add nothing here that Hannah hasn't verified.
+ */
+
+export const TWITCH = {
+  channel: 'miftah_learning_corner',
+  url: 'https://www.twitch.tv/miftah_learning_corner',
+};
+
+export const SOCIALS = [
+  { name: 'Instagram', handle: '@miftahlearningcorner', url: 'https://www.instagram.com/miftahlearningcorner' },
+  { name: 'Threads', handle: '@miftahlearningcorner', url: 'https://www.threads.com/@miftahlearningcorner' },
+  { name: 'Twitch', handle: 'Miftah Learning Corner', url: TWITCH.url },
+];
+/** Facebook Page "Miftah Learning Corner" (ID 61588620476111), verified live 2026-11-22. */
+export const FACEBOOK_URL = 'https://www.facebook.com/61588620476111';
+SOCIALS.push({ name: 'Facebook', handle: 'Miftah Learning Corner', url: FACEBOOK_URL });
+
+/** Second album (answers PDF, Dec 8 2026). Store links not yet verified — OPEN. */
+export const KEY_TO_LIGHT = {
+  title: 'Key to Light',
+  artist: 'MIFTAH',
+  trackCount: 10,
+  released: '2026-12-07',
+  spotify: '',
+  apple: '',
+};
+
+/** Verified press contact (confirmed by Hannah, Dec 8 2026). */
+export const PRESS_EMAIL = 'miftahlearningcorner@gmail.com';
+
+/**
+ * Partners (Hannah's approved outline). Text cards until logo files arrive with permission.
+ * AICP is a logo tile only — never called a partner in copy.
+ */
+export const PARTNERS = [
+  { name: 'DigiTIES', note: 'Online school, grades 1–12.', url: 'https://digities.org/' },
+  { name: 'Kuttab Academy', note: 'Arabic learning. Ahlan Arabic is its podcast.', url: '' },
+  { name: 'Ahlan Arabic', note: 'The Kuttab Academy podcast for beginner Arabic.', url: '' },
+  { name: 'Youth of Truth', note: '', url: '' },
+  { name: 'Evidence and Proofs', note: '', url: '' },
+];
+export const AICP_TILE = { name: 'AICP', url: 'https://aicp.org/' };
+
+export const ALBUM = {
+  title: 'Unlock Your Heart',
+  artist: 'MIFTAH',
+  slug: 'unlock-your-heart',
+  spotify: 'https://open.spotify.com/album/19NkQYfGL2B4YWz9gZKfex',
+  apple: 'https://music.apple.com/us/album/unlock-your-heart/6829016507',
+  suno: 'https://tinyurl.com/ULHMLC',
+  /** OPEN: artist profile URL unverified — leave '' until Hannah confirms. */
+  spotifyArtist: '',
+  tracks: [
+    { title: 'Peace On Our Guide' },
+    { title: 'صلوا على هادينا', ar: true },
+    { title: 'Not Worth It' },
+    { title: 'Put It Down' },
+    { title: 'Mercy in Victory' },
+    { title: '313 (Heroes of Badr)' },
+    { title: 'Broke In Two' },
+    { title: 'طلع البدر علينا', ar: true, suffix: '(English Remix)' },
+    { title: 'Signs All Around' },
+    { title: 'True Love' },
+    { title: 'أمتي', ar: true },
+  ] as { title: string; ar?: boolean; suffix?: string }[],
+  sunoExclusive: 'Keep Walking',
+};
+
+export const PLAYTEST_FORM =
+  'https://docs.google.com/forms/d/1SdeUMKDSI8Zk6z6GQ3msyXJ74ddpv2pUjroZK80_5ww/viewform';
+
+/**
+ * The Miftah Arcade. Each game plays inside the site at /play/<slug>/ (framed from its
+ * own GitHub Pages address). Cabinet art: src/assets/games/<slug>.jpg, from the game's
+ * own repo (scripts/import-adhkar.mjs). Descriptions use each game's own wording.
+ */
+export const GAMES = [
+  {
+    slug: 'adhkar-arcade',
+    name: 'Adhkar Arcade',
+    kind: 'Dhikr game',
+    genre: 'Casual',
+    blurb: 'Count your dhikr, raise a companion, and play skill games on arcade time.',
+    howTo: [
+      'Pick a remembrance and tap to count each repetition.',
+      'Finish a dhikr’s count to earn arcade time and rewards.',
+      'Work through the morning and evening remembrances each day.',
+      'Spend your arcade time on the skill games.',
+    ],
+    url: 'https://miftahstudios.github.io/adhkar-arcade/',
+    repo: 'miftahstudios/adhkar-arcade',
+    status: 'live' as 'live' | 'playtest',
+  },
+  {
+    slug: 'madih-light',
+    name: 'Madih Light',
+    kind: 'Rhythm game · in playtest',
+    genre: 'Rhythm',
+    blurb: 'A rhythm game of light: move a glowing orb on the beat and clear the shadows.',
+    howTo: [
+      'Put your headphones on — the madih sets the beat.',
+      'Swipe the glowing orb one cell at a time.',
+      'Move into the dark shadows on the beat to clear them.',
+      'Keep your Light above zero to finish the song.',
+    ],
+    // v2 brief says /madih-light/ but that 404s (re-checked Dec 8, 2026); /miftah-light/ is live.
+    url: 'https://miftahstudios.github.io/miftah-light/',
+    repo: 'miftahstudios/miftah-light',
+    status: 'playtest' as 'live' | 'playtest',
+  },
+];
+
+/**
+ * Watch series. Each series page lists its videos from src/data/videos.json
+ * (sorted from the stream playlist by scripts/sort-videos.mjs). playlistId is optional.
+ * Empty = the page shows a "coming soon" panel instead of a player.
+ */
+export const WATCH_SERIES = [
+  {
+    slug: 'nasheeds',
+    name: 'Nasheeds',
+    lede: 'Nasheeds from the Miftah Learning Corner stream — in English, Arabic and more.',
+    playlistId: '',
+  },
+  {
+    slug: 'reminders',
+    name: 'Quick Reminders',
+    lede: 'Short Islamic reminders you can watch on a short break.',
+    playlistId: '',
+  },
+  {
+    slug: 'shaykh-gilles',
+    name: 'Test Your Knowledge',
+    lede: 'Short quiz clips with Shaykh Gilles. Watch, answer, check yourself.',
+    playlistId: '',
+  },
+  {
+    slug: 'ahlan-arabic',
+    name: 'Ahlan Arabic',
+    lede: 'Beginner Arabic episodes from Kuttab Academy, featured on Miftah.',
+    // From the v1 design packet (owner-verified link to the Kuttab Academy playlist).
+    playlistId: 'PLfDWkZGg322qgDbaN5LVcI2UqrmhoDHZ2',
+  },
+];
+/** The full stream playlist (nasheeds and reminders together). Supplied by Hannah, Dec 8 2026. */
+export const ALL_VIDEOS_PLAYLIST_ID = 'PLTepdigcSlFw';

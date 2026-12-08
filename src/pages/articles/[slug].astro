@@ -1,0 +1,63 @@
+---
+import Base from '../../layouts/Base.astro';
+import ShareButton from '../../components/ShareButton.astro';
+import NextStep from '../../components/NextStep.astro';
+import { getArticles } from '../../lib/articles';
+import { article as articleLd } from '../../lib/schema';
+import { url } from '../../lib/url';
+
+export function getStaticPaths() {
+  return getArticles().map((a) => ({ params: { slug: a.slug } }));
+}
+
+const all = getArticles();
+const a = all.find((x) => x.slug === Astro.params.slug)!;
+const path = `/articles/${a.slug}/`;
+const related = (a.related || []).map((s) => all.find((x) => x.slug === s)).filter(Boolean) as typeof all;
+const fmt = (d: string) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const { Content } = a;
+---
+<Base
+  title={a.seoTitle}
+  description={a.description}
+  path={path}
+  ogType="article"
+  noindex={a.draft}
+  schema={a.draft ? [] : [articleLd({ title: a.title, description: a.description, path, date: a.date, updated: a.updated })]}
+  crumbs={[{ name: 'Articles', path: '/articles/' }, { name: a.title, path }]}
+>
+  <article class="section" style="margin-top:24px">
+    <header>
+      <p class="eyebrow">{a.subject}</p>
+      <h1 style="margin-top:8px">{a.title}</h1>
+      <p class="small muted" style="margin-top:12px">
+        By Miftah Studios · Published <time datetime={a.date}>{fmt(a.date)}</time>
+        {a.updated && <> · Updated <time datetime={a.updated}>{fmt(a.updated)}</time></>}
+      </p>
+    </header>
+
+    {a.draft ? (
+      <div class="stack" style="margin-top:28px; max-width:720px">
+        <p class="open">Draft — this article is being written from our sourced Islamic library and will be published after religious review. Nothing below is final.</p>
+        <h2>What this article will cover</h2>
+        <ul>{(a.covers || []).map((c) => <li>{c}</li>)}</ul>
+      </div>
+    ) : (
+      <div class="prose" style="margin-top:28px"><Content /></div>
+    )}
+
+    <p class="small muted" style="margin-top:32px; max-width:720px"><strong>Sources &amp; corrections:</strong> every piece of religious content on Miftah Studios is sourced and reviewed by our founder before it is published. Spotted a mistake? <a href={url('/connect/')}>Tell us</a> and we’ll correct it openly.</p>
+    <div class="btn-row" style="margin-top:16px"><ShareButton title={a.title} text={a.title} path={path} label="Share this article" /></div>
+  </article>
+
+  {related.length > 0 && (
+    <section class="section" aria-labelledby="keep-h">
+      <h2 id="keep-h" style="margin-bottom:16px">Keep reading</h2>
+      <div class="grid">
+        {related.map((r) => <a class="card" href={url(`/articles/${r.slug}/`)}><p class="eyebrow">{r.subject}</p><h3 style="margin-top:6px">{r.title}</h3></a>)}
+      </div>
+    </section>
+  )}
+
+  <NextStep heading="Take a dhikr break" text="A tap counter that works on your phone, even offline." href={url('/dhikr/')} cta="Open the dhikr counter" />
+</Base>

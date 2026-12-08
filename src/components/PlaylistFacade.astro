@@ -1,0 +1,34 @@
+---
+// Click-to-load YouTube playlist (privacy-enhanced youtube-nocookie domain).
+// Nothing from YouTube loads until the visitor taps.
+interface Props { playlistId: string; title: string }
+const { playlistId, title } = Astro.props;
+const watchUrl = `https://www.youtube.com/playlist?list=${playlistId}`;
+---
+{playlistId ? (
+  <div class="facade yt-facade" data-list={playlistId} data-title={title}>
+    <div>
+      <button type="button" class="btn btn-gold" data-load>Play {title}</button>
+      <p class="small muted" style="margin-top:10px">Loads the YouTube player. Or <a href={watchUrl}>watch {title} on YouTube</a></p>
+    </div>
+  </div>
+) : (
+  <div class="facade">
+    <p class="open">[OPEN: YouTube playlist link for {title} — the player appears here once it's added in src/data/links.ts]</p>
+  </div>
+)}
+
+<script>
+  document.querySelectorAll<HTMLElement>('.yt-facade').forEach((box) => {
+    box.querySelector('[data-load]')?.addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/videoseries?list=${box.dataset.list}&autoplay=1&rel=0`;
+      f.title = `${box.dataset.title} — YouTube playlist`;
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.setAttribute('allowfullscreen', '');
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      box.replaceChildren(f);
+      f.focus();
+    });
+  });
+</script>

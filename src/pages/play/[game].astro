@@ -1,0 +1,118 @@
+---
+// One arcade cabinet: the live game plays here, framed from its own GitHub Pages address.
+// Nothing loads from the game until the player presses Start (keeps the page fast).
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import ShareButton from '../../components/ShareButton.astro';
+import { url, abs } from '../../lib/url';
+import { GAMES } from '../../data/links';
+
+export function getStaticPaths() {
+  return GAMES.map((g) => ({ params: { game: g.slug } }));
+}
+
+// Titles ≤ 60, descriptions 140–155.
+const SEO: Record<string, { title: string; description: string }> = {
+  'adhkar-arcade': {
+    title: 'Play Adhkar Arcade — Free Dhikr Game | Miftah Arcade',
+    description: 'Play Adhkar Arcade free in your browser: count your dhikr, raise a companion and earn arcade time for skill games. Made for Muslim teens. No sign-up.',
+  },
+  'madih-light': {
+    title: 'Play Madih Light — Islamic Rhythm Game | Miftah Arcade',
+    description: 'Play Madih Light free in your browser: a rhythm game of light set to madih. Move the glowing orb on the beat to clear the shadows. Headphones on.',
+  },
+};
+
+const g = GAMES.find((x) => x.slug === Astro.params.game)!;
+const others = GAMES.filter((x) => x.slug !== g.slug);
+const path = `/play/${g.slug}/`;
+const art = import.meta.glob<{ default: ImageMetadata }>('../../assets/games/*.jpg', { eager: true });
+const img = art[`../../assets/games/${g.slug}.jpg`]?.default;
+---
+<Base
+  title={SEO[g.slug].title}
+  description={SEO[g.slug].description}
+  path={path}
+  ogImage={`/og/${g.slug}.png`}
+  crumbs={[{ name: 'Arcade', path: '/play/' }, { name: g.name, path }]}
+  schema={[{
+    '@context': 'https://schema.org',
+    '@type': 'VideoGame',
+    name: g.name,
+    description: g.blurb,
+    url: abs(path),
+    genre: g.genre,
+    gamePlatform: 'Web browser',
+    applicationCategory: 'Game',
+    operatingSystem: 'Any',
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    publisher: { '@type': 'Organization', name: 'Miftah Studios' },
+    sameAs: g.url,
+  }]}
+>
+  <section class="hero" style="padding-bottom:8px">
+    <p class="eyebrow">Miftah Arcade · {g.kind}</p>
+    <h1 style="margin-top:6px">{g.name}</h1>
+    <p class="lede">{g.blurb}</p>
+  </section>
+
+  <section class="section" aria-label={`${g.name} game`}>
+    <div class="stage" data-src={g.url} data-name={g.name}>
+      {img && <Image src={img} alt="" width={960} height={540} class="poster" loading="eager" />}
+      <div class="start">
+        <button type="button" class="btn btn-gold big" data-start>Start {g.name}</button>
+        <p class="small">Free · no sign-up · {g.slug === 'madih-light' ? 'headphones on' : 'progress saves on this device'}</p>
+      </div>
+    </div>
+    <div class="btn-row" style="margin-top:12px">
+      <a class="btn" href={g.url}>Open full screen</a>
+      <a class="btn" href={url('/play/')}>Back to the arcade</a>
+      <ShareButton title={`${g.name} — Miftah Arcade`} text={`Play ${g.name} with me`} path={path} />
+    </div>
+  </section>
+
+  <section class="section split2">
+    <div class="card">
+      <h2>How to play</h2>
+      <ol class="how">{g.howTo.map((s) => <li>{s}</li>)}</ol>
+      {g.status === 'playtest' && <p style="margin-top:12px"><a href={url('/playtest/')}>Help test {g.name}</a> — your feedback shapes the game.</p>}
+    </div>
+    {others.length > 0 && (
+      <div class="card">
+        <h2>More in the arcade</h2>
+        <ul class="more">{others.map((o) => <li><a href={url(`/play/${o.slug}/`)}>{o.name}</a> — {o.blurb}</li>)}</ul>
+      </div>
+    )}
+  </section>
+</Base>
+
+<style>
+  .stage {
+    position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: 82vh; border-radius: 18px; overflow: hidden;
+    background: #000; border: 3px solid #050c08; box-shadow: 0 0 0 4px rgba(201, 162, 39, 0.18), 0 0 32px rgba(201, 162, 39, 0.15);
+    display: grid; place-items: center;
+  }
+  @media (max-width: 719px) { .stage { aspect-ratio: 9 / 14; max-height: 78vh; } }
+  .stage :global(.poster) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.5; }
+  /* :global — the iframe is created by script, so it has no scoped-style attribute. */
+  .stage :global(iframe) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; }
+  .start { position: relative; text-align: center; display: grid; gap: 10px; background: rgba(0, 0, 0, 0.6); padding: 18px 22px; border-radius: 16px; }
+  .big { min-height: 56px; padding: 0 28px; font-size: 1.1rem; }
+  .split2 { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); }
+  .how, .more { padding-left: 1.2em; display: grid; gap: 8px; margin-top: 10px; }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.stage').forEach((stage) => {
+    stage.querySelector('[data-start]')?.addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.src = stage.dataset.src!;
+      f.title = `${stage.dataset.name} — game`;
+      f.allow = 'autoplay; fullscreen; gamepad';
+      stage.replaceChildren(f);
+      stage.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+      f.focus({ preventScroll: true });
+    });
+  });
+</script>

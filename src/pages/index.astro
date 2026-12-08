@@ -1,0 +1,125 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import StreamStatus from '../components/StreamStatus.astro';
+import TwitchFacade from '../components/TwitchFacade.astro';
+import DhikrCounter from '../components/DhikrCounter.astro';
+import ShareButton from '../components/ShareButton.astro';
+import NextStep from '../components/NextStep.astro';
+import cover from '../assets/unlock-your-heart-album-cover.jpg';
+import { url } from '../lib/url';
+import { organization, website } from '../lib/schema';
+import { ALBUM, GAMES, TWITCH, WATCH_SERIES } from '../data/links';
+import { HOME_FEATURE } from '../config/site';
+import { getArticles } from '../lib/articles';
+
+const all = getArticles();
+const articles = all.slice(0, 2);
+// Hero: the stream, unless HOME_FEATURE is 'articles' AND an article is published.
+const lead = HOME_FEATURE === 'articles' ? all.find((a) => !a.draft) : undefined;
+---
+<Base
+  title="Miftah Studios | Islamic Radio, Nasheeds & Games for Youth"
+  description="Islamic radio, English madih, nasheeds, reminders and free skill-based games for Muslim teens and youth in the West. Listen, play and share today."
+  path="/"
+  schema={[organization(), website()]}
+>
+  {lead ? (
+    <section class="hero">
+      <p class="eyebrow">New on Miftah · {lead.subject}</p>
+      <h1>{lead.title}</h1>
+      <p class="lede">{lead.description}</p>
+      <div class="btn-row" style="margin-top:20px">
+        <a class="btn btn-gold" href={url(`/articles/${lead.slug}/`)}>Read it now</a>
+        <a class="btn" href="#radio">Listen to the radio</a>
+      </div>
+    </section>
+  ) : (
+    <section id="radio" class="hero radio-hero" aria-labelledby="radio-h">
+      <StreamStatus />
+      <h1 id="radio-h" style="margin-top:14px">Miftah Learning Corner: 24/7 nasheed radio.</h1>
+      <p class="lede">Nasheeds and reminders around the clock on Twitch. Tap play — nothing heavy loads until you do.</p>
+      <div class="radio-player"><TwitchFacade /></div>
+      <div class="btn-row" style="margin-top:16px">
+        <a class="btn btn-gold" href={TWITCH.url}>Listen on Twitch</a>
+        <ShareButton title="Miftah Learning Corner radio" text="24/7 nasheed radio from Miftah Studios" path="/listen/" />
+      </div>
+    </section>
+  )}
+
+  <nav class="tiles section" style="margin-top:24px" aria-label="Jump to">
+    <a class="card tile" href={url('/listen/')}><span class="eyebrow">Listen</span><strong>24/7 Radio</strong></a>
+    <a class="card tile" href={url('/music/')}><span class="eyebrow">Music</span><strong>Albums</strong></a>
+    <a class="card tile" href={url('/play/')}><span class="eyebrow">Play</span><strong>Arcade</strong></a>
+    <a class="card tile" href={url('/watch/')}><span class="eyebrow">Watch</span><strong>Videos</strong></a>
+  </nav>
+
+  {lead && (
+    <section id="radio" class="card radio section" aria-labelledby="radio-h2">
+      <StreamStatus />
+      <h2 id="radio-h2" style="margin-top:14px">Miftah Learning Corner radio</h2>
+      <p class="muted" style="margin:8px 0 18px">Nasheeds and reminders on Twitch, around the clock.</p>
+      <TwitchFacade />
+    </section>
+  )}
+
+  <div class="section" style="margin-top:16px">
+    <DhikrCounter compact />
+  </div>
+
+  <section class="card album section" aria-labelledby="album-h">
+    <Image src={cover} alt="Unlock Your Heart album cover: a stone archway framing Madinah at dusk, with a key drawn in cloud in the sky" width={200} height={200} class="cover" />
+    <div>
+      <p class="eyebrow">Album · {ALBUM.artist}</p>
+      <h2 id="album-h" style="margin-top:6px">{ALBUM.title}</h2>
+      <p class="muted" style="margin:6px 0 16px">{ALBUM.tracks.length} tracks of original English madih.</p>
+      <div class="btn-row">
+        <a class="btn btn-gold" href={ALBUM.spotify}>Spotify</a>
+        <a class="btn" href={ALBUM.apple}>Apple Music</a>
+        <a class="btn" href={ALBUM.suno}>Suno</a>
+        <a class="btn" href={url('/album/unlock-your-heart/')}>Tracklist</a>
+        <ShareButton title={`${ALBUM.title} by ${ALBUM.artist}`} text="Listen to Unlock Your Heart by MIFTAH" path="/album/unlock-your-heart/" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="games-h">
+    <div class="section-head"><h2 id="games-h">Miftah Arcade</h2><a href={url('/play/')}>Enter the arcade</a></div>
+    <div class="grid">
+      {GAMES.map((g) => (
+        <a class="card" href={url(`/play/${g.slug}/`)}><p class="eyebrow">{g.kind}</p><h3 style="margin-top:6px">{g.name}</h3><p class="muted">{g.blurb}</p><span class="go">Play {g.name}</span></a>
+      ))}
+      <a class="card card-gold" href={url('/playtest/')}><h3>Madih Light needs playtesters</h3><p>About 15 minutes, headphones on, then a few questions. Your answers shape the game.</p><span class="go">See how to playtest</span></a>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="watch-h">
+    <div class="section-head"><h2 id="watch-h">Watch</h2><a href={url('/watch/')}>All videos</a></div>
+    <div class="grid">
+      {WATCH_SERIES.map((s) => (
+        <a class="card" href={url(`/watch/${s.slug}/`)}><h3>{s.name}</h3><p class="muted">{s.lede}</p><span class="go">Watch {s.name}</span></a>
+      ))}
+    </div>
+  </section>
+
+  {articles.length > 0 && (
+    <section class="section" aria-labelledby="read-h">
+      <div class="section-head"><h2 id="read-h">Read</h2><a href={url('/articles/')}>All articles</a></div>
+      <div class="grid">
+        {articles.map((a) => (
+          <a class="card" href={url(`/articles/${a.slug}/`)}><p class="eyebrow">{a.subject}{a.draft ? ' · Draft' : ''}</p><h3 style="margin-top:6px">{a.title}</h3></a>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <NextStep heading="Start with the album" text="Eleven tracks of English madih from MIFTAH." href={ALBUM.spotify} cta="Listen on Spotify" />
+</Base>
+
+<style>
+  .radio-hero .radio-player { margin-top: 20px; max-width: 880px; }
+  .radio { background: linear-gradient(160deg, var(--surface-2), #0a2016); }
+  .album { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; }
+  .album > div { flex: 1 1 300px; min-width: 0; }
+  .album :global(.cover) { width: 200px; height: 200px; object-fit: cover; border-radius: 16px; }
+</style>

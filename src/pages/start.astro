@@ -1,0 +1,43 @@
+---
+// Link-in-bio page for Instagram / Threads / TikTok bios: miftahstudios.github.io/miftah-learning-corner/start/
+// Fast, no embeds. Edit the order to match whatever you're promoting this week.
+import Base from '../layouts/Base.astro';
+import StreamStatus from '../components/StreamStatus.astro';
+import { url } from '../lib/url';
+import { ALBUM, TWITCH, GAMES } from '../data/links';
+import { getArticles } from '../lib/articles';
+const latest = getArticles().find((a) => !a.draft);
+const links = [
+  { label: `Listen to ${ALBUM.title}`, sub: `${ALBUM.artist} · Spotify`, href: ALBUM.spotify, gold: true },
+  { label: 'Tune in to the radio', sub: 'Miftah Learning Corner on Twitch', href: TWITCH.url },
+  { label: 'Miftah Arcade', sub: `Play ${GAMES.map((g) => g.name).join(' and ')} free`, href: url('/play/') },
+  { label: 'Playtest Madih Light', sub: 'About 15 minutes · headphones on', href: url('/playtest/') },
+  { label: 'Dhikr counter', sub: 'Tap to count, works offline', href: url('/dhikr/') },
+  ...(latest ? [{ label: latest.title, sub: 'Latest article', href: url(`/articles/${latest.slug}/`) }] : []),
+  { label: 'Everything on Miftah Studios', sub: 'The full site', href: url('/') },
+];
+---
+<Base
+  title="Start Here — Miftah Studios Links"
+  description="All the Miftah Studios links in one place: the Unlock Your Heart album, the radio on Twitch, free Islamic games, the playtest and dhikr counter."
+  path="/start/"
+  noindex
+>
+  <section style="max-width:520px; margin:32px auto 0; text-align:center">
+    <h1 style="font-size:2rem">Miftah Studios</h1>
+    <p class="muted" style="margin:8px 0 14px">Islamic music, games and reminders.</p>
+    <StreamStatus />
+    <ul class="links">
+      {links.map((l) => (
+        <li><a class:list={['card', { 'card-gold': l.gold }]} href={l.href}><strong>{l.label}</strong><span>{l.sub}</span></a></li>
+      ))}
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .links { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 10px; }
+  .links a { display: flex; flex-direction: column; gap: 2px; padding: 16px 20px; }
+  .links strong { font: 700 1.1rem var(--heading); }
+  .links span { font-size: 0.9rem; opacity: 0.85; }
+</style>

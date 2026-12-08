@@ -1,0 +1,65 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import ShareButton from '../../components/ShareButton.astro';
+import NextStep from '../../components/NextStep.astro';
+import cover from '../../assets/unlock-your-heart-album-cover.jpg';
+import { ALBUM } from '../../data/links';
+import { musicGroup, musicAlbum } from '../../lib/schema';
+import { url, abs } from '../../lib/url';
+import { SITE_URL } from '../../config/deploy.mjs';
+
+const big = await getImage({ src: cover, width: 1200, height: 1200, format: 'jpg' });
+const coverAbs = new URL(big.src, SITE_URL).href;
+---
+<Base
+  title="Unlock Your Heart by MIFTAH — English Madih Album"
+  description="Unlock Your Heart is the debut album from MIFTAH: 11 tracks of original English madih. Listen on Spotify, Apple Music or Suno and see the tracklist."
+  path="/album/unlock-your-heart/"
+  ogImage="/og/unlock-your-heart.png"
+  ogType="music.album"
+  schema={[musicGroup(), musicAlbum(coverAbs)]}
+  crumbs={[{ name: 'Music', path: '/music/' }, { name: 'Unlock Your Heart', path: '/album/unlock-your-heart/' }]}
+>
+  <section class="album-hero section" style="margin-top:24px">
+    <Image src={cover} alt="Unlock Your Heart album cover: a stone archway framing Madinah at dusk, with a key drawn in cloud in the sky" widths={[320, 640, 960]} sizes="(min-width: 720px) 420px, 100vw" loading="eager" fetchpriority="high" class="cover" />
+    <div>
+      <p class="eyebrow">Album · {ALBUM.artist}</p>
+      <h1 style="margin-top:8px">{ALBUM.title}</h1>
+      <p class="lede">{ALBUM.tracks.length} tracks of original English madih — the debut album from {ALBUM.artist}.</p>
+      <div class="btn-row" style="margin-top:20px">
+        <a class="btn btn-gold" href={ALBUM.spotify}>Listen on Spotify</a>
+        <a class="btn" href={ALBUM.apple}>Listen on Apple Music</a>
+        <a class="btn" href={ALBUM.suno}>Listen on Suno</a>
+        <ShareButton title={`${ALBUM.title} by ${ALBUM.artist}`} text="Listen to Unlock Your Heart by MIFTAH" path="/album/unlock-your-heart/" label="Share the album" />
+      </div>
+      {!ALBUM.spotifyArtist && <p class="open small" style="margin-top:14px">[OPEN: "Follow MIFTAH on Spotify" link — waiting for the verified artist profile URL]</p>}
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="tl-h">
+    <h2 id="tl-h" style="margin-bottom:12px">Tracklist</h2>
+    <ol class="tracks">
+      {ALBUM.tracks.map((t, i) => (
+        <li>
+          <span class="n">{String(i + 1).padStart(2, '0')}</span>
+          {t.ar ? <span lang="ar" dir="rtl" class="ar">{t.title}</span> : <span>{t.title}</span>}
+          {t.suffix && <span> {t.suffix}</span>}
+        </li>
+      ))}
+    </ol>
+    <p class="small muted" style="margin-top:12px">Suno exclusive: <strong>{ALBUM.sunoExclusive}</strong> — <a href={ALBUM.suno}>listen on Suno</a>.</p>
+  </section>
+
+  <NextStep heading="Play to the beat" text="Madih Light is a rhythm game set to madih — and it needs playtesters." href={url('/playtest/')} cta="Become a playtester" />
+</Base>
+
+<style>
+  .album-hero { display: flex; flex-wrap: wrap; gap: 32px; align-items: center; }
+  .album-hero > div { flex: 1 1 340px; min-width: 0; }
+  .album-hero :global(.cover) { width: min(420px, 100%); aspect-ratio: 1 / 1; object-fit: cover; border-radius: 20px; }
+  .tracks { list-style: none; margin: 0; padding: 0; columns: 2 300px; column-gap: 40px; }
+  .tracks li { break-inside: avoid; display: flex; gap: 14px; align-items: baseline; padding: 12px 0; border-top: 1px solid var(--line); font-weight: 600; }
+  .n { color: var(--gold); font-family: var(--heading); }
+  .ar { font-size: 1.3rem; }
+</style>

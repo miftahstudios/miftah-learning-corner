@@ -1,0 +1,53 @@
+---
+import { url } from '../lib/url';
+import { SOCIALS } from '../data/links';
+import { ORG } from '../config/site';
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <p class="name">{ORG.name}</p>
+        <p class="muted small">Islamic radio, music, games and reminders for Muslim youth in the West.</p>
+      </div>
+      <nav aria-label="Site">
+        <h2>Explore</h2>
+        <ul>
+          <li><a href={url('/listen/')}>24/7 radio</a></li>
+          <li><a href={url('/watch/')}>Videos</a></li>
+          <li><a href={url('/album/unlock-your-heart/')}>Unlock Your Heart</a></li>
+          <li><a href={url('/play/')}>Games</a></li>
+          <li><a href={url('/articles/')}>Articles</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="About">
+        <h2>About</h2>
+        <ul>
+          <li><a href={url('/about/')}>About Miftah Studios</a></li>
+          <li><a href={url('/press/')}>Press kit</a></li>
+          <li><a href={url('/partners/')}>Partners</a></li>
+          <li><a href={url('/connect/')}>Connect</a></li>
+          <li><a href={url('/privacy/')}>Privacy</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Social">
+        <h2>Follow</h2>
+        <ul>
+          {SOCIALS.map((s) => <li><a href={s.url} rel="me noopener">{s.name}</a></li>)}
+        </ul>
+      </nav>
+    </div>
+    <p class="copy small muted">© 2026 {ORG.name} · {ORG.tagline}</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer { margin-top: 72px; border-top: 1px solid var(--line); padding: 40px 0 32px; }
+  .cols { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); }
+  .name { font: 700 1.2rem var(--heading); margin-bottom: 6px; }
+  h2 { font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li a { display: inline-flex; min-height: 44px; align-items: center; color: var(--text); text-decoration: none; }
+  li a:hover { color: var(--gold-bright); }
+  .copy { margin-top: 24px; }
+</style>
