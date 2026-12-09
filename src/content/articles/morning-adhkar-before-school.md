@@ -9,7 +9,7 @@ covers:
   - Why a short morning routine is easier to keep than a long one
   - Fitting the adhkar around getting ready and the commute
   - The adhkar themselves — wording from our sourced Islamic library
-  - Using the Miftah dhikr counter to keep count
+  - Using the Miftah adhkar checklist to keep track
 related:
   - istighfar
   - staying-consistent-with-prayer

@@ -19,7 +19,7 @@ Naming: "${ORG.name}" is the organisation and website. "${ORG.channel}" is only 
 - [Listen — 24/7 radio](${abs('/listen/')}): the ${ORG.channel} stream on Twitch (${TWITCH.url}). "24/7" is the format; the page shows the current on-air status.
 - [Unlock Your Heart](${abs('/album/unlock-your-heart/')}): debut album by ${ORG.artist}, ${ALBUM.tracks.length} tracks of original English madih. Spotify: ${ALBUM.spotify} · Apple Music: ${ALBUM.apple}
 - [Miftah Arcade](${abs('/play/')}): skill-based Islamic browser games (no chance mechanics), playable on the site: ${GAMES.map((g) => `[${g.name}](${abs(`/play/${g.slug}/`)})`).join(', ')}.
-- [Dhikr counter](${abs('/dhikr/')}): morning, evening and anytime adhkar with Arabic, transliteration and meaning (wording from Adhkar Arcade).
+- [Dhikr](${abs('/dhikr/')}): a daily checklist of the morning, evening and anytime adhkar with Arabic, transliteration and meaning (wording from Adhkar Arcade); repeated dhikr have a tap counter, and progress resets each day and stays on the device.
 - [Music](${abs('/music/')}): albums by MIFTAH — Unlock Your Heart and Key to Light (released 2026-12-07).
 - [Playtest Madih Light](${abs('/playtest/')}): how to sign up to playtest the rhythm game Madih Light.
 - [Merch](${abs('/merch/')}): Miftah Studios merchandise (hoodies, tees, totes, stickers), printed on demand and sold through a Fourthwall shop. ${MERCH.status === 'open' ? 'The shop is open.' : `Opening ${MERCH.launchText}; not on sale yet.`}

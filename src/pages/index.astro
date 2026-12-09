@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import StreamStatus from '../components/StreamStatus.astro';
 import TwitchFacade from '../components/TwitchFacade.astro';
-import DhikrCounter from '../components/DhikrCounter.astro';
+import { DHIKR_SETS, ADHKAR_KEY } from '../data/dhikr';
 import ShareButton from '../components/ShareButton.astro';
 import NextStep from '../components/NextStep.astro';
 import cover from '../assets/unlock-your-heart-album-cover.jpg';
@@ -63,9 +63,28 @@ const lead = HOME_FEATURE === 'articles' ? all.find((a) => !a.draft) : undefined
     </section>
   )}
 
-  <div class="section" style="margin-top:16px">
-    <DhikrCounter compact />
-  </div>
+  <section class="card dhikr-card section" aria-labelledby="dhikr-h" data-adhkar-key={ADHKAR_KEY} data-totals={JSON.stringify(Object.fromEntries(DHIKR_SETS.map((s) => [s.name, { label: s.label, total: s.items.length }])))}>
+    <div>
+      <p class="eyebrow">Daily dhikr</p>
+      <h2 id="dhikr-h" style="margin-top:6px">Morning &amp; evening adhkar</h2>
+      <p class="muted" data-dhikr-progress style="margin-top:6px">Check off each one as you go.</p>
+    </div>
+    <a class="btn btn-gold" href={url('/dhikr/')}>Open the Dhikr tab</a>
+  </section>
+  <script>
+    // Today's progress from the Dhikr tab's checklist (stays on this device).
+    const card = document.querySelector<HTMLElement>('[data-adhkar-key]');
+    try {
+      const st = JSON.parse(localStorage.getItem(card!.dataset.adhkarKey!) || 'null');
+      const d = new Date();
+      const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      const totals = JSON.parse(card!.dataset.totals || '{}');
+      if (st && st.date === today && totals[st.set]) {
+        const done = Object.keys(st.done || {}).filter((k) => k.startsWith(`${st.set}:`)).length;
+        if (done) card!.querySelector('[data-dhikr-progress]')!.textContent = `${totals[st.set].label}: ${done} of ${totals[st.set].total} done today.`;
+      }
+    } catch {}
+  </script>
 
   <section class="card album section" aria-labelledby="album-h">
     <Image src={cover} alt="Unlock Your Heart album cover: a stone archway framing Madinah at dusk, with a key drawn in cloud in the sky" width={200} height={200} class="cover" />
@@ -119,6 +138,7 @@ const lead = HOME_FEATURE === 'articles' ? all.find((a) => !a.draft) : undefined
 <style>
   .radio-hero .radio-player { margin-top: 20px; max-width: 880px; }
   .radio { background: linear-gradient(160deg, var(--surface-2), #0a2016); }
+  .dhikr-card { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; margin-top: 16px; background: var(--surface-2); border-color: var(--line-strong); }
   .album { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; }
   .album > div { flex: 1 1 300px; min-width: 0; }
   .album :global(.cover) { width: 200px; height: 200px; object-fit: cover; border-radius: 16px; }

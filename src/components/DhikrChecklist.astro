@@ -1,0 +1,203 @@
+---
+// Daily adhkar checklist: Morning / Evening / Anytime sets imported from Adhkar Arcade.
+// Check each dhikr off as you say it. Repeated dhikr have a tap counter that ticks the box
+// when the number is reached. Progress stays on this device and resets each new day.
+import { DHIKR_SETS, ADHKAR_KEY } from '../data/dhikr';
+import ShareButton from './ShareButton.astro';
+
+const sets = DHIKR_SETS.filter((s) => s.items.length);
+const SOURCE_TODO = "[Source: to be added from Hannah's library]";
+---
+<section class="adhkar" data-adhkar data-key={ADHKAR_KEY} data-sets={JSON.stringify(sets.map((s) => s.name))}>
+  <div class="tabs" role="tablist" aria-label="Which adhkar">
+    {sets.map((s, i) => (
+      <button type="button" role="tab" class="tab" id={`tab-${s.name}`} aria-controls={`set-${s.name}`} aria-selected={i === 0 ? 'true' : 'false'} data-tab={s.name}>{s.label}</button>
+    ))}
+  </div>
+
+  {sets.map((s, si) => (
+    <div class="set" id={`set-${s.name}`} role="tabpanel" aria-labelledby={`tab-${s.name}`} data-set={s.name} hidden={si !== 0}>
+      <div class="progress">
+        <p class="count" aria-live="polite" data-progress>{s.label}: 0 of {s.items.length} done today</p>
+        <div class="bar" aria-hidden="true"><span data-bar></span></div>
+      </div>
+      <p class="all-done" data-alldone hidden>All {s.label.toLowerCase()} adhkar done today.</p>
+
+      <ol class="list">
+        {s.items.map((d, i) => {
+          const key = `${s.name}:${d.id}`;
+          return (
+            <li class="item" data-item={key} data-target={d.count}>
+              <div class="head">
+                <label class="check">
+                  <input type="checkbox" data-done aria-label={`Done: ${s.label} dhikr ${i + 1}`} />
+                  <span class="box" aria-hidden="true"></span>
+                </label>
+                <button type="button" class="title" data-toggle aria-expanded="true">
+                  <span class="n">{i + 1}.</span>
+                  <span class="name">{d.transliteration}</span>
+                  <span class="times">{d.count > 1 ? `${d.count}×` : 'Once'}</span>
+                </button>
+              </div>
+              <div class="body" data-body>
+                <p lang="ar" dir="rtl" class="ar">{d.arabic}</p>
+                <p class="tr">{d.transliteration}</p>
+                <p class="mn">{d.meaning}</p>
+                {d.note && <p class="note small">{d.note}</p>}
+                <p class="src small">{d.source ? `Source: ${d.source}` : SOURCE_TODO}</p>
+                {d.count > 1 && (
+                  <button type="button" class="tap" data-tap>
+                    <span class="tap-num"><span data-n>0</span> / {d.count}</span>
+                    <span class="tap-sub" data-tapsub>Tap to count</span>
+                  </button>
+                )}
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+
+      <div class="row">
+        <button type="button" class="btn" data-reset>Start over</button>
+      </div>
+    </div>
+  ))}
+
+  <div class="row share"><ShareButton title="Adhkar checklist — Miftah Studios" text="Check off your morning and evening adhkar with me" path="/dhikr/" label="Share" /></div>
+  <noscript><p class="small">Checking off needs JavaScript. All the adhkar are listed above.</p></noscript>
+</section>
+
+<style>
+  .adhkar { display: grid; gap: 16px; }
+  .tabs { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); justify-self: center; }
+  .tab { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 0; background: transparent; color: var(--text); font: 600 0.95rem inherit; cursor: pointer; }
+  .tab[aria-selected='true'] { background: var(--gold); color: var(--bg); }
+
+  .set { display: grid; gap: 14px; }
+  .set[hidden], .all-done[hidden] { display: none; }
+  /* Let the one-line titles shrink instead of widening the grid. */
+  .adhkar > *, .set > *, .list > * { min-width: 0; }
+  .progress { display: grid; gap: 8px; }
+  .count { font-weight: 600; }
+  .bar { height: 10px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+  .bar span { display: block; height: 100%; width: 0; background: var(--gold-bright); transition: width .25s; }
+  .all-done { background: var(--gold); color: var(--bg); font-weight: 700; border-radius: 14px; padding: 12px 16px; text-align: center; }
+
+  .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .item { background: var(--cream); color: var(--bg); border-radius: 18px; padding: 10px 14px 14px; }
+  .head { display: flex; align-items: center; gap: 8px; }
+  .check { position: relative; flex: none; width: 44px; height: 44px; display: grid; place-items: center; cursor: pointer; }
+  .check input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+  .box { width: 28px; height: 28px; border-radius: 8px; border: 2.5px solid var(--bg); display: grid; place-items: center; background: #fff; }
+  .check input:checked + .box { background: var(--bg); border-color: var(--bg); }
+  .check input:checked + .box::after { content: ''; width: 8px; height: 14px; border: solid var(--gold-bright); border-width: 0 3px 3px 0; transform: translateY(-2px) rotate(45deg); }
+  .check input:focus-visible + .box { outline: 3px solid #8a6d12; outline-offset: 3px; }
+  .title { flex: 1; min-width: 0; min-height: 44px; display: flex; align-items: center; gap: 8px; background: none; border: 0; padding: 0; color: inherit; font: 600 1rem inherit; text-align: left; cursor: pointer; }
+  .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .n { color: #3b4a40; }
+  .times { flex: none; font-size: 0.8rem; font-weight: 700; background: rgba(6, 23, 15, 0.08); border-radius: 999px; padding: 4px 10px; }
+
+  .body { display: grid; gap: 8px; padding: 6px 4px 0; text-align: center; }
+  .ar { font-family: 'Amiri', serif; font-size: 1.7rem; line-height: 1.9; }
+  .tr { font-weight: 600; }
+  .mn { color: #2f3d34; }
+  .note { color: #3b4a40; font-style: italic; }
+  .src { color: #6b5410; border: 1px dashed #8a6d12; border-radius: 10px; padding: 6px 10px; justify-self: center; }
+  .tap { justify-self: center; width: 100%; max-width: 280px; min-height: 96px; margin-top: 4px; border: 0; border-radius: 20px; background: var(--bg); color: var(--text); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  .tap:active { background: #0e2a1d; }
+  .tap-num { font: 700 2rem/1 var(--heading); }
+  .tap-sub { font-size: 0.85rem; font-weight: 600; color: var(--gold-bright); }
+
+  /* Checked items fold to one line (tap the line to open again). */
+  .item.done { background: #e9e2cf; }
+  .item.done .name { text-decoration: line-through; text-decoration-color: rgba(6, 23, 15, 0.4); }
+  .item.done:not(.open) .body { display: none; }
+  .item.done .tap { outline: 3px solid var(--gold); }
+
+  .row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-adhkar]').forEach((root) => {
+    const KEY = root.dataset.key!;
+    const names: string[] = JSON.parse(root.dataset.sets || '[]');
+    type State = { date: string; set: string; done: Record<string, boolean>; counts: Record<string, number> };
+    const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+    let st: State | null = null;
+    try { st = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch {}
+    try { localStorage.removeItem('miftah-dhikr-v2'); } catch {}
+    const defaultSet = new Date().getHours() < 12 ? 'morning' : 'evening';
+    if (!st || typeof st !== 'object') st = { date: today(), set: defaultSet, done: {}, counts: {} };
+    if (st.date !== today()) st = { date: today(), set: st.set || defaultSet, done: {}, counts: {} };
+    if (!names.includes(st.set)) st.set = names[0];
+    const s = st;
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch {} };
+
+    const renderSet = (panel: HTMLElement) => {
+      const items = [...panel.querySelectorAll<HTMLElement>('[data-item]')];
+      let done = 0;
+      for (const it of items) {
+        const k = it.dataset.item!;
+        const target = Number(it.dataset.target) || 1;
+        const isDone = !!s.done[k];
+        if (isDone) done++;
+        it.classList.toggle('done', isDone);
+        const cb = it.querySelector<HTMLInputElement>('[data-done]')!;
+        cb.checked = isDone;
+        const n = Math.min(s.counts[k] || 0, target);
+        const num = it.querySelector('[data-n]');
+        if (num) num.textContent = String(n);
+        const sub = it.querySelector('[data-tapsub]');
+        if (sub) sub.textContent = n >= target ? 'Done' : 'Tap to count';
+        const open = !isDone || it.classList.contains('open');
+        it.querySelector('[data-toggle]')!.setAttribute('aria-expanded', String(open));
+      }
+      const label = root.querySelector(`[data-tab="${panel.dataset.set}"]`)?.textContent || '';
+      panel.querySelector('[data-progress]')!.textContent = `${label}: ${done} of ${items.length} done today`;
+      (panel.querySelector('[data-bar]') as HTMLElement).style.width = `${items.length ? (done / items.length) * 100 : 0}%`;
+      (panel.querySelector('[data-alldone]') as HTMLElement).hidden = done < items.length;
+    };
+
+    const showSet = () => {
+      root.querySelectorAll<HTMLElement>('[data-tab]').forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tab === s.set)));
+      root.querySelectorAll<HTMLElement>('[data-set]').forEach((p) => { p.hidden = p.dataset.set !== s.set; renderSet(p); });
+      save();
+    };
+
+    root.querySelectorAll<HTMLElement>('[data-tab]').forEach((t) => t.addEventListener('click', () => { s.set = t.dataset.tab!; showSet(); }));
+
+    root.querySelectorAll<HTMLElement>('[data-set]').forEach((panel) => {
+      panel.querySelectorAll<HTMLElement>('[data-item]').forEach((it) => {
+        const k = it.dataset.item!;
+        const target = Number(it.dataset.target) || 1;
+        it.querySelector<HTMLInputElement>('[data-done]')!.addEventListener('change', (e) => {
+          const on = (e.target as HTMLInputElement).checked;
+          if (on) s.done[k] = true; else delete s.done[k];
+          it.classList.remove('open');
+          renderSet(panel); save();
+        });
+        it.querySelector('[data-toggle]')!.addEventListener('click', () => {
+          if (!it.classList.contains('done')) return;
+          it.classList.toggle('open');
+          renderSet(panel);
+        });
+        it.querySelector('[data-tap]')?.addEventListener('click', () => {
+          const n = (s.counts[k] || 0) + 1;
+          if (n > target) return;
+          s.counts[k] = n;
+          if (n === target) { s.done[k] = true; it.classList.remove('open'); navigator.vibrate?.(60); }
+          renderSet(panel); save();
+        });
+      });
+      panel.querySelector('[data-reset]')!.addEventListener('click', () => {
+        const prefix = `${panel.dataset.set}:`;
+        for (const k of Object.keys(s.done)) if (k.startsWith(prefix)) delete s.done[k];
+        for (const k of Object.keys(s.counts)) if (k.startsWith(prefix)) delete s.counts[k];
+        panel.querySelectorAll('.open').forEach((x) => x.classList.remove('open'));
+        renderSet(panel); save();
+      });
+    });
+
+    showSet();
+  });
+</script>

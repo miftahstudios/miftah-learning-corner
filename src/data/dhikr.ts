@@ -33,3 +33,6 @@ export const DHIKR_SETS: { name: SetName; label: string; items: Dhikr[] }[] = [
 ];
 
 export const DHIKR_MISSING_SOURCES = [...byId.values()].filter((d) => !d.source).map((d) => d.id);
+
+/** localStorage key for the daily adhkar checklist (shared by the Dhikr tab and the home card). */
+export const ADHKAR_KEY = 'miftah-adhkar-v3';

@@ -11,7 +11,7 @@ import { ALBUM, KEY_TO_LIGHT, TWITCH, GAMES, PARTNERS, PRESS_EMAIL } from '../da
   <div><dt>Radio</dt><dd>{ORG.channel}: a 24/7 nasheed stream on Twitch (<a href={TWITCH.url}>{TWITCH.channel}</a>), a Twitch Affiliate channel.</dd></div>
   <div><dt>Music</dt><dd>Two albums by {ORG.artist}: <a href={url('/album/unlock-your-heart/')}>{ALBUM.title}</a> (2026; {ALBUM.tracks.length} tracks plus a Suno-exclusive track) and <a href={url('/music/')}>{KEY_TO_LIGHT.title}</a> ({KEY_TO_LIGHT.trackCount} tracks, released December 7, 2026).</dd></div>
   <div><dt>Games</dt><dd>Live in the <a href={url('/play/')}>Miftah Arcade</a>: {GAMES.map((g) => g.name).join(' and ')}.</dd></div>
-  <div><dt>Also</dt><dd><a href={url('/watch/')}>Reminder videos</a>, a <a href={url('/dhikr/')}>dhikr counter</a> and <a href={url('/articles/')}>articles</a>.</dd></div>
+  <div><dt>Also</dt><dd><a href={url('/watch/')}>Reminder videos</a>, an <a href={url('/dhikr/')}>adhkar checklist</a> and <a href={url('/articles/')}>articles</a>.</dd></div>
   <div><dt>Founder</dt><dd>{ORG.founder}</dd></div>
   <div><dt>Tagline</dt><dd>{ORG.tagline}</dd></div>
   <div><dt>Works with</dt><dd>{PARTNERS.map((p) => p.name).join(', ')}. <a href={url('/partners/')}>More</a></dd></div>

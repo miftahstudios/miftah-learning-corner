@@ -6,7 +6,7 @@ export const GET: APIRoute = () =>
     JSON.stringify({
       name: 'Miftah Studios',
       short_name: 'Miftah',
-      description: 'Islamic radio, music, games and a dhikr counter.',
+      description: 'Islamic radio, music, games and an adhkar checklist.',
       start_url: url('/') + '?utm_source=homescreen',
       scope: url('/'),
       display: 'standalone',
@@ -18,7 +18,7 @@ export const GET: APIRoute = () =>
         { src: url('/icons/icon-512.png'), sizes: '512x512', type: 'image/png', purpose: 'maskable' },
       ],
       shortcuts: [
-        { name: 'Dhikr counter', url: url('/dhikr/') },
+        { name: 'Adhkar checklist', url: url('/dhikr/') },
         { name: 'Listen', url: url('/listen/') },
       ],
     }),

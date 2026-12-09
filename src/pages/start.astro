@@ -12,14 +12,14 @@ const links = [
   { label: 'Tune in to the radio', sub: 'Miftah Learning Corner on Twitch', href: TWITCH.url },
   { label: 'Miftah Arcade', sub: `Play ${GAMES.map((g) => g.name).join(' and ')} free`, href: url('/play/') },
   { label: 'Playtest Madih Light', sub: 'About 15 minutes · headphones on', href: url('/playtest/') },
-  { label: 'Dhikr counter', sub: 'Tap to count, works offline', href: url('/dhikr/') },
+  { label: 'Adhkar checklist', sub: 'Check off each one, works offline', href: url('/dhikr/') },
   ...(latest ? [{ label: latest.title, sub: 'Latest article', href: url(`/articles/${latest.slug}/`) }] : []),
   { label: 'Everything on Miftah Studios', sub: 'The full site', href: url('/') },
 ];
 ---
 <Base
   title="Start Here — Miftah Studios Links"
-  description="All the Miftah Studios links in one place: the Unlock Your Heart album, the radio on Twitch, free Islamic games, the playtest and dhikr counter."
+  description="All the Miftah Studios links in one place: the Unlock Your Heart album, the radio on Twitch, free Islamic games, the playtest and adhkar list."
   path="/start/"
   noindex
 >

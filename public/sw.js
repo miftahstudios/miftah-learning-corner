@@ -1,6 +1,6 @@
-// Minimal offline support: the dhikr counter and recently visited pages work without a connection.
+// Minimal offline support: the adhkar checklist and recently visited pages work without a connection.
 // Network-first for pages (always fresh when online), cache fallback when offline.
-const CACHE = 'miftah-v1';
+const CACHE = 'miftah-v2';
 const scope = self.registration.scope; // e.g. https://…/miftah-learning-corner/
 const PRECACHE = [scope, scope + 'dhikr/'];
 
