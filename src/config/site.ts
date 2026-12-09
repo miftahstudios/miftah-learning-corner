@@ -31,6 +31,28 @@ export const STREAM: {
 export const HOME_FEATURE: 'stream' | 'articles' = 'stream';
 
 /**
+ * The Merch shop (Fourthwall, print-on-demand).
+ *   status 'coming-soon' → the Merch tab shows the products and prices with NO buy links.
+ *                          Keep it here until Hannah has approved the samples: Fourthwall's
+ *                          "Coming Soon" page does NOT block purchases through direct links.
+ *   status 'open'        → each product gets its "Buy on the Miftah shop" button (productUrl
+ *                          in src/data/merch.ts) and the returns note is shown.
+ *   shopUrl              → the Fourthwall shop address. Empty = the "Get notified of drops"
+ *                          button is hidden. After the domain is connected:
+ *                          'https://shop.miftahstudios.com'
+ *   launchText           → plain wording for when the shop opens, e.g. 'January' or 'January 16'.
+ */
+export const MERCH: {
+  status: 'coming-soon' | 'open';
+  shopUrl: string;
+  launchText: string;
+} = {
+  status: 'coming-soon',
+  shopUrl: '',
+  launchText: 'January',
+};
+
+/**
  * Cookieless analytics (GoatCounter — free, no cookies, no personal data).
  * Create a site at goatcounter.com, then put its code here, e.g. 'miftahstudios'.
  * Empty = no analytics script is loaded at all.

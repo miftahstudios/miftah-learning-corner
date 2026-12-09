@@ -1,7 +1,7 @@
 ---
 import { url } from '../lib/url';
 import { SOCIALS } from '../data/links';
-import { ORG } from '../config/site';
+import { ORG, MERCH } from '../config/site';
 ---
 <footer class="site-footer">
   <div class="wrap">
@@ -9,6 +9,7 @@ import { ORG } from '../config/site';
       <div>
         <p class="name">{ORG.name}</p>
         <p class="muted small">Islamic radio, music, games and reminders for Muslim youth in the West.</p>
+        {MERCH.shopUrl && <a class="btn btn-ghost notify" href={MERCH.shopUrl} rel="noopener">Get notified of drops</a>}
       </div>
       <nav aria-label="Site">
         <h2>Explore</h2>
@@ -17,6 +18,7 @@ import { ORG } from '../config/site';
           <li><a href={url('/watch/')}>Videos</a></li>
           <li><a href={url('/album/unlock-your-heart/')}>Unlock Your Heart</a></li>
           <li><a href={url('/play/')}>Games</a></li>
+          <li><a href={url('/merch/')}>Merch</a></li>
           <li><a href={url('/articles/')}>Articles</a></li>
         </ul>
       </nav>
@@ -50,4 +52,5 @@ import { ORG } from '../config/site';
   li a { display: inline-flex; min-height: 44px; align-items: center; color: var(--text); text-decoration: none; }
   li a:hover { color: var(--gold-bright); }
   .copy { margin-top: 24px; }
+  .notify { margin-top: 12px; min-height: 44px; }
 </style>

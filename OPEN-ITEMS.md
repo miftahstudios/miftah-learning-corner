@@ -10,6 +10,34 @@ Every item below appears on the site as a visible gold **[OPEN …]**, **[DRAFT 
 | 3 | **GoatCounter site code** | `GOATCOUNTER_CODE` in `src/config/site.ts` | Turns on cookieless visit counts. |
 | 4 | **Google Search Console**: add and verify the domain with DNS, then submit `sitemap-index.xml` | Your Google account | Gets the site indexed. |
 
+## Merch shop (Fourthwall), opening in January
+The Merch tab (`/merch/`) is built. It shows the four products, prices, the three designs and the 10% sub discount, with **no buy links**. That's on purpose: Fourthwall's "Coming Soon" page doesn't block purchases made through direct product links, so the site publishes none until you approve the samples.
+
+Your steps, in order:
+1. **Create the Fourthwall shop** (Free plan) and connect your bank with Stripe Connect yourself. Payouts are monthly, with a $25 minimum.
+2. **Set the shop to Coming Soon** (Settings → site status), optionally with a password. That page carries Fourthwall's email signup.
+3. **Send me the shop address** (e.g. `yourshop.fourthwall.com`). I'll put it in `MERCH.shopUrl` in `src/config/site.ts`, which turns on the "Get notified of drops" button on the Merch tab and in the footer.
+4. **Create the four products** at the approved prices, and upload your three design files:
+
+   | Product | Printed on | Price |
+   |---|---|---|
+   | Tee | Bella+Canvas 3001 | $30 |
+   | Hoodie | Cotton Heritage M2580 | $55 |
+   | Tote | Econscious tote | $32 |
+   | Sticker | Kiss Cut Sticker | $6 |
+
+   **Which design goes on which product:** the site currently says all three designs are on every product. Tell me if that's wrong.
+5. **Key to Light design file:** send it to me too. The Merch tab shows "Design coming soon" until then.
+6. **Twitch subscriber discount:** connect your Twitch account in Fourthwall and add an auto-applied 10% discount for all tiers.
+7. **Order one sample of each product.**
+8. **Connect shop.miftahstudios.com**, following Fourthwall's custom-domain help. Add an A record for `shop`, and set it to DNS only (grey cloud) in Cloudflare. No paid plan is needed. Then send me the address.
+9. **Size guide:** on your shop's tee and hoodie pages, check that a size guide appears. If it doesn't, paste the chart from Fourthwall's catalog into each product's description. Also send me the measurements so I can show the chart on the Merch tab. Until then it shows a visible "[Size guide: …]" marker.
+10. **After you approve the samples:**
+    - Send me the product page links, the photos and the launch date.
+    - Set the shop live in Fourthwall.
+    - I'll then fill in each `productUrl` in `src/data/merch.ts` and set `MERCH.status = 'open'`. That shows the buy buttons and the returns note.
+11. **Announcements:** the copy is in `MERCH-LAUNCH-COPY.md`. Fill in `[DATE]` once the launch date is fixed.
+
 ## Content still needed
 - **Dhikr sources**: every dhikr shows "[Source: to be added from Hannah's library]". Add each source by id in `DHIKR_SOURCES` in `src/data/dhikr.ts`. The build log counts how many are still missing.
 - **Privacy wording**: the page is still a draft. The suggested line is "No cookies, no ads, no accounts; only anonymous, cookieless visit counts." It also needs a privacy contact.

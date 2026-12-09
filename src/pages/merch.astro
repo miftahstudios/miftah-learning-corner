@@ -1,0 +1,165 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import NextStep from '../components/NextStep.astro';
+import { url } from '../lib/url';
+import { MERCH } from '../config/site';
+import { TWITCH } from '../data/links';
+import { MERCH_DESIGNS, MERCH_PRODUCTS, TWITCH_SUB_DISCOUNT, SIZE_GUIDE_MISSING } from '../data/merch';
+import brandingKey from '../assets/merch/branding-key.png';
+import crescent from '../assets/merch/crescent.png';
+
+// Exact brand files, resized only (never redrawn).
+const art: Record<string, ImageMetadata | undefined> = { 'branding-key': brandingKey, crescent };
+const open = MERCH.status === 'open';
+const designName = (id: string) => MERCH_DESIGNS.find((d) => d.id === id)?.name ?? id;
+---
+<Base
+  title="Miftah Merch — Hoodies, Tees, Totes & Stickers | Miftah"
+  description="Miftah Merch: hoodies, tees, totes and stickers in deep green and gold, printed on demand and shipped to your door. Twitch subscribers get 10% off."
+  path="/merch/"
+  ogImage="/og/merch.png"
+  crumbs={[{ name: 'Merch', path: '/merch/' }]}
+>
+  <section class="floor">
+    <p class="drop"><span>{open ? 'New drop' : `New drop · ${MERCH.launchText}`}</span></p>
+    <h1 class="marquee">Miftah Merch</h1>
+    <p class="lede">
+      Hoodies, tees, totes and stickers in deep green and gold. Each piece is printed when you order it and shipped straight to you.
+    </p>
+    <p class="sub-note">
+      <strong>Twitch subscribers get {TWITCH_SUB_DISCOUNT}% off</strong> — sign in with Twitch at checkout. Every tier counts.
+    </p>
+    {!open && (
+      <div class="btn-row center">
+        {MERCH.shopUrl
+          ? <a class="btn btn-gold" href={MERCH.shopUrl} rel="noopener">Get notified of drops</a>
+          : <span class="pill">Shop opens in {MERCH.launchText}</span>}
+        <a class="btn" href={TWITCH.url}>Subscribe on Twitch</a>
+      </div>
+    )}
+  </section>
+
+  <section class="section" aria-labelledby="designs-h">
+    <p class="eyebrow">The first drop</p>
+    <h2 id="designs-h">Three designs</h2>
+    <div class="designs">
+      {MERCH_DESIGNS.map((d) => {
+        const img = art[d.id];
+        return (
+          <figure class="design">
+            <div class="tile">
+              {img
+                ? <Image src={img} alt={`${d.name} design`} width={360} widths={[240, 360, 540]} sizes="(min-width: 720px) 30vw, 90vw" />
+                : <span class="soon">Design coming soon</span>}
+            </div>
+            <figcaption>{d.name}</figcaption>
+          </figure>
+        );
+      })}
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="products-h">
+    <p class="eyebrow">{open ? 'In the shop' : `Coming in ${MERCH.launchText}`}</p>
+    <h2 id="products-h">Pick your piece</h2>
+    <div class="cabinets">
+      {MERCH_PRODUCTS.map((p) => {
+        const buy = open && p.productUrl;
+        return (
+          <article class="cabinet">
+            <div class="panel">
+              <p class="eyebrow">{p.kind}</p>
+              <h3>{p.name}</h3>
+              <p class="price">${p.price}</p>
+              <p class="muted small">Printed on: {p.blank}</p>
+              <p class="muted small">Designs: {p.designs.map(designName).join(' · ')}</p>
+              {open && p.apparel && (
+                <details class="sizes">
+                  <summary>Size guide</summary>
+                  {p.sizeGuide
+                    ? (
+                      <div class="table-wrap">
+                        <table>
+                          <thead><tr>{p.sizeGuide.headers.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+                          <tbody>{p.sizeGuide.rows.map((r) => <tr>{r.map((c) => <td>{c}</td>)}</tr>)}</tbody>
+                        </table>
+                      </div>
+                    )
+                    : <p class="open">{SIZE_GUIDE_MISSING}</p>}
+                </details>
+              )}
+              <div class="btn-row">
+                {buy
+                  ? <a class="btn btn-gold" href={p.productUrl} rel="noopener">Buy on the Miftah shop</a>
+                  : <span class="pill"><span class="dot" aria-hidden="true"></span>Coming in {MERCH.launchText}</span>}
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+
+  {open && (
+    <section class="section card fine" aria-labelledby="returns-h">
+      <h2 id="returns-h">Shipping, checkout and returns</h2>
+      <p class="muted">
+        Checkout, shipping, tax and customer care are handled by our print partner, Fourthwall, on their secure checkout.
+        If an item arrives damaged, misprinted, or never arrives, tell them within 30 days of delivery (with a photo) and they send a free replacement.
+        Because every piece is printed for you, they can’t take returns for the wrong size or a change of mind — please check the size guide first.
+        Customers in the EU and UK keep their 14-day right to withdraw.
+      </p>
+    </section>
+  )}
+
+  <NextStep heading="While you wait, tune in" text="The 24/7 nasheed radio is where every drop is announced first." href={url('/listen/')} cta="Listen now" />
+</Base>
+
+<style>
+  .floor {
+    margin-top: 24px; padding: 40px 24px; border-radius: 24px; text-align: center;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(201, 162, 39, 0.28), transparent 60%),
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0 2px, transparent 2px 48px),
+      linear-gradient(180deg, #0b2418, #06170f);
+    border: 1px solid var(--line-strong);
+    display: grid; gap: 12px; justify-items: center;
+  }
+  .floor .lede { margin-inline: auto; }
+  .drop span {
+    display: inline-block; font: 700 0.8rem var(--heading); letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--bg); background: var(--gold); padding: 6px 14px; border-radius: 999px;
+  }
+  .marquee {
+    font-size: clamp(2.4rem, 8vw, 4.2rem); color: var(--gold-bright); letter-spacing: 0.02em;
+    text-shadow: 0 0 18px rgba(230, 190, 70, 0.55), 0 0 2px #fff6d5;
+  }
+  .sub-note { color: var(--text); max-width: 560px; }
+  .sub-note strong { color: var(--gold-bright); }
+  .center { justify-content: center; }
+
+  .designs { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); margin-top: 16px; }
+  .design { margin: 0; display: grid; gap: 8px; }
+  .tile {
+    aspect-ratio: 1; border-radius: 16px; background: #06170f; border: 1px solid var(--line-strong);
+    display: grid; place-items: center; padding: 18px; overflow: hidden;
+  }
+  .tile :global(img) { width: 100%; height: 100%; object-fit: contain; }
+  .soon { color: var(--gold); font: 700 1rem var(--heading); letter-spacing: 0.08em; text-transform: uppercase; border: 1px dashed var(--gold); border-radius: 12px; padding: 14px 16px; }
+  figcaption { font-weight: 600; text-align: center; }
+
+  .cabinets { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); margin-top: 16px; }
+  .cabinet {
+    background: linear-gradient(180deg, #14301f, #0a1e14); border: 1px solid var(--line-strong);
+    border-radius: 22px; padding: 22px; box-shadow: 0 0 0 4px rgba(201, 162, 39, 0.12) inset;
+  }
+  .panel { display: grid; gap: 8px; }
+  .panel h3 { font-size: 1.6rem; }
+  .price { font: 700 2rem var(--heading); color: var(--gold-bright); }
+  .sizes summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: var(--gold-bright); font-weight: 600; }
+  .table-wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+  th, td { border-bottom: 1px solid var(--line); padding: 8px; text-align: left; }
+  .fine { margin-top: 32px; }
+</style>

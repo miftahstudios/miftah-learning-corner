@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { abs } from '../lib/url';
-import { ORG } from '../config/site';
+import { ORG, MERCH } from '../config/site';
 import { ALBUM, GAMES, WATCH_SERIES, SOCIALS, TWITCH } from '../data/links';
 import { getArticles } from '../lib/articles';
 import { BOILERPLATE } from '../data/boilerplate';
@@ -22,6 +22,7 @@ Naming: "${ORG.name}" is the organisation and website. "${ORG.channel}" is only 
 - [Dhikr counter](${abs('/dhikr/')}): morning, evening and anytime adhkar with Arabic, transliteration and meaning (wording from Adhkar Arcade).
 - [Music](${abs('/music/')}): albums by MIFTAH — Unlock Your Heart and Key to Light (released 2026-12-07).
 - [Playtest Madih Light](${abs('/playtest/')}): how to sign up to playtest the rhythm game Madih Light.
+- [Merch](${abs('/merch/')}): Miftah Studios merchandise (hoodies, tees, totes, stickers), printed on demand and sold through a Fourthwall shop. ${MERCH.status === 'open' ? 'The shop is open.' : `Opening ${MERCH.launchText}; not on sale yet.`}
 - [Watch](${abs('/watch/')}): video series — ${WATCH_SERIES.map((s) => s.name).join(', ')}.
 - [Articles](${abs('/articles/')}): short, dated, sourced articles for Muslim teens.
 - [About](${abs('/about/')}) and [Press kit](${abs('/press/')}): mission, fact sheet and boilerplate.

@@ -5,11 +5,13 @@ import { Image } from 'astro:assets';
 import logo from '../assets/logo-dark.png';
 
 // Goal order (confirmed by Hannah 2026-12-08): Listen → Music → Play → Watch.
+// Merch joins after Watch, with Read after Merch (confirmed 2026-12-09).
 const items = [
   { label: 'Listen', path: '/listen/' },
   { label: 'Music', path: '/music/' },
   { label: 'Play', path: '/play/' },
   { label: 'Watch', path: '/watch/' },
+  { label: 'Merch', path: '/merch/' },
   { label: 'Read', path: '/articles/' },
 ];
 const here = Astro.url.pathname;
@@ -44,8 +46,8 @@ const isHere = (p: string) => here.startsWith(url(p));
   .top-nav a:hover { background: var(--surface); }
   .listen { min-height: 44px; padding: 0 18px; }
 
-  .tab-bar { position: fixed; z-index: 5; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(5, 1fr); background: rgba(6, 23, 15, 0.97); border-top: 1px solid var(--line); padding: 4px 4px calc(4px + env(safe-area-inset-bottom)); }
-  .tab-bar a { justify-content: center; padding: 0 4px; font-size: 0.85rem; min-height: 52px; }
+  .tab-bar { position: fixed; z-index: 5; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(6, 1fr); background: rgba(6, 23, 15, 0.97); border-top: 1px solid var(--line); padding: 4px 4px calc(4px + env(safe-area-inset-bottom)); }
+  .tab-bar a { justify-content: center; padding: 0 2px; font-size: 0.8rem; min-height: 52px; }
   :global(body) { padding-bottom: 72px; }
 
   @media (min-width: 720px) {
