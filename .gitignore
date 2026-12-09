@@ -4,3 +4,4 @@ dist/
 .DS_Store
 scripts/out/
 .claude/settings.local.json
+/games/

@@ -110,6 +110,22 @@ export const GAMES = [
     repo: 'miftahstudios/miftah-light',
     status: 'playtest' as 'live' | 'playtest',
   },
+  {
+    slug: 'naqsh',
+    name: 'Naqsh: Picture Logic',
+    kind: 'Logic puzzle · in playtest',
+    genre: 'Puzzle',
+    blurb: 'Use the number clues to fill the grid and reveal tile patterns, lanterns and domes.',
+    howTo: [
+      'The numbers beside each row and column give the runs of filled squares, in order.',
+      'Fill the squares you know are in the picture; mark the ones you know are empty.',
+      'Every puzzle is solved by thinking alone — no guessing needed.',
+      'Solve without Check to earn a gold star and open the next courtyard.',
+    ],
+    url: 'https://miftahstudios.github.io/naqsh/',
+    repo: 'miftahstudios/naqsh',
+    status: 'playtest' as 'live' | 'playtest',
+  },
 ];
 
 /**
