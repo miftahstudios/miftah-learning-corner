@@ -175,9 +175,10 @@ export const GAMES = [
     genre: 'Racing',
     blurb: 'Race a dirt bike across desert dunes, rocky wadis and lantern-lit nights. Lean to land your jumps and keep the engine cool.',
     howTo: [
-      'Hold Go to ride; hold Turbo to go faster, but watch the engine heat.',
+      'Hold Go to ride and Brake to slow down; hold Turbo to go faster, but watch the engine heat.',
       'Palm shade and water cool the engine down.',
-      'In the air, lean back or forward so the bike lands level with the ground.',
+      'In the air, lean back or forward so the bike lands on both wheels. Lean all the way round on a big jump for a flip.',
+      'Keys: Space or → go, ← brake, Shift turbo, ↑ and ↓ lean, R restart, Esc pause.',
       'Beat the silver and gold times for more stars, and race your own ghost.',
     ],
     url: 'https://miftahstudios.github.io/dune-rider/',
