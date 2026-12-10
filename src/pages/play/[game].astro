@@ -25,6 +25,10 @@ const SEO: Record<string, { title: string; description: string }> = {
     title: 'Play Naqsh — Free Picture Logic Puzzles | Miftah Arcade',
     description: 'Play Naqsh free in your browser: solve number-clue logic puzzles to reveal tile patterns, lanterns and domes. 30 puzzles, no guessing, no sign-up.',
   },
+  'souk-sums': {
+    title: 'Play Souk Sums — Free Market Maths Game | Miftah Arcade',
+    description: 'Play Souk Sums free in your browser: count dates, balance spice scales, give change and share caravan loads. 120 maths problems for ages 8–15. No sign-up.',
+  },
 };
 
 const g = GAMES.find((x) => x.slug === Astro.params.game)!;
@@ -108,15 +112,18 @@ const img = art[`../../assets/games/${g.slug}.jpg`]?.default;
 </style>
 
 <script>
-  document.querySelectorAll<HTMLElement>('.stage').forEach((stage) => {
-    stage.querySelector('[data-start]')?.addEventListener('click', () => {
-      const f = document.createElement('iframe');
-      f.src = stage.dataset.src!;
-      f.title = `${stage.dataset.name} — game`;
-      f.allow = 'autoplay; fullscreen; gamepad';
-      stage.replaceChildren(f);
-      stage.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
-      f.focus({ preventScroll: true });
+  // Runs after every navigation (ClientRouter), not just the first full page load.
+  document.addEventListener('astro:page-load', () => {
+    document.querySelectorAll<HTMLElement>('.stage').forEach((stage) => {
+      stage.querySelector('[data-start]')?.addEventListener('click', () => {
+        const f = document.createElement('iframe');
+        f.src = stage.dataset.src!;
+        f.title = `${stage.dataset.name} — game`;
+        f.allow = 'autoplay; fullscreen; gamepad';
+        stage.replaceChildren(f);
+        stage.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+        f.focus({ preventScroll: true });
+      });
     });
   });
 </script>

@@ -132,6 +132,24 @@ export const GAMES = [
     // Playtest button under the game: off by default for new games (Hannah, 9 Dec 2026).
     playtestLink: false,
   },
+  {
+    slug: 'souk-sums',
+    name: 'Souk Sums: Market Maths',
+    kind: 'Maths game · in playtest',
+    genre: 'Learning',
+    blurb: 'Count dates, balance the spice scales, give change and share caravan loads in a busy market.',
+    howTo: [
+      'Pick a stall: dates, spice scales, coins, cloth or caravan loads.',
+      'Answer with the number pad, or add weights and coins by tapping.',
+      'A wrong answer shows the working, then lets you try again.',
+      'Finish with no mistakes for two stars; turn on Challenge mode to chase a third.',
+    ],
+    url: 'https://miftahstudios.github.io/souk-sums/',
+    repo: 'miftahstudios/souk-sums',
+    status: 'playtest' as 'live' | 'playtest',
+    // Playtest button under the game: off by default for new games (Hannah, 9 Dec 2026).
+    playtestLink: false,
+  },
 ];
 
 /**
