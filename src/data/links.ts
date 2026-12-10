@@ -150,6 +150,24 @@ export const GAMES = [
     // Playtest button under the game: off by default for new games (Hannah, 9 Dec 2026).
     playtestLink: false,
   },
+  {
+    slug: 'qanat',
+    name: 'Qanat: Water Paths',
+    kind: 'Puzzle game · in playtest',
+    genre: 'Puzzle',
+    blurb: 'Lay channel stones to bring water from the spring to the village, watering the fields on the way.',
+    howTo: [
+      'Pick a stone (straight, corner or crossing), then tap a square to lay it.',
+      'Tap a laid stone to turn it; press and hold, or use Lift, to take it back.',
+      'Press "Let the water flow". If it stops, the game shows you where.',
+      'Water every field for two stars; turn on Flow mode to chase a third.',
+    ],
+    url: 'https://miftahstudios.github.io/qanat/',
+    repo: 'miftahstudios/qanat',
+    status: 'playtest' as 'live' | 'playtest',
+    // Playtest button under the game: off by default for new games (Hannah, 9 Dec 2026).
+    playtestLink: false,
+  },
 ];
 
 /**
