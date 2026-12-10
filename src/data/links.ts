@@ -113,7 +113,7 @@ export const GAMES = [
   {
     slug: 'naqsh',
     name: 'Naqsh: Picture Logic',
-    kind: 'Logic puzzle · in playtest',
+    kind: 'Logic puzzle',
     genre: 'Puzzle',
     blurb: 'Use the number clues to fill the grid and reveal tile patterns, lanterns and domes.',
     howTo: [
@@ -124,7 +124,7 @@ export const GAMES = [
     ],
     url: 'https://miftahstudios.github.io/naqsh/',
     repo: 'miftahstudios/naqsh',
-    status: 'playtest' as 'live' | 'playtest',
+    status: 'live' as 'live' | 'playtest',
   },
 ];
 
