@@ -1,0 +1,209 @@
+---
+// The stream player that follows the visitor around the site.
+//
+// Nothing loads until the visitor presses play in a stream slot (TwitchFacade, on Listen
+// and the home page). Then one Twitch player is created and kept for the rest of the visit:
+//   - on a page with a stream slot it sits over the slot at full size;
+//   - on every other page it docks as a mini player (title, play/pause, close).
+// Close (X) removes the player entirely; it comes back only when play is pressed again.
+//
+// Why the player is mounted on <html>, outside <body>: the ClientRouter swaps <body> on
+// every navigation. `transition:persist` moves a persisted element into the new body,
+// and moving an iframe reloads it (restarting the stream) in browsers without
+// Element.moveBefore(). An element outside <body> is never moved, so playback is never
+// interrupted in any browser.
+//
+// Twitch rules (dev.twitch.tv/docs/embed): the player must be at least 400×300 and never
+// hidden or covered, so the mini player always shows the video, above everything else.
+---
+<script>
+  const TWITCH_JS = 'https://player.twitch.tv/js/embed/v1.js';
+  const ICON_PAUSE = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
+  const ICON_PLAY = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>';
+  const ICON_CLOSE = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>';
+
+  let dock: HTMLElement | null = null;
+  let pad: HTMLStyleElement | null = null;
+  let player: any = null;
+  let twitchLib: Promise<void> | null = null;
+  let slotObserver: ResizeObserver | null = null;
+
+  const loadTwitch = () =>
+    (twitchLib ||= new Promise<void>((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = TWITCH_JS;
+      s.onload = () => resolve();
+      s.onerror = () => { twitchLib = null; reject(new Error('Twitch player failed to load')); };
+      document.head.append(s);
+    }));
+
+  function buildDock() {
+    dock = document.createElement('div');
+    dock.id = 'stream-dock';
+    dock.className = 'stream-dock';
+    dock.hidden = true;
+    dock.setAttribute('role', 'region');
+    dock.setAttribute('aria-label', 'Stream player');
+    dock.innerHTML = `
+      <div class="sd-video"><div class="sd-player"></div></div>
+      <div class="sd-bar">
+        <span class="sd-title"></span>
+        <button type="button" class="sd-btn" data-sd-toggle aria-label="Pause">${ICON_PAUSE}</button>
+        <button type="button" class="sd-btn" data-sd-close aria-label="Close the player and stop the stream">${ICON_CLOSE}</button>
+      </div>`;
+    dock.querySelector('[data-sd-toggle]')!.addEventListener('click', () => {
+      if (!player) return;
+      player.isPaused() ? player.play() : player.pause();
+    });
+    dock.querySelector('[data-sd-close]')!.addEventListener('click', close);
+    // Bottom padding while the mini player is open, so it never covers content or the footer.
+    // Lives on <html> too, so page swaps don't remove it.
+    pad = document.createElement('style');
+    pad.id = 'stream-dock-pad';
+    document.documentElement.append(pad, dock);
+  }
+
+  function showPaused(paused: boolean) {
+    const b = dock?.querySelector<HTMLButtonElement>('[data-sd-toggle]');
+    if (!b) return;
+    b.innerHTML = paused ? ICON_PLAY : ICON_PAUSE;
+    b.setAttribute('aria-label', paused ? 'Play' : 'Pause');
+  }
+
+  async function start(slot: HTMLElement) {
+    if (player) return layout();
+    if (!dock) buildDock();
+    const btn = slot.querySelector<HTMLButtonElement>('[data-stream-play]');
+    if (btn) { btn.disabled = true; btn.textContent = 'Loading the stream…'; }
+    try {
+      await loadTwitch();
+    } catch {
+      if (btn) { btn.disabled = false; btn.textContent = 'Couldn’t load the player. Try again'; }
+      return;
+    }
+    const T = (window as any).Twitch;
+    dock!.querySelector('.sd-title')!.textContent = slot.dataset.title || 'Miftah Learning Corner radio';
+    dock!.hidden = false;
+    layout();
+    player = new T.Player(dock!.querySelector('.sd-player'), {
+      channel: slot.dataset.channel,
+      parent: [location.hostname],
+      width: '100%',
+      height: '100%',
+      autoplay: true, // the visitor just pressed play
+      muted: false,
+    });
+    player.addEventListener(T.Player.PLAY, () => showPaused(false));
+    player.addEventListener(T.Player.PAUSE, () => showPaused(true));
+    // Until Twitch reports playback, show Play: phones block autoplay with sound, so there the
+    // first start may need a tap on Twitch's own play button.
+    showPaused(true);
+    if (btn) { btn.disabled = false; btn.textContent = 'Load the stream here'; }
+  }
+
+  function close() {
+    try { player?.pause(); } catch { /* player already gone */ }
+    player = null;
+    if (dock) {
+      dock.querySelector('.sd-player')!.replaceChildren(); // removes the Twitch iframe: playback stops
+      dock.hidden = true;
+    }
+    layout();
+  }
+
+  // Put the player in the right place for the current page.
+  function layout() {
+    const slot = document.querySelector<HTMLElement>('[data-stream-slot]');
+    slotObserver?.disconnect();
+    document.querySelectorAll('.sd-hosting').forEach((el) => el.classList.remove('sd-hosting'));
+    if (!dock || dock.hidden) {
+      if (pad) pad.textContent = '';
+      return;
+    }
+    if (slot) {
+      // Full size, laid exactly over the page's stream slot.
+      dock.classList.add('sd-full');
+      dock.classList.remove('sd-mini');
+      slot.classList.add('sd-hosting');
+      if (pad) pad.textContent = '';
+      const place = () => {
+        const r = slot.getBoundingClientRect();
+        Object.assign(dock!.style, {
+          top: `${r.top + scrollY}px`, left: `${r.left + scrollX}px`, width: `${r.width}px`, height: `${r.height}px`,
+        });
+      };
+      place();
+      slotObserver = new ResizeObserver(place);
+      slotObserver.observe(slot);
+      slotObserver.observe(document.body);
+    } else {
+      dock.classList.add('sd-mini');
+      dock.classList.remove('sd-full');
+      dock.removeAttribute('style');
+      const h = dock.offsetHeight;
+      // Phones: dock sits above the tab bar (72px of body padding already); desktop: corner.
+      pad!.textContent = `body{padding-bottom:${h + 72}px !important}@media (min-width:720px){body{padding-bottom:${h + 24}px !important}}`;
+    }
+  }
+
+  // One listener for every page: a press on any stream slot's play button.
+  document.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLElement>('[data-stream-play]');
+    const slot = btn?.closest<HTMLElement>('[data-stream-slot]');
+    if (slot) start(slot);
+  });
+  document.addEventListener('astro:page-load', layout);
+  addEventListener('resize', () => layout());
+</script>
+
+<style is:global>
+  .stream-dock {
+    z-index: 40; /* above the header and phone tab bar: Twitch requires the player is never covered */
+    background: var(--bg);
+    border: 1px solid var(--gold);
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    font: 16px/1.4 var(--body); /* the dock sits outside <body>, so set type and colour here */
+    color: var(--text);
+  }
+  .stream-dock[hidden] { display: none; }
+  .sd-video { flex: 1; min-height: 0; background: #000; }
+  .sd-player, .sd-player iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+  /* Full size: laid over the page's stream slot (position set by script). */
+  .stream-dock.sd-full { position: absolute; }
+  .stream-dock.sd-full .sd-bar { display: none; }
+  .sd-hosting > * { visibility: hidden; }
+
+  /* Mini player. Video stays visible at Twitch's minimum 400×300 where the screen allows. */
+  .stream-dock.sd-mini {
+    position: fixed;
+    left: 0; right: 0;
+    bottom: calc(61px + env(safe-area-inset-bottom)); /* above the phone tab bar */
+    border-radius: 14px 14px 0 0;
+    border-bottom: 0;
+    box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.45);
+  }
+  .stream-dock.sd-mini .sd-video { flex: none; height: min(56.25vw, 300px); }
+  @media (min-width: 720px) {
+    .stream-dock.sd-mini {
+      left: auto; right: 16px; bottom: 16px;
+      width: 400px;
+      border-radius: 16px;
+      border-bottom: 1px solid var(--gold);
+    }
+    .stream-dock.sd-mini .sd-video { height: 300px; }
+  }
+
+  .sd-bar { display: flex; align-items: center; gap: 6px; padding: 4px 6px 4px 14px; background: var(--surface); }
+  .sd-title { flex: 1; min-width: 0; font-weight: 600; font-size: 0.95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sd-btn {
+    flex: none; width: 44px; height: 44px; border-radius: 999px;
+    display: grid; place-items: center;
+    background: none; color: var(--text); border: 1px solid var(--line-strong); cursor: pointer;
+  }
+  .sd-btn:hover { border-color: var(--gold); color: var(--gold-bright); }
+  .sd-btn:focus-visible { outline: 3px solid var(--gold-bright); outline-offset: 2px; }
+</style>

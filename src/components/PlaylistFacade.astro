@@ -19,16 +19,19 @@ const watchUrl = `https://www.youtube.com/playlist?list=${playlistId}`;
 )}
 
 <script>
-  document.querySelectorAll<HTMLElement>('.yt-facade').forEach((box) => {
-    box.querySelector('[data-load]')?.addEventListener('click', () => {
-      const f = document.createElement('iframe');
-      f.src = `https://www.youtube-nocookie.com/embed/videoseries?list=${box.dataset.list}&autoplay=1&rel=0`;
-      f.title = `${box.dataset.title} — YouTube playlist`;
-      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-      f.setAttribute('allowfullscreen', '');
-      f.referrerPolicy = 'strict-origin-when-cross-origin';
-      box.replaceChildren(f);
-      f.focus();
+  // Runs after every navigation (ClientRouter), not just the first full page load.
+  document.addEventListener('astro:page-load', () => {
+    document.querySelectorAll<HTMLElement>('.yt-facade').forEach((box) => {
+      box.querySelector('[data-load]')?.addEventListener('click', () => {
+        const f = document.createElement('iframe');
+        f.src = `https://www.youtube-nocookie.com/embed/videoseries?list=${box.dataset.list}&autoplay=1&rel=0`;
+        f.title = `${box.dataset.title} — YouTube playlist`;
+        f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        f.setAttribute('allowfullscreen', '');
+        f.referrerPolicy = 'strict-origin-when-cross-origin';
+        box.replaceChildren(f);
+        f.focus();
+      });
     });
   });
 </script>

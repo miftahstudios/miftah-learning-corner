@@ -38,53 +38,56 @@ const first = videos[0];
 </div>
 
 <script>
-  document.querySelectorAll<HTMLElement>('.vg').forEach((root) => {
-    const page = Number(root.dataset.page) || 24;
-    const player = root.querySelector<HTMLElement>('.vg-player')!;
-    const now = root.querySelector<HTMLElement>('.vg-now')!;
-    const items = [...root.querySelectorAll<HTMLLIElement>('.vg-list li')];
-    const more = root.querySelector<HTMLButtonElement>('.vg-more')!;
-    const empty = root.querySelector<HTMLElement>('.vg-empty')!;
-    const input = root.querySelector<HTMLInputElement>('input[type=search]')!;
-    let shown = page;
+  // Runs after every navigation (ClientRouter), not just the first full page load.
+  document.addEventListener('astro:page-load', () => {
+    document.querySelectorAll<HTMLElement>('.vg').forEach((root) => {
+      const page = Number(root.dataset.page) || 24;
+      const player = root.querySelector<HTMLElement>('.vg-player')!;
+      const now = root.querySelector<HTMLElement>('.vg-now')!;
+      const items = [...root.querySelectorAll<HTMLLIElement>('.vg-list li')];
+      const more = root.querySelector<HTMLButtonElement>('.vg-more')!;
+      const empty = root.querySelector<HTMLElement>('.vg-empty')!;
+      const input = root.querySelector<HTMLInputElement>('input[type=search]')!;
+      let shown = page;
 
-    const play = (id: string, title: string) => {
-      const f = document.createElement('iframe');
-      f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0`;
-      f.title = `${title} — YouTube video`;
-      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-      f.setAttribute('allowfullscreen', '');
-      f.referrerPolicy = 'strict-origin-when-cross-origin';
-      player.replaceChildren(f);
-      now.textContent = `Now playing: ${title}`;
-      player.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
-      f.focus();
-    };
+      const play = (id: string, title: string) => {
+        const f = document.createElement('iframe');
+        f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0`;
+        f.title = `${title} — YouTube video`;
+        f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        f.setAttribute('allowfullscreen', '');
+        f.referrerPolicy = 'strict-origin-when-cross-origin';
+        player.replaceChildren(f);
+        now.textContent = `Now playing: ${title}`;
+        player.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+        f.focus();
+      };
 
-    root.addEventListener('click', (e) => {
-      const el = (e.target as HTMLElement).closest<HTMLElement>('[data-play]');
-      if (!el || !el.dataset.play) return;
-      e.preventDefault();
-      play(el.dataset.play, el.dataset.title || '');
+      root.addEventListener('click', (e) => {
+        const el = (e.target as HTMLElement).closest<HTMLElement>('[data-play]');
+        if (!el || !el.dataset.play) return;
+        e.preventDefault();
+        play(el.dataset.play, el.dataset.title || '');
+      });
+
+      const render = () => {
+        const q = input.value.trim().toLowerCase();
+        let visible = 0;
+        let matches = 0;
+        for (const li of items) {
+          const hit = !q || (li.dataset.q || '').includes(q);
+          if (hit) matches++;
+          const show = hit && (q ? true : visible < shown);
+          li.hidden = !show;
+          if (show) visible++;
+        }
+        empty.hidden = matches > 0;
+        more.hidden = !!q || shown >= items.length;
+      };
+
+      more.addEventListener('click', () => { shown += page * 2; render(); });
+      input.addEventListener('input', render);
     });
-
-    const render = () => {
-      const q = input.value.trim().toLowerCase();
-      let visible = 0;
-      let matches = 0;
-      for (const li of items) {
-        const hit = !q || (li.dataset.q || '').includes(q);
-        if (hit) matches++;
-        const show = hit && (q ? true : visible < shown);
-        li.hidden = !show;
-        if (show) visible++;
-      }
-      empty.hidden = matches > 0;
-      more.hidden = !!q || shown >= items.length;
-    };
-
-    more.addEventListener('click', () => { shown += page * 2; render(); });
-    input.addEventListener('input', render);
   });
 </script>
 

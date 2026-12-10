@@ -72,18 +72,21 @@ const lead = HOME_FEATURE === 'articles' ? all.find((a) => !a.draft) : undefined
     <a class="btn btn-gold" href={url('/dhikr/')}>Open the Dhikr tab</a>
   </section>
   <script>
-    // Today's progress from the Dhikr tab's checklist (stays on this device).
-    const card = document.querySelector<HTMLElement>('[data-adhkar-key]');
-    try {
-      const st = JSON.parse(localStorage.getItem(card!.dataset.adhkarKey!) || 'null');
-      const d = new Date();
-      const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-      const totals = JSON.parse(card!.dataset.totals || '{}');
-      if (st && st.date === today && totals[st.set]) {
-        const done = Object.keys(st.done || {}).filter((k) => k.startsWith(`${st.set}:`)).length;
-        if (done) card!.querySelector('[data-dhikr-progress]')!.textContent = `${totals[st.set].label}: ${done} of ${totals[st.set].total} done today.`;
-      }
-    } catch {}
+    // Today's progress from the Dhikr tab's checklist (stays on this device). Runs after every navigation.
+    document.addEventListener('astro:page-load', () => {
+      const card = document.querySelector<HTMLElement>('[data-adhkar-key]');
+      if (!card) return;
+      try {
+        const st = JSON.parse(localStorage.getItem(card.dataset.adhkarKey!) || 'null');
+        const d = new Date();
+        const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        const totals = JSON.parse(card.dataset.totals || '{}');
+        if (st && st.date === today && totals[st.set]) {
+          const done = Object.keys(st.done || {}).filter((k) => k.startsWith(`${st.set}:`)).length;
+          if (done) card.querySelector('[data-dhikr-progress]')!.textContent = `${totals[st.set].label}: ${done} of ${totals[st.set].total} done today.`;
+        }
+      } catch {}
+    });
   </script>
 
   <section class="card album section" aria-labelledby="album-h">

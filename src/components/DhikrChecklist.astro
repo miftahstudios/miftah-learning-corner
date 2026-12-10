@@ -118,86 +118,89 @@ const SOURCE_TODO = "[Source: to be added from Hannah's library]";
 </style>
 
 <script>
-  document.querySelectorAll<HTMLElement>('[data-adhkar]').forEach((root) => {
-    const KEY = root.dataset.key!;
-    const names: string[] = JSON.parse(root.dataset.sets || '[]');
-    type State = { date: string; set: string; done: Record<string, boolean>; counts: Record<string, number> };
-    const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
-    let st: State | null = null;
-    try { st = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch {}
-    try { localStorage.removeItem('miftah-dhikr-v2'); } catch {}
-    const defaultSet = new Date().getHours() < 12 ? 'morning' : 'evening';
-    if (!st || typeof st !== 'object') st = { date: today(), set: defaultSet, done: {}, counts: {} };
-    if (st.date !== today()) st = { date: today(), set: st.set || defaultSet, done: {}, counts: {} };
-    if (!names.includes(st.set)) st.set = names[0];
-    const s = st;
-    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch {} };
+  // Runs after every navigation (ClientRouter), not just the first full page load.
+  document.addEventListener('astro:page-load', () => {
+    document.querySelectorAll<HTMLElement>('[data-adhkar]').forEach((root) => {
+      const KEY = root.dataset.key!;
+      const names: string[] = JSON.parse(root.dataset.sets || '[]');
+      type State = { date: string; set: string; done: Record<string, boolean>; counts: Record<string, number> };
+      const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+      let st: State | null = null;
+      try { st = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch {}
+      try { localStorage.removeItem('miftah-dhikr-v2'); } catch {}
+      const defaultSet = new Date().getHours() < 12 ? 'morning' : 'evening';
+      if (!st || typeof st !== 'object') st = { date: today(), set: defaultSet, done: {}, counts: {} };
+      if (st.date !== today()) st = { date: today(), set: st.set || defaultSet, done: {}, counts: {} };
+      if (!names.includes(st.set)) st.set = names[0];
+      const s = st;
+      const save = () => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch {} };
 
-    const renderSet = (panel: HTMLElement) => {
-      const items = [...panel.querySelectorAll<HTMLElement>('[data-item]')];
-      let done = 0;
-      for (const it of items) {
-        const k = it.dataset.item!;
-        const target = Number(it.dataset.target) || 1;
-        const isDone = !!s.done[k];
-        if (isDone) done++;
-        it.classList.toggle('done', isDone);
-        const cb = it.querySelector<HTMLInputElement>('[data-done]')!;
-        cb.checked = isDone;
-        const n = Math.min(s.counts[k] || 0, target);
-        const num = it.querySelector('[data-n]');
-        if (num) num.textContent = String(n);
-        const sub = it.querySelector('[data-tapsub]');
-        if (sub) sub.textContent = n >= target ? 'Done' : 'Tap to count';
-        const open = !isDone || it.classList.contains('open');
-        it.querySelector('[data-toggle]')!.setAttribute('aria-expanded', String(open));
-      }
-      const label = root.querySelector(`[data-tab="${panel.dataset.set}"]`)?.textContent || '';
-      panel.querySelector('[data-progress]')!.textContent = `${label}: ${done} of ${items.length} done today`;
-      (panel.querySelector('[data-bar]') as HTMLElement).style.width = `${items.length ? (done / items.length) * 100 : 0}%`;
-      (panel.querySelector('[data-alldone]') as HTMLElement).hidden = done < items.length;
-    };
+      const renderSet = (panel: HTMLElement) => {
+        const items = [...panel.querySelectorAll<HTMLElement>('[data-item]')];
+        let done = 0;
+        for (const it of items) {
+          const k = it.dataset.item!;
+          const target = Number(it.dataset.target) || 1;
+          const isDone = !!s.done[k];
+          if (isDone) done++;
+          it.classList.toggle('done', isDone);
+          const cb = it.querySelector<HTMLInputElement>('[data-done]')!;
+          cb.checked = isDone;
+          const n = Math.min(s.counts[k] || 0, target);
+          const num = it.querySelector('[data-n]');
+          if (num) num.textContent = String(n);
+          const sub = it.querySelector('[data-tapsub]');
+          if (sub) sub.textContent = n >= target ? 'Done' : 'Tap to count';
+          const open = !isDone || it.classList.contains('open');
+          it.querySelector('[data-toggle]')!.setAttribute('aria-expanded', String(open));
+        }
+        const label = root.querySelector(`[data-tab="${panel.dataset.set}"]`)?.textContent || '';
+        panel.querySelector('[data-progress]')!.textContent = `${label}: ${done} of ${items.length} done today`;
+        (panel.querySelector('[data-bar]') as HTMLElement).style.width = `${items.length ? (done / items.length) * 100 : 0}%`;
+        (panel.querySelector('[data-alldone]') as HTMLElement).hidden = done < items.length;
+      };
 
-    const showSet = () => {
-      root.querySelectorAll<HTMLElement>('[data-tab]').forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tab === s.set)));
-      root.querySelectorAll<HTMLElement>('[data-set]').forEach((p) => { p.hidden = p.dataset.set !== s.set; renderSet(p); });
-      save();
-    };
+      const showSet = () => {
+        root.querySelectorAll<HTMLElement>('[data-tab]').forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tab === s.set)));
+        root.querySelectorAll<HTMLElement>('[data-set]').forEach((p) => { p.hidden = p.dataset.set !== s.set; renderSet(p); });
+        save();
+      };
 
-    root.querySelectorAll<HTMLElement>('[data-tab]').forEach((t) => t.addEventListener('click', () => { s.set = t.dataset.tab!; showSet(); }));
+      root.querySelectorAll<HTMLElement>('[data-tab]').forEach((t) => t.addEventListener('click', () => { s.set = t.dataset.tab!; showSet(); }));
 
-    root.querySelectorAll<HTMLElement>('[data-set]').forEach((panel) => {
-      panel.querySelectorAll<HTMLElement>('[data-item]').forEach((it) => {
-        const k = it.dataset.item!;
-        const target = Number(it.dataset.target) || 1;
-        it.querySelector<HTMLInputElement>('[data-done]')!.addEventListener('change', (e) => {
-          const on = (e.target as HTMLInputElement).checked;
-          if (on) s.done[k] = true; else delete s.done[k];
-          it.classList.remove('open');
-          renderSet(panel); save();
+      root.querySelectorAll<HTMLElement>('[data-set]').forEach((panel) => {
+        panel.querySelectorAll<HTMLElement>('[data-item]').forEach((it) => {
+          const k = it.dataset.item!;
+          const target = Number(it.dataset.target) || 1;
+          it.querySelector<HTMLInputElement>('[data-done]')!.addEventListener('change', (e) => {
+            const on = (e.target as HTMLInputElement).checked;
+            if (on) s.done[k] = true; else delete s.done[k];
+            it.classList.remove('open');
+            renderSet(panel); save();
+          });
+          it.querySelector('[data-toggle]')!.addEventListener('click', () => {
+            if (!it.classList.contains('done')) return;
+            it.classList.toggle('open');
+            renderSet(panel);
+          });
+          it.querySelector('[data-tap]')?.addEventListener('click', () => {
+            const n = (s.counts[k] || 0) + 1;
+            if (n > target) return;
+            s.counts[k] = n;
+            if (n === target) { s.done[k] = true; it.classList.remove('open'); navigator.vibrate?.(60); }
+            renderSet(panel); save();
+          });
         });
-        it.querySelector('[data-toggle]')!.addEventListener('click', () => {
-          if (!it.classList.contains('done')) return;
-          it.classList.toggle('open');
-          renderSet(panel);
-        });
-        it.querySelector('[data-tap]')?.addEventListener('click', () => {
-          const n = (s.counts[k] || 0) + 1;
-          if (n > target) return;
-          s.counts[k] = n;
-          if (n === target) { s.done[k] = true; it.classList.remove('open'); navigator.vibrate?.(60); }
+        panel.querySelector('[data-reset]')!.addEventListener('click', () => {
+          const prefix = `${panel.dataset.set}:`;
+          for (const k of Object.keys(s.done)) if (k.startsWith(prefix)) delete s.done[k];
+          for (const k of Object.keys(s.counts)) if (k.startsWith(prefix)) delete s.counts[k];
+          panel.querySelectorAll('.open').forEach((x) => x.classList.remove('open'));
           renderSet(panel); save();
         });
       });
-      panel.querySelector('[data-reset]')!.addEventListener('click', () => {
-        const prefix = `${panel.dataset.set}:`;
-        for (const k of Object.keys(s.done)) if (k.startsWith(prefix)) delete s.done[k];
-        for (const k of Object.keys(s.counts)) if (k.startsWith(prefix)) delete s.counts[k];
-        panel.querySelectorAll('.open').forEach((x) => x.classList.remove('open'));
-        renderSet(panel); save();
-      });
+
+      showSet();
     });
-
-    showSet();
   });
 </script>
