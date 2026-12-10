@@ -168,6 +168,24 @@ export const GAMES = [
     // Playtest button under the game: off by default for new games (Hannah, 9 Dec 2026).
     playtestLink: false,
   },
+  {
+    slug: 'dune-rider',
+    name: 'Dune Rider',
+    kind: 'Racing game · in playtest',
+    genre: 'Racing',
+    blurb: 'Race a dirt bike across desert dunes, rocky wadis and lantern-lit nights. Lean to land your jumps and keep the engine cool.',
+    howTo: [
+      'Hold Go to ride; hold Turbo to go faster, but watch the engine heat.',
+      'Palm shade and water cool the engine down.',
+      'In the air, lean back or forward so the bike lands level with the ground.',
+      'Beat the silver and gold times for more stars, and race your own ghost.',
+    ],
+    url: 'https://miftahstudios.github.io/dune-rider/',
+    repo: 'miftahstudios/dune-rider',
+    status: 'playtest' as 'live' | 'playtest',
+    // Playtest button under the game: off by default for new games (Hannah, 9 Dec 2026).
+    playtestLink: false,
+  },
 ];
 
 /**
