@@ -96,12 +96,37 @@ const img = art[`../../assets/games/${g.slug}.jpg`]?.default;
 </Base>
 
 <style>
+  /* The frame fills the screen below the sticky header (and above the phone tab bar),
+     so a game sized to its window fits without scrolling inside it. */
   .stage {
-    position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: 82vh; border-radius: 18px; overflow: hidden;
+    --gap: 12px;
+    position: relative; width: 100%; height: calc(100dvh - 65px - 2 * var(--gap)); min-height: 420px;
+    scroll-margin-top: calc(65px + var(--gap));
+    border-radius: 18px; overflow: hidden;
     background: #000; border: 3px solid #050c08; box-shadow: 0 0 0 4px rgba(201, 162, 39, 0.18), 0 0 32px rgba(201, 162, 39, 0.15);
     display: grid; place-items: center;
   }
-  @media (max-width: 719px) { .stage { aspect-ratio: 9 / 14; max-height: 78vh; } }
+  @media (max-width: 719px) {
+    /* phone: also leave room for the bottom tab bar */
+    .stage { --gap: 8px; height: calc(100dvh - 65px - 62px - env(safe-area-inset-bottom) - 2 * var(--gap)); border-radius: 12px; }
+  }
+  /* Phones: a started game covers the whole screen (header and tab bar are too tall to share it with),
+     with a slim bar to close it. Kept below the stream player (z-index 40), which must never be covered. */
+  .stage.full {
+    position: fixed; inset: 0; z-index: 30; width: 100%; height: 100%; min-height: 0;
+    border: 0; border-radius: 0; box-shadow: none; display: flex; flex-direction: column;
+  }
+  .stage.full :global(iframe) { position: relative; inset: auto; flex: 1; height: auto; }
+  .stage :global(.closebar) {
+    flex: none; align-self: stretch; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 2px 6px 2px 12px; padding-top: max(2px, env(safe-area-inset-top));
+    background: #050c08; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 0.85rem;
+  }
+  .stage :global(.closebar button) {
+    min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line);
+    background: none; color: var(--text); font: 600 0.9rem var(--body, inherit); cursor: pointer;
+  }
+  :global(html.game-open), :global(html.game-open body) { overflow: hidden; }
   .stage :global(.poster) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.5; }
   /* :global — the iframe is created by script, so it has no scoped-style attribute. */
   .stage :global(iframe) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; }
@@ -121,9 +146,27 @@ const img = art[`../../assets/games/${g.slug}.jpg`]?.default;
         f.title = `${stage.dataset.name} — game`;
         f.allow = 'autoplay; fullscreen; gamepad';
         stage.replaceChildren(f);
-        stage.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+        if (matchMedia('(max-width: 719px)').matches) {
+          // Phone: cover the screen; "Close" puts the game back in the page (still running).
+          const bar = document.createElement('div');
+          bar.className = 'closebar';
+          bar.innerHTML = '<span>Miftah Arcade</span><button type="button">✕ Close</button>';
+          bar.querySelector('button')!.addEventListener('click', () => {
+            stage.classList.remove('full');
+            bar.remove();
+            document.documentElement.classList.remove('game-open');
+            stage.scrollIntoView({ block: 'start' });
+          });
+          stage.prepend(bar);
+          stage.classList.add('full');
+          document.documentElement.classList.add('game-open');
+        } else {
+          stage.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+        }
         f.focus({ preventScroll: true });
       });
     });
   });
+  // Leaving the page with a game open: let the next page scroll again.
+  document.addEventListener('astro:before-swap', () => document.documentElement.classList.remove('game-open'));
 </script>
