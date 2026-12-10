@@ -42,7 +42,7 @@ const cover = (slug: string) => art[`../assets/games/${slug}.jpg`]?.default;
             <p class="muted">{g.blurb}</p>
             <div class="btn-row">
               <a class="btn btn-gold" href={url(`/play/${g.slug}/`)}>Play {g.name}</a>
-              {g.status === 'playtest' && <a class="btn" href={url('/playtest/')}>Become a playtester</a>}
+              {g.playtestLink && <a class="btn" href={url('/playtest/')}>Become a playtester</a>}
             </div>
           </div>
         </article>

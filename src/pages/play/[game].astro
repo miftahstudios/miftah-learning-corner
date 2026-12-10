@@ -80,7 +80,7 @@ const img = art[`../../assets/games/${g.slug}.jpg`]?.default;
     <div class="card">
       <h2>How to play</h2>
       <ol class="how">{g.howTo.map((s) => <li>{s}</li>)}</ol>
-      {g.status === 'playtest' && <p style="margin-top:12px"><a href={url('/playtest/')}>Help test {g.name}</a> — your feedback shapes the game.</p>}
+      {g.playtestLink && <p style="margin-top:12px"><a href={url('/playtest/')}>Help test {g.name}</a> — your feedback shapes the game.</p>}
     </div>
     {others.length > 0 && (
       <div class="card">

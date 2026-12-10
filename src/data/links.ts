@@ -92,6 +92,8 @@ export const GAMES = [
     url: 'https://miftahstudios.github.io/adhkar-arcade/',
     repo: 'miftahstudios/adhkar-arcade',
     status: 'live' as 'live' | 'playtest',
+    // Playtest button under the game: off by default for new games (Hannah, 9 Dec 2026).
+    playtestLink: false,
   },
   {
     slug: 'madih-light',
@@ -109,6 +111,8 @@ export const GAMES = [
     url: 'https://miftahstudios.github.io/miftah-light/',
     repo: 'miftahstudios/miftah-light',
     status: 'playtest' as 'live' | 'playtest',
+    // Playtest button under the game: off by default for new games (Hannah, 9 Dec 2026).
+    playtestLink: true,
   },
   {
     slug: 'naqsh',
@@ -125,6 +129,8 @@ export const GAMES = [
     url: 'https://miftahstudios.github.io/naqsh/',
     repo: 'miftahstudios/naqsh',
     status: 'live' as 'live' | 'playtest',
+    // Playtest button under the game: off by default for new games (Hannah, 9 Dec 2026).
+    playtestLink: false,
   },
 ];
 
