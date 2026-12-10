@@ -112,18 +112,15 @@ const img = art[`../../assets/games/${g.slug}.jpg`]?.default;
 </style>
 
 <script>
-  // Runs after every navigation (ClientRouter), not just the first full page load.
-  document.addEventListener('astro:page-load', () => {
-    document.querySelectorAll<HTMLElement>('.stage').forEach((stage) => {
-      stage.querySelector('[data-start]')?.addEventListener('click', () => {
-        const f = document.createElement('iframe');
-        f.src = stage.dataset.src!;
-        f.title = `${stage.dataset.name} — game`;
-        f.allow = 'autoplay; fullscreen; gamepad';
-        stage.replaceChildren(f);
-        stage.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
-        f.focus({ preventScroll: true });
-      });
+  document.querySelectorAll<HTMLElement>('.stage').forEach((stage) => {
+    stage.querySelector('[data-start]')?.addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.src = stage.dataset.src!;
+      f.title = `${stage.dataset.name} — game`;
+      f.allow = 'autoplay; fullscreen; gamepad';
+      stage.replaceChildren(f);
+      stage.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+      f.focus({ preventScroll: true });
     });
   });
 </script>
