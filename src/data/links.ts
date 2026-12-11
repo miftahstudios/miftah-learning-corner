@@ -186,6 +186,25 @@ export const GAMES = [
     // Playtest button under the game: off by default for new games.
     playtestLink: false,
   },
+  {
+    slug: 'just-rule',
+    name: 'Just Rule',
+    kind: 'Strategy game · in playtest',
+    genre: 'Strategy',
+    blurb: 'Rule a valley fairly: grow food, earn your people\'s trust and unite 14 provinces, one season at a time.',
+    howTo: [
+      'Choose a house and a game length, then tap a province to give orders.',
+      'Irrigate for bigger harvests, recruit soldiers and keep taxes fair.',
+      'Check the forecast before you march: the stronger side always wins, never luck.',
+      'Rule well and free provinces next door will join you in peace.',
+      'Store food for Winter. Hold the most provinces after 8 years to win.',
+    ],
+    url: 'https://miftahstudios.github.io/just-rule/',
+    repo: 'miftahstudios/just-rule',
+    status: 'playtest' as 'live' | 'playtest',
+    // Playtest button under the game: off by default for new games.
+    playtestLink: false,
+  },
 ];
 
 /**
