@@ -186,25 +186,6 @@ export const GAMES = [
     // Playtest button under the game: off by default for new games.
     playtestLink: false,
   },
-  {
-    slug: 'noor-town',
-    name: 'Noor Town',
-    kind: 'City builder',
-    genre: 'Simulation',
-    blurb: 'Build a small town around a masjid: roads, wells, homes, schools, markets and parks, month by month.',
-    howTo: [
-      'Pick a tool, then tap a tile to build. Drag to lay a road or clear a row.',
-      'A house fills only with a road beside it, water within 2 tiles and the masjid within 8.',
-      'Tap any building to see what it needs and what it pays.',
-      'Press Play to run the months: markets beside a road earn, and wells, schools, markets and parks cost upkeep.',
-      'Reach 50, 150 and 300 people to grow from Hamlet to Town to City.',
-    ],
-    url: 'https://miftahstudios.github.io/noor-town/',
-    repo: 'miftahstudios/noor-town',
-    status: 'live' as 'live' | 'playtest',
-    // Playtest button under the game: off by default for new games.
-    playtestLink: false,
-  },
 ];
 
 /**
