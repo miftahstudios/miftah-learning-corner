@@ -4,14 +4,14 @@ import { TWITCH } from '../data/links';
 import { Image } from 'astro:assets';
 import logo from '../assets/logo-dark.png';
 
-// Menu order: Listen → Dhikr → Music → Play → Watch → Merch → Read.
+// Menu order: Listen → Dhikr → Music → Play → Watch → Read.
+// Merch is left out of the menu until the shop launches; the /merch/ page stays built, just unlinked.
 const items = [
   { label: 'Listen', path: '/listen/' },
   { label: 'Dhikr', path: '/dhikr/' },
   { label: 'Music', path: '/music/' },
   { label: 'Play', path: '/play/' },
   { label: 'Watch', path: '/watch/' },
-  { label: 'Merch', path: '/merch/' },
   { label: 'Read', path: '/articles/' },
 ];
 const here = Astro.url.pathname;
@@ -46,7 +46,7 @@ const isHere = (p: string) => here.startsWith(url(p));
   .top-nav a:hover { background: var(--surface); }
   .listen { min-height: 44px; padding: 0 18px; }
 
-  .tab-bar { position: fixed; z-index: 5; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(7, 1fr); background: rgba(6, 23, 15, 0.97); border-top: 1px solid var(--line); padding: 4px 4px calc(4px + env(safe-area-inset-bottom)); }
+  .tab-bar { position: fixed; z-index: 5; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(6, 1fr); background: rgba(6, 23, 15, 0.97); border-top: 1px solid var(--line); padding: 4px 4px calc(4px + env(safe-area-inset-bottom)); }
   .tab-bar a { justify-content: center; padding: 0 1px; font-size: 0.75rem; min-height: 52px; }
   :global(body) { padding-bottom: 72px; }
 
