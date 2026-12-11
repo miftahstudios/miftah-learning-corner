@@ -12,11 +12,7 @@ const watchUrl = `https://www.youtube.com/playlist?list=${playlistId}`;
       <p class="small muted" style="margin-top:10px">Loads the YouTube player. Or <a href={watchUrl}>watch {title} on YouTube</a></p>
     </div>
   </div>
-) : (
-  <div class="facade">
-    <p class="open">[OPEN: YouTube playlist link for {title} — the player appears here once it's added in src/data/links.ts]</p>
-  </div>
-)}
+) : null}
 
 <script>
   // Runs after every navigation (ClientRouter), not just the first full page load.

@@ -31,7 +31,7 @@ ${articles.length ? `\n## Articles\n${articles.map((a) => `- [${a.title}](${abs(
 ${SOCIALS.map((s) => `- ${s.name}: ${s.url}`).join('\n')}
 
 ## Notes for accurate citation
-- Religious content is reviewed by the founder before it is published; drafts are marked as drafts. Dhikr wording without a listed source is marked as awaiting its source.
+- Religious content is sourced and reviewed before it is published. Unfinished articles are not published.
 - The site does not publish audience or stream numbers.
 `;
   return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });

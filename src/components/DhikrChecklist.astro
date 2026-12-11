@@ -6,7 +6,6 @@ import { DHIKR_SETS, ADHKAR_KEY } from '../data/dhikr';
 import ShareButton from './ShareButton.astro';
 
 const sets = DHIKR_SETS.filter((s) => s.items.length);
-const SOURCE_TODO = "[Source: to be added from Hannah's library]";
 ---
 <section class="adhkar" data-adhkar data-key={ADHKAR_KEY} data-sets={JSON.stringify(sets.map((s) => s.name))}>
   <div class="tabs" role="tablist" aria-label="Which adhkar">
@@ -44,7 +43,7 @@ const SOURCE_TODO = "[Source: to be added from Hannah's library]";
                 <p class="tr">{d.transliteration}</p>
                 <p class="mn">{d.meaning}</p>
                 {d.note && <p class="note small">{d.note}</p>}
-                <p class="src small">{d.source ? `Source: ${d.source}` : SOURCE_TODO}</p>
+                {d.source && <p class="src small">Source: {d.source}</p>}
                 {d.count > 1 && (
                   <button type="button" class="tap" data-tap>
                     <span class="tap-num"><span data-n>0</span> / {d.count}</span>

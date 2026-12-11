@@ -22,8 +22,7 @@ const { Content } = a;
   description={a.description}
   path={path}
   ogType="article"
-  noindex={a.draft}
-  schema={a.draft ? [] : [articleLd({ title: a.title, description: a.description, path, date: a.date, updated: a.updated })]}
+  schema={[articleLd({ title: a.title, description: a.description, path, date: a.date, updated: a.updated })]}
   crumbs={[{ name: 'Articles', path: '/articles/' }, { name: a.title, path }]}
 >
   <article class="section" style="margin-top:24px">
@@ -36,17 +35,9 @@ const { Content } = a;
       </p>
     </header>
 
-    {a.draft ? (
-      <div class="stack" style="margin-top:28px; max-width:720px">
-        <p class="open">Draft — this article is being written from our sourced Islamic library and will be published after religious review. Nothing below is final.</p>
-        <h2>What this article will cover</h2>
-        <ul>{(a.covers || []).map((c) => <li>{c}</li>)}</ul>
-      </div>
-    ) : (
-      <div class="prose" style="margin-top:28px"><Content /></div>
-    )}
+    <div class="prose" style="margin-top:28px"><Content /></div>
 
-    <p class="small muted" style="margin-top:32px; max-width:720px"><strong>Sources &amp; corrections:</strong> every piece of religious content on Miftah Studios is sourced and reviewed by our founder before it is published. Spotted a mistake? <a href={url('/connect/')}>Tell us</a> and we’ll correct it openly.</p>
+    <p class="small muted" style="margin-top:32px; max-width:720px"><strong>Sources &amp; corrections:</strong> every piece of religious content on Miftah Studios is sourced and reviewed before it is published. Spotted a mistake? <a href={url('/connect/')}>Tell us</a> and we’ll correct it openly.</p>
     <div class="btn-row" style="margin-top:16px"><ShareButton title={a.title} text={a.title} path={path} label="Share this article" /></div>
   </article>
 

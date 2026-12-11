@@ -24,7 +24,7 @@ export const STREAM: {
 
 /**
  * What leads the home page.
- *   'stream'   → the 24/7 radio player is the hero (current choice, Dec 8 2026).
+ *   'stream'   → the 24/7 radio player is the hero (current choice).
  *   'articles' → the latest published article is the hero. Falls back to the
  *                stream automatically while no article is published (draft: false).
  */
@@ -33,7 +33,7 @@ export const HOME_FEATURE: 'stream' | 'articles' = 'stream';
 /**
  * The Merch shop (Fourthwall, print-on-demand).
  *   status 'coming-soon' → the Merch tab shows the products and prices with NO buy links.
- *                          Keep it here until Hannah has approved the samples: Fourthwall's
+ *                          Keep it here until the samples are approved: Fourthwall's
  *                          "Coming Soon" page does NOT block purchases through direct links.
  *   status 'open'        → each product gets its "Buy on the Miftah shop" button (productUrl
  *                          in src/data/merch.ts) and the returns note is shown.
@@ -66,7 +66,6 @@ export const ORG = {
   tagline: 'Knowledge is the key to success.',
   mission:
     'Our mission is to help youth in the West keep themselves rooted in Islam. Music and games from an Islamic theme and perspective show teens they don’t have to give in to western media for everything.',
-  founder: 'Hannah Belayachi',
 };
 
 export function streamLabel(): { text: string; tone: 'live' | 'off' } {

@@ -5,7 +5,7 @@ import NextStep from '../components/NextStep.astro';
 import { url } from '../lib/url';
 import { MERCH } from '../config/site';
 import { TWITCH } from '../data/links';
-import { MERCH_DESIGNS, MERCH_PRODUCTS, TWITCH_SUB_DISCOUNT, SIZE_GUIDE_MISSING } from '../data/merch';
+import { MERCH_DESIGNS, MERCH_PRODUCTS, TWITCH_SUB_DISCOUNT } from '../data/merch';
 import brandingKey from '../assets/merch/branding-key.png';
 import crescent from '../assets/merch/crescent.png';
 
@@ -42,16 +42,14 @@ const designName = (id: string) => MERCH_DESIGNS.find((d) => d.id === id)?.name 
 
   <section class="section" aria-labelledby="designs-h">
     <p class="eyebrow">The first drop</p>
-    <h2 id="designs-h">Three designs</h2>
+    <h2 id="designs-h">The designs</h2>
     <div class="designs">
-      {MERCH_DESIGNS.map((d) => {
+      {MERCH_DESIGNS.filter((d) => art[d.id]).map((d) => {
         const img = art[d.id];
         return (
           <figure class="design">
             <div class="tile">
-              {img
-                ? <Image src={img} alt={`${d.name} design`} width={360} widths={[240, 360, 540]} sizes="(min-width: 720px) 30vw, 90vw" />
-                : <span class="soon">Design coming soon</span>}
+              {img && <Image src={img} alt={`${d.name} design`} width={360} widths={[240, 360, 540]} sizes="(min-width: 720px) 30vw, 90vw" />}
             </div>
             <figcaption>{d.name}</figcaption>
           </figure>
@@ -74,7 +72,7 @@ const designName = (id: string) => MERCH_DESIGNS.find((d) => d.id === id)?.name 
               <p class="price">${p.price}</p>
               <p class="muted small">Printed on: {p.blank}</p>
               <p class="muted small">Designs: {p.designs.map(designName).join(' · ')}</p>
-              {open && p.apparel && (
+              {open && p.apparel && p.sizeGuide && (
                 <details class="sizes">
                   <summary>Size guide</summary>
                   {p.sizeGuide
@@ -86,7 +84,7 @@ const designName = (id: string) => MERCH_DESIGNS.find((d) => d.id === id)?.name 
                         </table>
                       </div>
                     )
-                    : <p class="open">{SIZE_GUIDE_MISSING}</p>}
+                    : null}
                 </details>
               )}
               <div class="btn-row">

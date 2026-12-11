@@ -33,7 +33,7 @@ const coverAbs = new URL(big.src, SITE_URL).href;
         <a class="btn" href={ALBUM.suno}>Listen on Suno</a>
         <ShareButton title={`${ALBUM.title} by ${ALBUM.artist}`} text="Listen to Unlock Your Heart by MIFTAH" path="/album/unlock-your-heart/" label="Share the album" />
       </div>
-      {!ALBUM.spotifyArtist && <p class="open small" style="margin-top:14px">[OPEN: "Follow MIFTAH on Spotify" link — waiting for the verified artist profile URL]</p>}
+      {ALBUM.spotifyArtist && <p style="margin-top:14px"><a href={ALBUM.spotifyArtist}>Follow MIFTAH on Spotify</a></p>}
     </div>
   </section>
 

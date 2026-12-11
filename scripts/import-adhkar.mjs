@@ -1,9 +1,9 @@
-// One-off import (not part of the build): pulls the dhikr wording from Hannah's
+// One-off import (not part of the build): pulls the dhikr wording from the
 // Adhkar Arcade repo and the games' cabinet art, and writes them into the site.
 //   node scripts/import-adhkar.mjs
 // Output: src/data/dhikr.json, src/assets/games/*.jpg — commit both.
-// Source citations are NOT in the arcade data; every entry keeps source: null and the
-// site shows a visible placeholder until Hannah adds the source from her library.
+// Source citations are NOT in the arcade data; every entry keeps source: null until a
+// verified source is added in src/data/dhikr.ts.
 import fs from 'node:fs';
 import vm from 'node:vm';
 import sharp from 'sharp';

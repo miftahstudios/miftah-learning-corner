@@ -87,8 +87,6 @@ a.card-gold .go { color: var(--bg); }
 .dot { width: 9px; height: 9px; border-radius: 50%; border: 2px solid var(--gold); flex: none; }
 .dot.live { background: #4ade80; border-color: #4ade80; }
 
-/* Placeholders for OPEN items — visible on purpose */
-.open { border: 1px dashed var(--gold); color: var(--gold); border-radius: 12px; padding: 12px 14px; font-size: 0.9rem; }
 
 /* Facades (Twitch/YouTube) */
 .facade { position: relative; aspect-ratio: 16 / 9; width: 100%; border-radius: 16px; overflow: hidden; background: var(--bg); border: 1px solid var(--line-strong); display: grid; place-items: center; text-align: center; padding: 16px; }

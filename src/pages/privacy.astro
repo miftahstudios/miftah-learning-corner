@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { GOATCOUNTER_CODE } from '../config/site';
 import { PLAYTEST_FORM } from '../data/links';
+import { url } from '../lib/url';
 ---
 <Base
   title="Privacy | Miftah Studios"
@@ -11,7 +12,6 @@ import { PLAYTEST_FORM } from '../data/links';
 >
   <section class="hero">
     <h1>Privacy</h1>
-    <p class="open" style="margin-top:16px">[DRAFT — plain-language summary for your approval. Not legal advice.]</p>
   </section>
 
   <section class="section prose">
@@ -27,6 +27,6 @@ import { PLAYTEST_FORM } from '../data/links';
       <li><strong>Links out</strong> to Spotify, Apple Music, Suno, Instagram, Threads and Twitch take you to sites with their own policies.</li>
     </ul>
     <h2>Questions</h2>
-    <p class="open">[OPEN: privacy contact]</p>
+    <p>Get in touch through our <a href={url('/connect/')}>Connect page</a>.</p>
   </section>
 </Base>

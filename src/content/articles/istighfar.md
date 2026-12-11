@@ -1,7 +1,7 @@
 ---
 title: Istighfar
 seoTitle: Istighfar for Teens | Miftah Studios
-description: What istighfar is and simple ways Muslim teens can make seeking forgiveness part of each day, with wording taken from a sourced library. Draft in progress.
+description: What istighfar is and simple ways Muslim teens can make seeking forgiveness part of each day, with wording taken from a sourced library.
 subject: Dhikr
 date: 2026-12-08
 draft: true

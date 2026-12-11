@@ -11,7 +11,7 @@ export interface ArticleMeta {
   updated?: string;
   /** true until body text is sourced AND religiously reviewed */
   draft: boolean;
-  /** "What this article will cover" — shown on draft pages */
+  /** Planning outline for an unfinished article (not shown on the site). */
   covers?: string[];
   related?: string[];
 }
@@ -21,6 +21,7 @@ const modules = import.meta.glob<{ frontmatter: Omit<ArticleMeta, 'slug'>; Conte
   { eager: true },
 );
 
+/** Published articles only: an article with draft: true gets no page and appears nowhere. */
 export function getArticles() {
   return Object.entries(modules)
     .map(([file, m]) => ({
@@ -28,6 +29,7 @@ export function getArticles() {
       slug: file.split('/').pop()!.replace(/\.md$/, ''),
       Content: m.Content,
     }))
+    .filter((a) => !a.draft)
     .sort((a, b) => (a.date < b.date ? 1 : -1));
 }
 

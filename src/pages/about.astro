@@ -30,7 +30,7 @@ import { organization } from '../lib/schema';
 
   <section class="section prose" aria-labelledby="m-h">
     <h2 id="m-h">Our mission</h2>
-    <blockquote style="margin:16px 0 0; font-size:1.2rem; border-left:0; padding:0"><p>“{ORG.mission}”</p><footer class="small muted" style="margin-top:8px">— {ORG.founder}, founder</footer></blockquote>
+    <blockquote style="margin:16px 0 0; font-size:1.2rem; border-left:0; padding:0"><p>“{ORG.mission}”</p><footer class="small muted" style="margin-top:8px">— {ORG.name}</footer></blockquote>
     <p>We carry that out through:</p>
     <ul>
       <li><a href={url('/listen/')}>The radio</a> — nasheeds and reminders in a 24/7 format on Twitch.</li>
@@ -47,7 +47,6 @@ import { organization } from '../lib/schema';
 
   <section class="section prose" aria-labelledby="bp-h">
     <h2 id="bp-h">About Miftah Studios (boilerplate)</h2>
-    {!BOILERPLATE.approved && <p class="open small">[DRAFT — awaiting your approval of this wording]</p>}
     <p>{BOILERPLATE.text}</p>
     <p class="small muted">Last updated — <time datetime={LAST_UPDATED}>8 December 2026</time></p>
   </section>

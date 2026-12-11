@@ -1,15 +1,15 @@
-// Miftah Merch — products, prices and designs (approved by Hannah, 2026-12-09).
+// Miftah Merch — products, prices and designs (approved).
 // Fulfilment: Fourthwall print-on-demand. Checkout is Fourthwall's hosted checkout.
 //
 // Brand rules for designs: deep green/black with gold; no faces or living figures.
 // The only words on a design besides names are the tagline "Knowledge is the key to success".
-// Any other religious wording comes from Hannah only — never add or source text here.
+// Never add any other religious wording here.
 
 export type DesignId = 'branding-key' | 'key-to-light' | 'crescent';
 
 export const MERCH_DESIGNS: { id: DesignId; name: string; source: string | null }[] = [
   { id: 'branding-key', name: 'MIFTAH branding key', source: 'brand/miftah-branding-key.png' },
-  // Hannah supplies the Key to Light artwork file. Until then the tile reads "Design coming soon".
+  // No artwork file yet: the design isn't shown on the Merch page until source is set.
   { id: 'key-to-light', name: 'Key to Light', source: null },
   { id: 'crescent', name: 'Miftah Learning Corner crescent', source: 'brand/miftah-learning-corner-logo-dark-transparent.png' },
 ];
@@ -39,7 +39,6 @@ export const MERCH_PRODUCTS: MerchProduct[] = [
   { slug: 'sticker', name: 'Miftah Sticker', kind: 'Sticker', price: 6, blank: 'Kiss-cut sticker', designs: ALL, apparel: false, productUrl: '', sizeGuide: null },
 ];
 
-/** Twitch subscriber discount, set up by Hannah in Fourthwall (all tiers, auto-applied). */
+/** Twitch subscriber discount, set up in Fourthwall (all tiers, auto-applied). */
 export const TWITCH_SUB_DISCOUNT = 10;
 
-export const SIZE_GUIDE_MISSING = "[Size guide: to be added from Fourthwall's chart]";

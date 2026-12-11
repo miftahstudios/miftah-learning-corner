@@ -3,10 +3,9 @@
  * Wording: imported from Adhkar Arcade (miftahstudios/adhkar-arcade, content/data.js)
  * by scripts/import-adhkar.mjs into dhikr.json — re-run the script to pick up changes.
  *
- * SOURCES: the arcade data carries no citations, and religious wording is published
- * with its source from Hannah's Drive / AICP library. Add each one below by id, e.g.
+ * SOURCES: the arcade data carries no citations. Add each verified source below by id, e.g.
  *   'ayat-al-kursi': "Qur'an 2:255",
- * Until a source is added, the site shows a visible placeholder. Never invent one.
+ * A dhikr with a source shows a "Source:" line on the page. Never invent one.
  * (Kept here, not in dhikr.json, so re-importing never wipes them.)
  */
 import data from './dhikr.json';

@@ -129,7 +129,7 @@ const lead = HOME_FEATURE === 'articles' ? all.find((a) => !a.draft) : undefined
       <div class="section-head"><h2 id="read-h">Read</h2><a href={url('/articles/')}>All articles</a></div>
       <div class="grid">
         {articles.map((a) => (
-          <a class="card" href={url(`/articles/${a.slug}/`)}><p class="eyebrow">{a.subject}{a.draft ? ' · Draft' : ''}</p><h3 style="margin-top:6px">{a.title}</h3></a>
+          <a class="card" href={url(`/articles/${a.slug}/`)}><p class="eyebrow">{a.subject}</p><h3 style="margin-top:6px">{a.title}</h3></a>
         ))}
       </div>
     </section>

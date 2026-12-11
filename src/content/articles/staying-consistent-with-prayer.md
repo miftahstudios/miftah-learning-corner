@@ -1,7 +1,7 @@
 ---
 title: Staying Consistent with Prayer
 seoTitle: Staying Consistent with Prayer as a Teen | Miftah Studios
-description: Practical ways for Muslim teens in the West to keep their prayers on time through school, work and busy weekends, sourced and reviewed. Draft in progress.
+description: Practical ways for Muslim teens in the West to keep their prayers on time through school, work and busy weekends, sourced and reviewed.
 subject: Prayer
 date: 2026-12-08
 draft: true

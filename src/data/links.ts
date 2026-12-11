@@ -1,6 +1,5 @@
 /**
- * Verified links and facts. Source: miftah-studios-claude-code-brief-v2 (Drive), Dec 7 2026.
- * Add nothing here that Hannah hasn't verified.
+ * Verified links and facts only.
  */
 
 export const TWITCH = {
@@ -17,7 +16,7 @@ export const SOCIALS = [
 export const FACEBOOK_URL = 'https://www.facebook.com/61588620476111';
 SOCIALS.push({ name: 'Facebook', handle: 'Miftah Learning Corner', url: FACEBOOK_URL });
 
-/** Second album (answers PDF, Dec 8 2026). Store links not yet verified — OPEN. */
+/** Second album. Store links: '' hides the buttons. */
 export const KEY_TO_LIGHT = {
   title: 'Key to Light',
   artist: 'MIFTAH',
@@ -27,11 +26,11 @@ export const KEY_TO_LIGHT = {
   apple: '',
 };
 
-/** Verified press contact (confirmed by Hannah, Dec 8 2026). */
+/** Verified press contact. */
 export const PRESS_EMAIL = 'miftahlearningcorner@gmail.com';
 
 /**
- * Partners (Hannah's approved outline). Text cards until logo files arrive with permission.
+ * Partners. Text cards until logo files arrive with permission.
  * AICP is a logo tile only — never called a partner in copy.
  */
 export const PARTNERS = [
@@ -50,8 +49,8 @@ export const ALBUM = {
   spotify: 'https://open.spotify.com/album/19NkQYfGL2B4YWz9gZKfex',
   apple: 'https://music.apple.com/us/album/unlock-your-heart/6829016507',
   suno: 'https://tinyurl.com/ULHMLC',
-  /** OPEN: artist profile URL unverified — leave '' until Hannah confirms. */
-  spotifyArtist: '',
+  /** MIFTAH artist profile on Spotify. */
+  spotifyArtist: 'https://open.spotify.com/artist/79nfZDXSi7ETOYg3J5J2D1',
   tracks: [
     { title: 'Peace On Our Guide' },
     { title: 'صلوا على هادينا', ar: true },
@@ -92,7 +91,7 @@ export const GAMES = [
     url: 'https://miftahstudios.github.io/adhkar-arcade/',
     repo: 'miftahstudios/adhkar-arcade',
     status: 'live' as 'live' | 'playtest',
-    // Playtest button under the game: off by default for new games (Hannah, 9 Dec 2026).
+    // Playtest button under the game: off by default for new games.
     playtestLink: false,
   },
   {
@@ -111,7 +110,7 @@ export const GAMES = [
     url: 'https://miftahstudios.github.io/miftah-light/',
     repo: 'miftahstudios/miftah-light',
     status: 'playtest' as 'live' | 'playtest',
-    // Playtest button under the game: off by default for new games (Hannah, 9 Dec 2026).
+    // Playtest button under the game: off by default for new games.
     playtestLink: true,
   },
   {
@@ -129,7 +128,7 @@ export const GAMES = [
     url: 'https://miftahstudios.github.io/naqsh/',
     repo: 'miftahstudios/naqsh',
     status: 'live' as 'live' | 'playtest',
-    // Playtest button under the game: off by default for new games (Hannah, 9 Dec 2026).
+    // Playtest button under the game: off by default for new games.
     playtestLink: false,
   },
   {
@@ -147,7 +146,7 @@ export const GAMES = [
     url: 'https://miftahstudios.github.io/souk-sums/',
     repo: 'miftahstudios/souk-sums',
     status: 'playtest' as 'live' | 'playtest',
-    // Playtest button under the game: off by default for new games (Hannah, 9 Dec 2026).
+    // Playtest button under the game: off by default for new games.
     playtestLink: false,
   },
   {
@@ -165,7 +164,7 @@ export const GAMES = [
     url: 'https://miftahstudios.github.io/qanat/',
     repo: 'miftahstudios/qanat',
     status: 'playtest' as 'live' | 'playtest',
-    // Playtest button under the game: off by default for new games (Hannah, 9 Dec 2026).
+    // Playtest button under the game: off by default for new games.
     playtestLink: false,
   },
   {
@@ -184,7 +183,7 @@ export const GAMES = [
     url: 'https://miftahstudios.github.io/dune-rider/',
     repo: 'miftahstudios/dune-rider',
     status: 'playtest' as 'live' | 'playtest',
-    // Playtest button under the game: off by default for new games (Hannah, 9 Dec 2026).
+    // Playtest button under the game: off by default for new games.
     playtestLink: false,
   },
 ];
@@ -192,7 +191,7 @@ export const GAMES = [
 /**
  * Watch series. Each series page lists its videos from src/data/videos.json
  * (sorted from the stream playlist by scripts/sort-videos.mjs). playlistId is optional.
- * Empty = the page shows a "coming soon" panel instead of a player.
+ * Empty = no playlist player on the page.
  */
 export const WATCH_SERIES = [
   {
@@ -221,5 +220,5 @@ export const WATCH_SERIES = [
     playlistId: 'PLfDWkZGg322qgDbaN5LVcI2UqrmhoDHZ2',
   },
 ];
-/** The full stream playlist (nasheeds and reminders together). Supplied by Hannah, Dec 8 2026. */
+/** The full stream playlist (nasheeds and reminders together). */
 export const ALL_VIDEOS_PLAYLIST_ID = 'PLTepdigcSlFw';

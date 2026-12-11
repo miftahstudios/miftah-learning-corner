@@ -13,7 +13,6 @@ export const organization = () => ({
   logo: abs('/icons/icon-512.png'),
   slogan: ORG.tagline,
   description: 'Miftah Studios is a multimedia production company making Islamic radio, music, games, videos and articles for Muslim teens and English-speaking youth in the West.',
-  founder: { '@type': 'Person', name: ORG.founder },
   sameAs,
 });
 

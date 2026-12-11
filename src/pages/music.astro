@@ -23,12 +23,9 @@ import { url } from '../lib/url';
   <section class="section grid albums" aria-label="Albums">
     <article class="card">
       <p class="eyebrow">New · Released December 7, 2026</p>
-      <div class="cover-slot" aria-hidden="true">Cover art coming soon</div>
       <h2>{KEY_TO_LIGHT.title}</h2>
       <p class="muted">{KEY_TO_LIGHT.trackCount} tracks of English madih from {KEY_TO_LIGHT.artist}.</p>
-      {KEY_TO_LIGHT.spotify
-        ? <div class="btn-row"><a class="btn btn-gold" href={KEY_TO_LIGHT.spotify}>Listen on Spotify</a>{KEY_TO_LIGHT.apple && <a class="btn" href={KEY_TO_LIGHT.apple}>Apple Music</a>}</div>
-        : <p class="open small">[OPEN: Key to Light links (Spotify, Apple Music) and cover art — added once verified]</p>}
+      {KEY_TO_LIGHT.spotify && <div class="btn-row"><a class="btn btn-gold" href={KEY_TO_LIGHT.spotify}>Listen on Spotify</a>{KEY_TO_LIGHT.apple && <a class="btn" href={KEY_TO_LIGHT.apple}>Apple Music</a>}</div>}
     </article>
 
     <a class="card album-link" href={url('/album/unlock-your-heart/')}>
