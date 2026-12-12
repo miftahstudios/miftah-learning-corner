@@ -205,6 +205,25 @@ export const GAMES = [
     // Playtest button under the game: off by default for new games.
     playtestLink: false,
   },
+  {
+    slug: 'guard-the-lanterns',
+    name: 'Guard the Lanterns',
+    kind: 'Tower defence · in playtest',
+    genre: 'Strategy',
+    blurb: 'Place lantern guards, upgrade them and turn the shadows back with light until dawn.',
+    howTo: [
+      'Pick a guard from the shop, then tap a stone tile to place it.',
+      'Press Start. Guards turn shadows back with light and earn coins for you.',
+      'Tap a placed guard to upgrade it. Each guard has three paths.',
+      'Veiled and Ironclad shadows need the right kind of light, so mix your guards.',
+      'Each shadow that reaches the stand puts out a lantern. Keep at least one lit through round 30.',
+    ],
+    url: 'https://miftahstudios.github.io/guard-the-lanterns/',
+    repo: 'miftahstudios/guard-the-lanterns',
+    status: 'playtest' as 'live' | 'playtest',
+    // Playtest button under the game: off by default for new games.
+    playtestLink: false,
+  },
 ];
 
 /**

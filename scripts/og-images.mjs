@@ -43,9 +43,9 @@ await card('default', { eyebrow: 'MIFTAH STUDIOS', title: ['Miftah Studios'], su
 await card('unlock-your-heart', { eyebrow: 'ALBUM · MIFTAH', title: ['Unlock', 'Your Heart'], sub: 'English madih by MIFTAH', art: 'src/assets/unlock-your-heart-album-cover.jpg' });
 await card('arcade', { eyebrow: 'MIFTAH ARCADE', title: ['Islamic games', 'to play free'], sub: 'Skill-based games, right in your browser' });
 await card('merch', { eyebrow: 'MIFTAH MERCH', title: ['Miftah Merch'], sub: 'Hoodies, tees, totes & stickers' });
-for (const [slug, name] of [['adhkar-arcade', 'Adhkar Arcade'], ['madih-light', 'Madih Light'], ['naqsh', 'Naqsh'], ['souk-sums', 'Souk Sums'], ['qanat', 'Qanat'], ['dune-rider', 'Dune Rider'], ['just-rule', 'Just Rule']]) {
+for (const [slug, name] of [['adhkar-arcade', 'Adhkar Arcade'], ['madih-light', 'Madih Light'], ['naqsh', 'Naqsh'], ['souk-sums', 'Souk Sums'], ['qanat', 'Qanat'], ['dune-rider', 'Dune Rider'], ['just-rule', 'Just Rule'], ['guard-the-lanterns', ['Guard the', 'Lanterns']]]) {
   const art = `src/assets/games/${slug}.jpg`;
-  await card(slug, { eyebrow: 'MIFTAH ARCADE', title: [name], sub: 'Play free in your browser', art: existsSync(art) ? art : undefined });
+  await card(slug, { eyebrow: 'MIFTAH ARCADE', title: [name].flat(), sub: 'Play free in your browser', art: existsSync(art) ? art : undefined });
 }
 
 // App icons + favicon from the official favicon (derived from the light logo).
