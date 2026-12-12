@@ -224,6 +224,25 @@ export const GAMES = [
     // Playtest button under the game: off by default for new games.
     playtestLink: false,
   },
+  {
+    slug: 'sirocco-rush',
+    name: 'Sirocco Rush',
+    kind: 'Flying game · in playtest',
+    genre: 'Casual',
+    blurb: 'Strap on a wind-pack and carry the satchel over the souk rooftops and across the canyon.',
+    howTo: [
+      'Hold Space, the mouse button or the screen to climb. Let go to sink.',
+      'Fly around spark gates and festival rockets. One hit ends the run.',
+      'A thin flicker means a sunbeam is about to light up, so move above or below it.',
+      'The sign on the right shows how high the next rocket will fly.',
+      'Collect dirhams to change the look of your wind-pack. The course never changes, so you can learn it.',
+    ],
+    url: 'https://miftahstudios.github.io/sirocco-rush/',
+    repo: 'miftahstudios/sirocco-rush',
+    status: 'playtest' as 'live' | 'playtest',
+    // Playtest button under the game: off by default for new games.
+    playtestLink: false,
+  },
 ];
 
 /**
