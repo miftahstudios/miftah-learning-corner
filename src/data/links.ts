@@ -243,6 +243,44 @@ export const GAMES = [
     // Playtest button under the game: off by default for new games.
     playtestLink: false,
   },
+  {
+    slug: 'sharbat-stall-classic',
+    name: 'The Sharbat Stall',
+    kind: 'Cooking game · in playtest',
+    genre: 'Casual',
+    blurb: 'Run a drinks stall in the souk: take the order, pour it, stir it, top it and serve it with care.',
+    howTo: [
+      'Tap a waiting customer to take their ticket.',
+      'At POUR, drag a cup down, hold the jar to fill it to the line and drag in the extras.',
+      'At STIR, pull the cup out while the needle is in the green zone.',
+      'At TOP, circle over the cup to swirl the ashta, then add the syrup and toppings on the ticket.',
+      'Serve it for marks and tips. Spend your dirhams in the souk shop between days.',
+    ],
+    url: 'https://miftahstudios.github.io/sharbat-stall-classic/play/sharbat-stall-classic/',
+    repo: 'miftahstudios/sharbat-stall-classic',
+    status: 'playtest' as 'live' | 'playtest',
+    // Playtest button under the game: off by default for new games.
+    playtestLink: false,
+  },
+  {
+    slug: 'masjid-valley',
+    name: 'Masjid Valley',
+    kind: 'Farming game · in playtest',
+    genre: 'Adventure',
+    blurb: 'Look after a small farm, get to know your neighbours and restore the valley\'s old masjid together.',
+    howTo: [
+      'Walk with the arrow keys or WASD. On a phone, use the buttons on screen.',
+      'Press C to use a tool: till the soil, plant seeds and water them every day.',
+      'Press X to talk to people, open doors and pick things up.',
+      'Bring stone, timber, grain and dirhams to the Restoration Board in the masjid courtyard.',
+      'Sleep in your cottage to start a new day. The game saves each night.',
+    ],
+    url: 'https://miftahstudios.github.io/masjid-valley/',
+    repo: 'miftahstudios/masjid-valley',
+    status: 'playtest' as 'live' | 'playtest',
+    // Playtest button under the game: off by default for new games.
+    playtestLink: false,
+  },
 ];
 
 /**
