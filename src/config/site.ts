@@ -11,7 +11,7 @@
  *   'maintenance' → "Off air for maintenance" (+ optional backOn text)
  * Never set 'live' unless the stream is actually running.
  */
-export const SITE_STATUS: 'preview' | 'live' = 'preview';
+export const SITE_STATUS: 'preview' | 'live' = 'live';
 
 export const STREAM: {
   status: 'live' | 'offair' | 'maintenance';

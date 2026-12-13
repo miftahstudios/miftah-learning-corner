@@ -5,6 +5,9 @@ import DhikrChecklist from '../components/DhikrChecklist.astro';
 import NextStep from '../components/NextStep.astro';
 import { url } from '../lib/url';
 import arcadeArt from '../assets/games/adhkar-arcade.jpg';
+import { getArticles } from '../lib/articles';
+// The article link shows only once that article is published (draft: false).
+const morningArticle = getArticles().some((a) => a.slug === 'morning-adhkar-before-school');
 ---
 <Base
   title="Morning & Evening Adhkar Checklist | Miftah"
@@ -35,7 +38,9 @@ import arcadeArt from '../assets/games/adhkar-arcade.jpg';
     </a>
   </section>
 
-  <NextStep heading="Learn the morning adhkar" href={url('/articles/morning-adhkar-before-school/')} cta="Read: Morning Adhkar Before School" />
+  {morningArticle
+    ? <NextStep heading="Learn the morning adhkar" href={url('/articles/morning-adhkar-before-school/')} cta="Read: Morning Adhkar Before School" />
+    : <NextStep heading="Listen to the radio" href={url('/listen/')} cta="Go to Listen" />}
 </Base>
 
 <style>

@@ -3,7 +3,7 @@
 // The games share this address, so only ever touch caches that start with PREFIX.
 const PREFIX = 'miftah-v';
 const CACHE = `${PREFIX}3`;
-const scope = self.registration.scope; // e.g. https://…/miftah-learning-corner/
+const scope = self.registration.scope; // e.g. https://miftahstudios.com/
 const PRECACHE = [scope, scope + 'dhikr/'];
 
 self.addEventListener('install', (e) => {

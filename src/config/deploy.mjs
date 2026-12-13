@@ -1,6 +1,5 @@
-// Where the site is served from.
-// GitHub Pages project site (until a custom domain is chosen — OPEN):
-//   https://miftahstudios.github.io/miftah-learning-corner/
-// With a custom domain: SITE_URL = 'https://yourdomain.org', BASE_PATH = '/'
-export const SITE_URL = 'https://miftahstudios.github.io';
-export const BASE_PATH = '/miftah-learning-corner/';
+// Where the site is served from: the custom domain, on GitHub Pages.
+//   https://miftahstudios.com/
+// The domain itself is set in repo Settings → Pages → Custom domain (and public/CNAME).
+export const SITE_URL = 'https://miftahstudios.com';
+export const BASE_PATH = '/';
