@@ -2,8 +2,21 @@
 import Base from '../layouts/Base.astro';
 import NextStep from '../components/NextStep.astro';
 import { url } from '../lib/url';
-import { PARTNERS, AICP_TILE } from '../data/links';
+import { PARTNERS, AICP_TILE, YOT_CHAPTERS } from '../data/links';
+
+const byName = (name: string) => PARTNERS.find((p) => p.name === name)!;
+const digities = byName('DigiTIES');
+const kuttab = byName('Kuttab Academy');
+const ahlan = byName('Ahlan Arabic');
+const yot = byName('Youth of Truth');
+const evidence = byName('Evidence and Proofs');
+
+/** Each organisation's own about page, where it has one. */
+const KUTTAB_ABOUT = 'https://www.kuttabacademy.com/a-propos';
+const AICP_ABOUT =
+  'https://aicp.org/index.php/about-aicp/english/518-what-is-the-association-of-islamic-charitable-projects';
 ---
+
 <Base
   title="Partners — Who We Work With | Miftah Studios"
   description="The organisations Miftah Studios works with, including DigiTIES and Kuttab Academy, to bring Islamic learning and media to Muslim teens in the West today."
@@ -15,27 +28,138 @@ import { PARTNERS, AICP_TILE } from '../data/links';
     <p class="lede">The organisations we work with to bring Islamic learning, music and media to young Muslims in the West.</p>
   </section>
 
-  <section class="section grid" aria-label="Partners">
-    {PARTNERS.map((p) => (
-      <article class="card">
-        <div class="logo-slot" aria-hidden="true">Logo pending</div>
-        <h2 style="font-size:1.3rem; margin-top:12px">{p.url ? <a href={p.url}>{p.name}</a> : p.name}</h2>
-        {p.note && <p class="muted" style="margin-top:6px">{p.note}</p>}
-      </article>
-    ))}
+  <section class="section org" id="digities" aria-label="DigiTIES">
+    <div class="org-head">
+      <span class="org-logo"><img src={digities.logo} alt="DigiTIES logo" /></span>
+      <h2>DigiTIES</h2>
+    </div>
+    <p>
+      DigiTIES — The Islamic Education School Online — is a WASC-accredited online school for
+      grades 1–12, aligned with U.S. academic standards. It offers live instruction with
+      full-time, part-time, and after-school enrollment, delivering accredited education rooted
+      in authentic Islamic scholarship and ethics to students worldwide.
+    </p>
+    <p class="org-cta"><a class="btn" href={digities.url} target="_blank" rel="noopener">Visit DigiTIES</a></p>
   </section>
 
-  <section class="section" aria-label="Also">
-    <a class="card tile-logo" href={AICP_TILE.url}>
-      <div class="logo-slot" aria-hidden="true">Logo pending</div>
-      <strong>{AICP_TILE.name}</strong>
-    </a>
+  <section class="section org" id="kuttab-academy" aria-label="Kuttab Academy">
+    <div class="org-head">
+      <span class="org-logo"><img src={kuttab.logo} alt="Kuttab Academy logo" /></span>
+      <h2>Kuttab Academy</h2>
+    </div>
+    <p>
+      Kuttab Academy is a Montreal academy where Qur'an, Arabic, and Islamic culture are taught
+      as one integrated program: Qur'an with a strong focus on tajwid, interpretation, and
+      memorization at each student's own pace; Arabic across reading, writing, listening, and
+      speaking; and Islamic studies including fiqh, hadith, manners, and the Prophet's
+      biography — with classes for children and adults.
+    </p>
+    <p class="org-cta"><a class="btn" href={KUTTAB_ABOUT} target="_blank" rel="noopener">About Kuttab Academy</a></p>
+  </section>
+
+  <section class="section org" id="aicp" aria-label="AICP">
+    <div class="org-head">
+      <span class="org-logo"><img src={AICP_TILE.logo} alt="AICP logo" /></span>
+      <h2>AICP</h2>
+    </div>
+    <p>
+      The Association of Islamic Charitable Projects (AICP) is headquartered in Philadelphia,
+      Pennsylvania. In its own words: "We started this path relying on our values of moderation,
+      openness, wisdom and cooperation. Our goal is to teach, guide towards good and benefit our
+      societies. Our motto is honesty in transmitting the Islamic knowledge."
+    </p>
+    <p class="org-cta"><a class="btn" href={AICP_ABOUT} target="_blank" rel="noopener">What is the AICP</a></p>
+  </section>
+
+  <section class="section org" id="youth-of-truth" aria-label="Youth of Truth">
+    <div class="org-head">
+      <span class="org-logo"><img src={yot.logo} alt="Youth of Truth logo" /></span>
+      <h2>Youth of Truth</h2>
+    </div>
+    <p class="mission">Empowering the next generation of Muslim leaders.</p>
+    <p>Chapters across North America bring Muslim youth together around their religion. Find your chapter:</p>
+    <div class="chapter-grid">
+      {YOT_CHAPTERS.map((c) => (
+        <a class="chapter-chip" href={c.url} target="_blank" rel="noopener">
+          <img src={c.logo} alt="" />
+          <span class="chapter-text">
+            <span class="chapter-org">Youth of Truth</span>
+            <span class="chapter-state">{c.state}</span>
+          </span>
+        </a>
+      ))}
+    </div>
+    <p class="org-cta"><a class="btn" href={yot.url} target="_blank" rel="noopener">Visit Youth of Truth</a></p>
+  </section>
+
+  <section class="section grid" aria-label="More we share">
+    <article class="card org-card" id="ahlan-arabic">
+      <div class="org-head">
+        <span class="org-logo"><img src={ahlan.logo} alt="Ahlan Arabic logo" /></span>
+        <h2 style="font-size:1.3rem">Ahlan Arabic</h2>
+      </div>
+      <p class="muted" style="margin-top:10px">Beginner Fusha Arabic podcast from Kuttab Academy.</p>
+      <p class="org-cta"><a class="btn" href={ahlan.url} target="_blank" rel="noopener">Listen on YouTube</a></p>
+    </article>
+    <article class="card org-card" id="evidence-and-proofs">
+      <div class="org-head">
+        <span class="org-logo"><img src={evidence.logo} alt="Evidence and Proofs logo" /></span>
+        <h2 style="font-size:1.3rem">Evidence and Proofs</h2>
+      </div>
+      <p class="muted" style="margin-top:10px">Islamic reminders on Instagram.</p>
+      <p class="org-cta"><a class="btn" href={evidence.url} target="_blank" rel="noopener">Follow on Instagram</a></p>
+    </article>
   </section>
 
   <NextStep heading="Want to work with us?" href={url('/connect/')} cta="Get in touch" />
 </Base>
 
 <style>
-  .logo-slot { display: grid; place-items: center; height: 72px; border: 1px dashed var(--line-strong); border-radius: 12px; color: var(--muted); font-size: 0.8rem; }
-  .tile-logo { display: inline-grid; gap: 10px; min-width: 200px; text-align: center; color: var(--text); text-decoration: none; }
+  .org { scroll-margin-top: 96px; }
+  .org-head { display: flex; align-items: center; gap: 16px; margin-bottom: 12px; }
+  .org-logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 10px 16px;
+    height: 76px;
+    min-width: 120px;
+  }
+  .org-logo img { max-height: 52px; max-width: 190px; width: auto; object-fit: contain; }
+  .org p { max-width: 720px; }
+  .org-cta { margin-top: 14px; }
+  .mission { color: var(--gold-bright); font-size: 1.2rem; font-weight: 600; }
+  .chapter-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr));
+    gap: 12px;
+    margin-top: 14px;
+    max-width: 980px;
+  }
+  .chapter-chip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 10px 16px;
+    height: 76px;
+    text-decoration: none;
+  }
+  .chapter-chip:hover { border-color: var(--gold); }
+  .chapter-chip img { width: 46px; height: 46px; object-fit: contain; }
+  .chapter-text { display: flex; flex-direction: column; line-height: 1.15; }
+  .chapter-org {
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #5a6b5e;
+    font-weight: 600;
+  }
+  .chapter-state { font-size: 1.05rem; font-weight: 600; color: #14231a; }
+  .org-card .org-cta { margin-top: 12px; }
 </style>

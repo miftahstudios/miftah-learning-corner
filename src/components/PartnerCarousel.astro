@@ -2,19 +2,31 @@
 import { PARTNERS, AICP_TILE, YOT_CHAPTERS } from '../data/links';
 import { url } from '../lib/url';
 
-type Item = { name: string; url: string; logo: string; sub?: string };
+type Item = { name: string; href: string; logo: string; sub?: string; external: boolean };
 const main = PARTNERS.filter((p) => p.name !== 'Youth of Truth');
+/** Organisations with a section on the Partners page link there instead of
+ *  off-site; the rest keep their direct external link. */
+const mainItems: Item[] = main.map((p) => {
+  const anchor = 'anchor' in p ? p.anchor : undefined;
+  return {
+    name: p.name,
+    href: anchor ? url(anchor) : p.url!,
+    logo: p.logo!,
+    external: !anchor,
+  };
+});
 const chapters: Item[] = YOT_CHAPTERS.map((c) => ({
   name: `Youth of Truth — ${c.state}`,
-  url: c.url,
+  href: c.url,
   logo: c.logo,
   sub: c.state,
+  external: true,
 }));
 const items: Item[] = [
-  ...main.slice(0, 3),
+  ...mainItems.slice(0, 3),
   ...chapters,
-  ...main.slice(3),
-  AICP_TILE,
+  ...mainItems.slice(3),
+  { name: AICP_TILE.name, href: url(AICP_TILE.anchor), logo: AICP_TILE.logo, external: false },
 ];
 ---
 <section class="partners" aria-label="Organisations we work with">
@@ -22,7 +34,13 @@ const items: Item[] = [
   <div class="partners-viewport">
     <div class="partners-track">
       {items.map((p) => (
-        <a class="partner-chip" href={p.url} target="_blank" rel="noopener" aria-label={`${p.name} (opens in a new tab)`}>
+        <a
+          class="partner-chip"
+          href={p.href}
+          target={p.external ? '_blank' : undefined}
+          rel={p.external ? 'noopener' : undefined}
+          aria-label={p.external ? `${p.name} (opens in a new tab)` : p.name}
+        >
           <img src={url(p.logo)} alt={p.name} loading="lazy" />
           {p.sub && (
             <span class="partner-chip-text">
@@ -33,7 +51,14 @@ const items: Item[] = [
         </a>
       ))}
       {items.map((p) => (
-        <a class="partner-chip" href={p.url} target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
+        <a
+          class="partner-chip"
+          href={p.href}
+          target={p.external ? '_blank' : undefined}
+          rel={p.external ? 'noopener' : undefined}
+          aria-hidden="true"
+          tabindex="-1"
+        >
           <img src={url(p.logo)} alt="" loading="lazy" />
           {p.sub && (
             <span class="partner-chip-text">

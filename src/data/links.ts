@@ -34,13 +34,13 @@ export const PRESS_EMAIL = 'miftahlearningcorner@gmail.com';
  * AICP is a logo tile only — never called a partner in copy.
  */
 export const PARTNERS = [
-  { name: 'DigiTIES', note: 'Online school, grades 1–12.', url: 'https://digities.org/', logo: '/partners/digities.png' },
-  { name: 'Kuttab Academy', note: 'Arabic learning. Ahlan Arabic is its podcast.', url: 'https://www.kuttabacademy.com/', logo: '/partners/kuttab-academy.png' },
+  { name: 'DigiTIES', note: 'Online school, grades 1–12.', url: 'https://digities.org/', logo: '/partners/digities.png', anchor: '/partners/#digities' },
+  { name: 'Kuttab Academy', note: 'Arabic learning. Ahlan Arabic is its podcast.', url: 'https://www.kuttabacademy.com/', logo: '/partners/kuttab-academy.png', anchor: '/partners/#kuttab-academy' },
   { name: 'Ahlan Arabic', note: 'The Kuttab Academy podcast for beginner Arabic.', url: 'https://www.youtube.com/playlist?list=PLfDWkZGg322qgDbaN5LVcI2UqrmhoDHZ2', logo: '/partners/ahlan-arabic.jpg' },
   { name: 'Youth of Truth', note: '', url: 'https://fityatulhaq.org/', logo: '/partners/youth-of-truth.png' },
   { name: 'Evidence and Proofs', note: '', url: 'https://www.instagram.com/evidenceandproofs', logo: '/partners/evidence-and-proofs.jpg' },
 ];
-export const AICP_TILE = { name: 'AICP', url: 'https://aicp.org/', logo: '/partners/aicp.jpg' };
+export const AICP_TILE = { name: 'AICP', url: 'https://aicp.org/', logo: '/partners/aicp.jpg', anchor: '/partners/#aicp' };
 
 /** Youth of Truth's North American chapters, each with its own logo and Instagram.
  * Logos are the chapters' Instagram profile images. */
