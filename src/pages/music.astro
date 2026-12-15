@@ -140,36 +140,67 @@ const DEFAULT_ALBUM = 'OLAK5uy_kUyWu3Zq3EOtjljABbvVW2TIwGgW_hDA4';
       const cards = [...document.querySelectorAll<HTMLElement>('[data-album-card]')];
       const panels = [...document.querySelectorAll<HTMLElement>('[data-panel]')];
 
+      // Glide the shelf sideways with an eased interval tween. Native
+      // smooth scrolling fights the row's scroll-snap and can snap
+      // straight back, so snap is paused for the duration of a glide.
+      let glideTimer: number | undefined;
+      const glideTo = (target: number) => {
+        const start = shelfEl.scrollLeft;
+        const dist = target - start;
+        if (!dist) return;
+        const t0 = performance.now();
+        const dur = 340;
+        shelfEl.style.scrollSnapType = 'none';
+        window.clearInterval(glideTimer);
+        glideTimer = window.setInterval(() => {
+          const k = Math.min(1, (performance.now() - t0) / dur);
+          const e = 1 - Math.pow(1 - k, 3);
+          shelfEl.scrollLeft = start + dist * e;
+          if (k >= 1) {
+            window.clearInterval(glideTimer);
+            shelfEl.style.scrollSnapType = '';
+          }
+        }, 16);
+      };
+
       const select = (list: string, scroll = true) => {
         for (const c of cards) c.setAttribute('aria-pressed', c.dataset.list === list ? 'true' : 'false');
         for (const p of panels) p.hidden = p.dataset.panel !== list;
         const card = cards.find((c) => c.dataset.list === list);
         if (card && scroll) {
-          shelfEl.scrollLeft = card.offsetLeft - shelfEl.offsetLeft - 12;
+          glideTo(card.offsetLeft - shelfEl.offsetLeft - 12);
         }
       };
       for (const c of cards) {
         c.addEventListener('click', () => select(c.dataset.list!, false));
       }
-      // Direct scrollLeft jumps: smooth scrollBy on a scroll-snap row can
-      // snap straight back to the starting card in some browsers.
       document.querySelector('[data-shelf-prev]')?.addEventListener('click', () => {
-        shelfEl.scrollLeft -= shelfEl.clientWidth * 0.8;
+        glideTo(Math.max(0, shelfEl.scrollLeft - shelfEl.clientWidth * 0.8));
       });
       document.querySelector('[data-shelf-next]')?.addEventListener('click', () => {
-        shelfEl.scrollLeft += shelfEl.clientWidth * 0.8;
+        glideTo(shelfEl.scrollLeft + shelfEl.clientWidth * 0.8);
       });
       for (const chip of document.querySelectorAll<HTMLElement>('[data-shelf-filter]')) {
         chip.addEventListener('click', () => {
           document.querySelectorAll('[data-shelf-filter]').forEach((x) => x.classList.toggle('is-active', x === chip));
           const f = chip.dataset.shelfFilter;
           for (const c of cards) c.hidden = f !== 'all' && c.dataset.artist !== f;
+          // Soft staggered entrance for the cards the filter reveals.
+          let vi = 0;
+          for (const c of cards) {
+            if (c.hidden) continue;
+            c.classList.remove('card-in');
+            void c.offsetWidth;
+            c.style.animationDelay = `${Math.min(vi, 14) * 26}ms`;
+            c.classList.add('card-in');
+            vi++;
+          }
           const selected = cards.find((c) => c.getAttribute('aria-pressed') === 'true');
           if (selected?.hidden) {
             const first = cards.find((c) => !c.hidden);
-            if (first) select(first.dataset.list!);
+            if (first) select(first.dataset.list!, false);
           }
-          shelfEl.scrollTo({ left: 0 });
+          glideTo(0);
         });
       }
     }
@@ -206,7 +237,28 @@ const DEFAULT_ALBUM = 'OLAK5uy_kUyWu3Zq3EOtjljABbvVW2TIwGgW_hDA4';
     padding: 0; border: 2px solid var(--line); border-radius: 14px; overflow: hidden;
     cursor: pointer; scroll-snap-align: start; background: var(--surface);
     font: inherit; text-align: start;
+    transition: border-color 0.2s ease, box-shadow 0.25s ease, transform 0.18s ease;
   }
+  /* Soft transitions when flipping between albums: the incoming panel
+     fades and rises, its cover settles from a slight zoom, and cards
+     revealed by a filter drift in with a small stagger. (The site owner
+     asked for these explicitly, so — like the partner carousel — they
+     are not gated on prefers-reduced-motion.) */
+  @keyframes panel-in {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes cover-in {
+    from { opacity: 0.4; transform: scale(1.05); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes card-in {
+    from { opacity: 0; transform: translateY(8px) scale(0.98); }
+    to { opacity: 1; transform: none; }
+  }
+  [data-panel]:not([hidden]) { animation: panel-in 0.3s ease both; }
+  [data-panel]:not([hidden]) :global(.cover) { animation: cover-in 0.45s ease both; }
+  .album-card.card-in { animation: card-in 0.3s ease both; }
   .album-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .album-card[aria-pressed="true"] { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold); }
   .album-shade {
