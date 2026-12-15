@@ -3,7 +3,8 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import NextStep from '../components/NextStep.astro';
 import cover from '../assets/unlock-your-heart-album-cover.jpg';
-import { ALBUM, KEY_TO_LIGHT } from '../data/links';
+import ktlCover from '../assets/key-to-light-album-cover.png';
+import { ALBUM, KEY_TO_LIGHT, YOUTUBE_MUSIC } from '../data/links';
 import { musicGroup } from '../lib/schema';
 import { url } from '../lib/url';
 ---
@@ -22,10 +23,15 @@ import { url } from '../lib/url';
 
   <section class="section grid albums" aria-label="Albums">
     <article class="card">
-      <p class="eyebrow">New · Released December 7, 2026</p>
+      <p class="eyebrow">New album · Out December 18, 2026</p>
+      <Image src={ktlCover} alt="Key to Light album cover" width={480} height={480} class="cover" />
       <h2>{KEY_TO_LIGHT.title}</h2>
-      <p class="muted">{KEY_TO_LIGHT.trackCount} tracks of English madih from {KEY_TO_LIGHT.artist}.</p>
-      {KEY_TO_LIGHT.spotify && <div class="btn-row"><a class="btn btn-gold" href={KEY_TO_LIGHT.spotify}>Listen on Spotify</a>{KEY_TO_LIGHT.apple && <a class="btn" href={KEY_TO_LIGHT.apple}>Apple Music</a>}</div>}
+      <p class="muted">{KEY_TO_LIGHT.trackCount} tracks of English madih from {KEY_TO_LIGHT.artist}. Pre-save it now and it lands in your library on release day.</p>
+      <div class="btn-row">
+        <a class="btn btn-gold" href={KEY_TO_LIGHT.presave} target="_blank" rel="noopener">Pre-save on Spotify</a>
+        {KEY_TO_LIGHT.spotify && <a class="btn" href={KEY_TO_LIGHT.spotify}>Listen on Spotify</a>}
+        {KEY_TO_LIGHT.apple && <a class="btn" href={KEY_TO_LIGHT.apple}>Apple Music</a>}
+      </div>
     </article>
 
     <a class="card album-link" href={url('/album/unlock-your-heart/')}>
@@ -37,11 +43,42 @@ import { url } from '../lib/url';
     </a>
   </section>
 
+  <section class="section" aria-label="Listen on YouTube">
+    <div class="section-head"><h2>Listen on YouTube</h2></div>
+    <p class="muted" style="max-width:640px">
+      Play the music right here: press play and a mini player pops out and follows you around
+      the site. Starting the radio replaces it — and starting music replaces the radio.
+      Key to Light joins MIFTAH's Topic channel on release day, December 18.
+    </p>
+    <div class="grid" style="margin-top:14px">
+      <article class="card yt-card">
+        <h3>MIFTAH — {ALBUM.title}</h3>
+        <p class="muted">The full debut album, on MIFTAH's YouTube Topic channel.</p>
+        <div class="btn-row">
+          <button type="button" class="btn btn-gold" data-music-play data-music-list={YOUTUBE_MUSIC.unlockYourHeartList} data-music-title={`${ALBUM.title} — MIFTAH`}>Play the album</button>
+          <a class="btn" href={YOUTUBE_MUSIC.miftahChannel} target="_blank" rel="noopener">MIFTAH - Topic</a>
+        </div>
+      </article>
+      {YOUTUBE_MUSIC.featured.map((a) => (
+        <article class="card yt-card">
+          <h3>{a.name}</h3>
+          <p class="muted">{a.playLabel} · {a.playNote} — on their YouTube Topic channel.</p>
+          <div class="btn-row">
+            <button type="button" class="btn btn-gold" data-music-play data-music-list={a.list} data-music-title={`${a.name} — ${a.playLabel}`}>Play</button>
+            <a class="btn" href={a.channel} target="_blank" rel="noopener">Topic channel</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
   <NextStep heading="Hear it live" text="Nasheeds and madih around the clock on the radio." href={url('/listen/')} cta="Listen to the radio" />
 </Base>
 
 <style>
   .albums .card { display: grid; gap: 10px; align-content: start; }
+  .yt-card { display: grid; gap: 10px; align-content: start; }
+  .yt-card button.btn { font: inherit; cursor: pointer; }
   .album-link { color: var(--text); text-decoration: none; }
   .albums :global(.cover), .cover-slot { width: 100%; aspect-ratio: 1 / 1; height: auto; object-fit: cover; border-radius: 16px; }
   .cover-slot { display: grid; place-items: center; border: 1px dashed var(--line-strong); color: var(--muted); font-size: 0.9rem; }

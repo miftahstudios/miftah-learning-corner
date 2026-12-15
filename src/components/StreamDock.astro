@@ -71,6 +71,8 @@
   }
 
   async function start(slot: HTMLElement) {
+    // One player at a time: the stream replaces the music player (see MusicDock).
+    document.dispatchEvent(new CustomEvent('miftah:stream-start'));
     if (player) return layout();
     if (!dock) buildDock();
     const btn = slot.querySelector<HTMLButtonElement>('[data-stream-play]');
@@ -152,6 +154,8 @@
     const slot = btn?.closest<HTMLElement>('[data-stream-slot]');
     if (slot) start(slot);
   });
+  // Starting music closes the stream player (and vice versa, in start()).
+  document.addEventListener('miftah:music-start', () => { if (player) close(); });
   document.addEventListener('astro:page-load', layout);
   addEventListener('resize', () => layout());
 </script>

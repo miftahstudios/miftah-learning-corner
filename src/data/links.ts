@@ -16,12 +16,14 @@ export const SOCIALS = [
 export const FACEBOOK_URL = 'https://www.facebook.com/61588620476111';
 SOCIALS.push({ name: 'Facebook', handle: 'Miftah Learning Corner', url: FACEBOOK_URL });
 
-/** Second album. Store links: '' hides the buttons. */
+/** Second album. Store links: '' hides the buttons. Official release is the
+ *  DistroKid date, Friday December 18, 2026 (the Suno listing came earlier). */
 export const KEY_TO_LIGHT = {
   title: 'Key to Light',
   artist: 'MIFTAH',
   trackCount: 10,
-  released: '2026-12-07',
+  released: '2026-12-18',
+  presave: 'https://distrokid.com/hyperfollow/miftah/key-to-light',
   spotify: '',
   apple: '',
 };
@@ -78,6 +80,39 @@ export const ALBUM = {
     { title: 'أمتي', ar: true },
   ] as { title: string; ar?: boolean; suffix?: string }[],
   sunoExclusive: 'Keep Walking',
+};
+
+/**
+ * YouTube Topic channels and album playlists, verified on YouTube Dec 15, 2026.
+ * `list` ids feed the site's music mini player (MusicDock). Key to Light has no
+ * YouTube album playlist yet — it is expected at the Dec 18, 2026 release.
+ */
+export const YOUTUBE_MUSIC = {
+  miftahChannel: 'https://www.youtube.com/channel/UC5RikJq67K4CBaI6eKy6Ipw',
+  unlockYourHeartList: 'OLAK5uy_kUyWu3Zq3EOtjljABbvVW2TIwGgW_hDA4',
+  featured: [
+    {
+      name: 'Shaykh Gilles Sadek',
+      channel: 'https://www.youtube.com/channel/UCdbvhQIPhdkkPv_EENAbjzQ',
+      list: 'OLAK5uy_mN-QUUQujkUxc0aHCyusq5iGyl6YSL4Yk',
+      playLabel: 'علم الدين مستوى متوسط',
+      playNote: '35 tracks',
+    },
+    {
+      name: 'Khaled Al Atyer',
+      channel: 'https://www.youtube.com/channel/UC31tS2zAo_mHodwWs8Ek8eQ',
+      list: 'OLAK5uy_lXhDsQ0Wt8cXsekh5W9qDZI5FAPsSVy-s',
+      playLabel: 'يا اهل المدينة',
+      playNote: '10 tracks',
+    },
+    {
+      name: 'Yahya Bassal',
+      channel: 'https://www.youtube.com/channel/UCAJnGR66h6TLcNw6ROaYMpQ',
+      list: 'OLAK5uy_lk0utrElZfR2Hxq-w5awBNhAMsXSmCRGI',
+      playLabel: 'Mata Ya Habibi',
+      playNote: 'Latest single',
+    },
+  ],
 };
 
 export const PLAYTEST_FORM =
