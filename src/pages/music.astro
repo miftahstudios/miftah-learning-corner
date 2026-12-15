@@ -4,7 +4,8 @@ import Base from '../layouts/Base.astro';
 import NextStep from '../components/NextStep.astro';
 import cover from '../assets/unlock-your-heart-album-cover.jpg';
 import ktlCover from '../assets/key-to-light-album-cover.png';
-import { ALBUM, KEY_TO_LIGHT, YOUTUBE_MUSIC } from '../data/links';
+import { ALBUM, KEY_TO_LIGHT } from '../data/links';
+import { YOUTUBE_ARTISTS } from '../data/youtube-music';
 import { musicGroup } from '../lib/schema';
 import { url } from '../lib/url';
 ---
@@ -46,30 +47,35 @@ import { url } from '../lib/url';
   <section class="section" aria-label="Listen on YouTube">
     <div class="section-head"><h2>Listen on YouTube</h2></div>
     <p class="muted" style="max-width:640px">
-      Play the music right here: press play and a mini player pops out and follows you around
-      the site. Starting the radio replaces it — and starting music replaces the radio.
+      Every album from MIFTAH and the featured artists' YouTube Topic channels, playable right
+      here: press play on any album and a mini player pops out and follows you around the site.
+      Starting the radio replaces it — and starting music replaces the radio.
       Key to Light joins MIFTAH's Topic channel on release day, December 18.
     </p>
-    <div class="grid" style="margin-top:14px">
-      <article class="card yt-card">
-        <h3>MIFTAH — {ALBUM.title}</h3>
-        <p class="muted">The full debut album, on MIFTAH's YouTube Topic channel.</p>
-        <div class="btn-row">
-          <button type="button" class="btn btn-gold" data-music-play data-music-list={YOUTUBE_MUSIC.unlockYourHeartList} data-music-title={`${ALBUM.title} — MIFTAH`}>Play the album</button>
-          <a class="btn" href={YOUTUBE_MUSIC.miftahChannel} target="_blank" rel="noopener">MIFTAH - Topic</a>
+    {YOUTUBE_ARTISTS.map((artist) => (
+      <div class="artist">
+        <div class="artist-head">
+          <h3>{artist.name}</h3>
+          <a class="btn" href={artist.channel} target="_blank" rel="noopener">{artist.channelLabel}</a>
         </div>
-      </article>
-      {YOUTUBE_MUSIC.featured.map((a) => (
-        <article class="card yt-card">
-          <h3>{a.name}</h3>
-          <p class="muted">{a.playLabel} · {a.playNote} — on their YouTube Topic channel.</p>
-          <div class="btn-row">
-            <button type="button" class="btn btn-gold" data-music-play data-music-list={a.list} data-music-title={`${a.name} — ${a.playLabel}`}>Play</button>
-            <a class="btn" href={a.channel} target="_blank" rel="noopener">Topic channel</a>
-          </div>
-        </article>
-      ))}
-    </div>
+        <div class="album-grid">
+          {artist.albums.map((al) => (
+            <div class="album-row">
+              <span class="album-name">{al.title}</span>
+              <span class="album-meta">{al.tracks} {al.tracks === 1 ? 'song' : 'songs'}</span>
+              <button
+                type="button"
+                class="play-btn"
+                data-music-play
+                data-music-list={al.list}
+                data-music-title={`${artist.name} — ${al.title}`}
+                aria-label={`Play ${al.title} by ${artist.name}`}
+              >Play</button>
+            </div>
+          ))}
+        </div>
+      </div>
+    ))}
   </section>
 
   <NextStep heading="Hear it live" text="Nasheeds and madih around the clock on the radio." href={url('/listen/')} cta="Listen to the radio" />
@@ -77,8 +83,23 @@ import { url } from '../lib/url';
 
 <style>
   .albums .card { display: grid; gap: 10px; align-content: start; }
-  .yt-card { display: grid; gap: 10px; align-content: start; }
-  .yt-card button.btn { font: inherit; cursor: pointer; }
+  .artist { margin-top: 28px; }
+  .artist-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 12px; }
+  .album-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); }
+  .album-row {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 10px 12px 10px 16px;
+  }
+  .album-name { flex: 1; min-width: 0; font-weight: 600; }
+  .album-meta { color: var(--muted); font-size: 0.85rem; white-space: nowrap; }
+  .play-btn {
+    flex: none; font: inherit; font-weight: 700; cursor: pointer;
+    background: var(--gold); color: var(--bg);
+    border: 1px solid var(--gold); border-radius: 999px;
+    padding: 8px 18px; min-height: 40px;
+  }
+  .play-btn:hover { background: var(--gold-bright); }
   .album-link { color: var(--text); text-decoration: none; }
   .albums :global(.cover), .cover-slot { width: 100%; aspect-ratio: 1 / 1; height: auto; object-fit: cover; border-radius: 16px; }
   .cover-slot { display: grid; place-items: center; border: 1px dashed var(--line-strong); color: var(--muted); font-size: 0.9rem; }

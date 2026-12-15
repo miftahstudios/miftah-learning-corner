@@ -82,39 +82,6 @@ export const ALBUM = {
   sunoExclusive: 'Keep Walking',
 };
 
-/**
- * YouTube Topic channels and album playlists, verified on YouTube Dec 15, 2026.
- * `list` ids feed the site's music mini player (MusicDock). Key to Light has no
- * YouTube album playlist yet — it is expected at the Dec 18, 2026 release.
- */
-export const YOUTUBE_MUSIC = {
-  miftahChannel: 'https://www.youtube.com/channel/UC5RikJq67K4CBaI6eKy6Ipw',
-  unlockYourHeartList: 'OLAK5uy_kUyWu3Zq3EOtjljABbvVW2TIwGgW_hDA4',
-  featured: [
-    {
-      name: 'Shaykh Gilles Sadek',
-      channel: 'https://www.youtube.com/channel/UCdbvhQIPhdkkPv_EENAbjzQ',
-      list: 'OLAK5uy_mN-QUUQujkUxc0aHCyusq5iGyl6YSL4Yk',
-      playLabel: 'علم الدين مستوى متوسط',
-      playNote: '35 tracks',
-    },
-    {
-      name: 'Khaled Al Atyer',
-      channel: 'https://www.youtube.com/channel/UC31tS2zAo_mHodwWs8Ek8eQ',
-      list: 'OLAK5uy_lXhDsQ0Wt8cXsekh5W9qDZI5FAPsSVy-s',
-      playLabel: 'يا اهل المدينة',
-      playNote: '10 tracks',
-    },
-    {
-      name: 'Yahya Bassal',
-      channel: 'https://www.youtube.com/channel/UCAJnGR66h6TLcNw6ROaYMpQ',
-      list: 'OLAK5uy_lk0utrElZfR2Hxq-w5awBNhAMsXSmCRGI',
-      playLabel: 'Mata Ya Habibi',
-      playNote: 'Latest single',
-    },
-  ],
-};
-
 export const PLAYTEST_FORM =
   'https://docs.google.com/forms/d/1SdeUMKDSI8Zk6z6GQ3msyXJ74ddpv2pUjroZK80_5ww/viewform';
 
