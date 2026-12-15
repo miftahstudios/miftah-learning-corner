@@ -34,13 +34,26 @@ export const PRESS_EMAIL = 'miftahlearningcorner@gmail.com';
  * AICP is a logo tile only — never called a partner in copy.
  */
 export const PARTNERS = [
-  { name: 'DigiTIES', note: 'Online school, grades 1–12.', url: 'https://digities.org/' },
-  { name: 'Kuttab Academy', note: 'Arabic learning. Ahlan Arabic is its podcast.', url: '' },
-  { name: 'Ahlan Arabic', note: 'The Kuttab Academy podcast for beginner Arabic.', url: '' },
-  { name: 'Youth of Truth', note: '', url: '' },
-  { name: 'Evidence and Proofs', note: '', url: '' },
+  { name: 'DigiTIES', note: 'Online school, grades 1–12.', url: 'https://digities.org/', logo: '/partners/digities.png' },
+  { name: 'Kuttab Academy', note: 'Arabic learning. Ahlan Arabic is its podcast.', url: 'https://www.kuttabacademy.com/', logo: '/partners/kuttab-academy.png' },
+  { name: 'Ahlan Arabic', note: 'The Kuttab Academy podcast for beginner Arabic.', url: 'https://www.youtube.com/playlist?list=PLfDWkZGg322qgDbaN5LVcI2UqrmhoDHZ2', logo: '/partners/ahlan-arabic.jpg' },
+  { name: 'Youth of Truth', note: '', url: 'https://fityatulhaq.org/', logo: '/partners/youth-of-truth.png' },
+  { name: 'Evidence and Proofs', note: '', url: 'https://www.instagram.com/evidenceandproofs', logo: '/partners/evidence-and-proofs.jpg' },
 ];
-export const AICP_TILE = { name: 'AICP', url: 'https://aicp.org/' };
+export const AICP_TILE = { name: 'AICP', url: 'https://aicp.org/', logo: '/partners/aicp.jpg' };
+
+/** Youth of Truth's North American chapters, each with its own logo and Instagram.
+ * Logos are the chapters' Instagram profile images. */
+export const YOT_CHAPTERS = [
+  { state: 'Texas', handle: 'youthoftruthtx', url: 'https://www.instagram.com/youthoftruthtx', logo: '/partners/yot-texas.jpg' },
+  { state: 'California', handle: 'youthoftruthca', url: 'https://www.instagram.com/youthoftruthca', logo: '/partners/yot-california.jpg' },
+  { state: 'Philadelphia', handle: 'youthoftruthph', url: 'https://www.instagram.com/youthoftruthph', logo: '/partners/yot-philadelphia.jpg' },
+  { state: 'Tennessee', handle: 'youthoftruthtn', url: 'https://www.instagram.com/youthoftruthtn', logo: '/partners/yot-tennessee.jpg' },
+  { state: 'Montreal', handle: 'youthoftruthmtl', url: 'https://www.instagram.com/youthoftruthmtl', logo: '/partners/yot-montreal.jpg' },
+  { state: 'Massachusetts', handle: 'youthoftruthma', url: 'https://www.instagram.com/youthoftruthma', logo: '/partners/yot-massachusetts.jpg' },
+  { state: 'Florida', handle: 'youthoftruthfl', url: 'https://www.instagram.com/youthoftruthfl', logo: '/partners/yot-florida.jpg' },
+  { state: 'Ohio', handle: 'youthoftruthohio', url: 'https://www.instagram.com/youthoftruthohio', logo: '/partners/yot-ohio.jpg' },
+];
 
 export const ALBUM = {
   title: 'Unlock Your Heart',

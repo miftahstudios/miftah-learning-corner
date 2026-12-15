@@ -1,0 +1,113 @@
+---
+import { PARTNERS, AICP_TILE, YOT_CHAPTERS } from '../data/links';
+import { url } from '../lib/url';
+
+type Item = { name: string; url: string; logo: string; sub?: string };
+const main = PARTNERS.filter((p) => p.name !== 'Youth of Truth');
+const chapters: Item[] = YOT_CHAPTERS.map((c) => ({
+  name: `Youth of Truth — ${c.state}`,
+  url: c.url,
+  logo: c.logo,
+  sub: c.state,
+}));
+const items: Item[] = [
+  ...main.slice(0, 3),
+  ...chapters,
+  ...main.slice(3),
+  AICP_TILE,
+];
+---
+<section class="partners" aria-label="Organisations we work with">
+  <p class="eyebrow partners-label">Working together</p>
+  <div class="partners-viewport">
+    <div class="partners-track">
+      {items.map((p) => (
+        <a class="partner-chip" href={p.url} target="_blank" rel="noopener" aria-label={`${p.name} (opens in a new tab)`}>
+          <img src={url(p.logo)} alt={p.name} loading="lazy" />
+          {p.sub && (
+            <span class="partner-chip-text">
+              <span class="partner-chip-org">Youth of Truth</span>
+              <span class="partner-chip-state">{p.sub}</span>
+            </span>
+          )}
+        </a>
+      ))}
+      {items.map((p) => (
+        <a class="partner-chip" href={p.url} target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
+          <img src={url(p.logo)} alt="" loading="lazy" />
+          {p.sub && (
+            <span class="partner-chip-text">
+              <span class="partner-chip-org">Youth of Truth</span>
+              <span class="partner-chip-state">{p.sub}</span>
+            </span>
+          )}
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .partners { margin-top: 28px; }
+  .partners-label { margin-bottom: 10px; }
+  .partners-viewport {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+  }
+  .partners-track {
+    display: flex;
+    gap: 14px;
+    width: max-content;
+    padding: 4px 0;
+  }
+  .partner-chip {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 10px 20px;
+    min-height: 68px;
+    flex: none;
+    text-decoration: none;
+  }
+  .partner-chip:hover { border-color: var(--gold); }
+  .partner-chip img {
+    height: 44px;
+    width: auto;
+    max-width: 190px;
+    object-fit: contain;
+  }
+  .partner-chip-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+  }
+  .partner-chip-org {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: #5a6b5e;
+  }
+  .partner-chip-state {
+    font-family: var(--heading);
+    font-weight: 700;
+    font-size: 1rem;
+    color: #0e2a1d;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .partners-track { animation: partners-scroll 45s linear infinite; }
+    .partners:hover .partners-track,
+    .partners:focus-within .partners-track { animation-play-state: paused; }
+    @keyframes partners-scroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(calc(-50% - 7px)); }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .partners-viewport { overflow-x: auto; }
+  }
+</style>
