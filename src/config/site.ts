@@ -23,6 +23,35 @@ export const STREAM: {
 };
 
 /**
+ * The album banner strip at the top of the home page (under the header).
+ *   release 'presave' → "drops Dec 18" strip with the Spotify pre-save button.
+ *   release 'out'     → "out now" strip with the Spotify album link (spotifyUrl).
+ *   release 'off'     → no banner anywhere.
+ * albumTitle uses the store spelling ("Key To Light", capital T) everywhere on the site.
+ */
+export const ALBUM_BANNER: {
+  release: 'presave' | 'out' | 'off';
+  albumTitle: string;
+  artist: string;
+  /** ISO date, rendered in a <time> element. */
+  releaseDate: string;
+  /** Short date for the headline, e.g. "Dec 18". */
+  releaseLabel: string;
+  presaveUrl: string;
+  spotifyUrl: string;
+  appleUrl: string;
+} = {
+  release: 'presave',
+  albumTitle: 'Key To Light',
+  artist: 'MIFTAH',
+  releaseDate: '2026-12-18',
+  releaseLabel: 'Dec 18',
+  presaveUrl: 'https://distrokid.com/hyperfollow/miftah/key-to-light',
+  spotifyUrl: '',
+  appleUrl: '',
+};
+
+/**
  * What leads the home page.
  *   'stream'   → the 24/7 radio player is the hero (current choice).
  *   'articles' → the latest published article is the hero. Falls back to the

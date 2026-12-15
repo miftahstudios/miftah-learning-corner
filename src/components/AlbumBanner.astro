@@ -1,0 +1,124 @@
+---
+import { Image } from 'astro:assets';
+import { ALBUM_BANNER } from '../config/site';
+import cover from '../assets/key-to-light-album-cover.png';
+
+const b = ALBUM_BANNER;
+const show = b.release !== 'off' && (b.release === 'presave' || b.spotifyUrl);
+---
+{show && (
+  <aside class="album-banner" aria-label="New album">
+    <div class="album-banner-in">
+      <Image class="album-banner-cover" src={cover} alt="Key to Light album cover" width={96} height={96} />
+      {b.release === 'presave' ? (
+        <>
+          <p class="album-banner-text">
+            <span class="album-banner-head album-banner-head-full">
+              <strong>{b.albumTitle}</strong> drops <time datetime={b.releaseDate}>{b.releaseLabel}</time>. Pre-save it now.
+            </span>
+            <span class="album-banner-head album-banner-head-short">
+              <strong>{b.albumTitle}</strong> · <time datetime={b.releaseDate}>{b.releaseLabel}</time>
+            </span>
+            <span class="album-banner-sub">10 new tracks from {b.artist}. Pre-save on Spotify and it lands in your library on release day.</span>
+          </p>
+          <a
+            class="btn btn-gold album-banner-btn"
+            href={b.presaveUrl}
+            target="_blank"
+            rel="noopener"
+            aria-label="Pre-save Key to Light on Spotify (opens in a new tab)"
+          >
+            <span class="album-banner-btn-full">Pre-save on Spotify</span>
+            <span class="album-banner-btn-short">Pre-save</span>
+          </a>
+        </>
+      ) : (
+        <>
+          <p class="album-banner-text">
+            <span class="album-banner-head">
+              <strong>{b.albumTitle}</strong> is out now
+            </span>
+            <span class="album-banner-sub">The new album from {b.artist}. Listen today.</span>
+          </p>
+          <a
+            class="btn btn-gold album-banner-btn"
+            href={b.spotifyUrl}
+            target="_blank"
+            rel="noopener"
+            aria-label="Listen to Key to Light on Spotify (opens in a new tab)"
+          >
+            Listen on Spotify
+          </a>
+        </>
+      )}
+    </div>
+  </aside>
+)}
+<style>
+  .album-banner {
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+  }
+  .album-banner-in {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 8px var(--pad);
+    min-height: 64px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .album-banner-cover {
+    width: 48px;
+    height: 48px;
+    border-radius: 8px;
+    flex: none;
+  }
+  .album-banner-text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .album-banner-head {
+    font-size: 1rem;
+    line-height: 1.35;
+  }
+  .album-banner-head strong {
+    color: var(--gold-bright);
+    font-family: var(--heading);
+    letter-spacing: -0.01em;
+  }
+  .album-banner-head-short,
+  .album-banner-btn-short {
+    display: none;
+  }
+  .album-banner-sub {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+  .album-banner-btn {
+    flex: none;
+    min-height: 44px;
+    padding: 0 18px;
+  }
+  @media (max-width: 560px) {
+    .album-banner-in { min-height: 60px; }
+    .album-banner-cover { width: 40px; height: 40px; }
+    .album-banner-sub { display: none; }
+    .album-banner-head-full { display: none; }
+    .album-banner-head-short { display: inline; }
+    .album-banner-btn-full { display: none; }
+    .album-banner-btn-short { display: inline; }
+    .album-banner-btn { padding: 0 16px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .album-banner { animation: album-banner-in 0.4s ease-out; }
+    @keyframes album-banner-in {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  }
+</style>

@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import StreamStatus from '../components/StreamStatus.astro';
+import AlbumBanner from '../components/AlbumBanner.astro';
 import TwitchFacade from '../components/TwitchFacade.astro';
 import { DHIKR_SETS, ADHKAR_KEY } from '../data/dhikr';
 import ShareButton from '../components/ShareButton.astro';
@@ -24,6 +25,7 @@ const lead = HOME_FEATURE === 'articles' ? all.find((a) => !a.draft) : undefined
   path="/"
   schema={[organization(), website()]}
 >
+  <AlbumBanner slot="banner" />
   {lead ? (
     <section class="hero">
       <p class="eyebrow">New on Miftah · {lead.subject}</p>

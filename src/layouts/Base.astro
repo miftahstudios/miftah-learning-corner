@@ -85,6 +85,7 @@ const ld = [...schema, ...breadcrumbLd];
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <Header />
+  <slot name="banner" />
   <main id="main">
     <div class="wrap">
       {crumbs.length > 0 && (
