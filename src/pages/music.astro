@@ -20,6 +20,9 @@ const shelf = YOUTUBE_ARTISTS.flatMap((artist) =>
     title: al.title,
     list: al.list,
     cover: TD[al.list]?.cover ?? '',
+    coverFallback: TD[al.list]?.tracks?.[0]
+      ? `https://i.ytimg.com/vi/${TD[al.list].tracks[0].id}/hqdefault.jpg`
+      : '',
     tracks: TD[al.list]?.tracks ?? [],
   })),
 );
@@ -88,7 +91,7 @@ const DEFAULT_ALBUM = 'OLAK5uy_kUyWu3Zq3EOtjljABbvVW2TIwGgW_hDA4';
             data-artist={al.artist}
             aria-pressed={al.list === DEFAULT_ALBUM ? 'true' : 'false'}
           >
-            <img src={al.cover} alt="" loading="lazy" width="400" height="400" />
+            <img src={al.cover} alt="" loading="lazy" width="400" height="400" onerror={`this.onerror=null;this.src='${al.coverFallback}'`} />
             <span class="album-shade">
               <span class="album-t" dir="auto">{al.title}</span>
               <span class="album-a">{al.artist} · {al.tracks.length} {al.tracks.length === 1 ? 'song' : 'songs'}</span>
@@ -102,7 +105,7 @@ const DEFAULT_ALBUM = 'OLAK5uy_kUyWu3Zq3EOtjljABbvVW2TIwGgW_hDA4';
     {shelf.map((al) => (
       <div class="album-panel" data-panel={al.list} hidden={al.list !== DEFAULT_ALBUM}>
         <div class="panel-head">
-          <img src={al.cover} alt="" width="120" height="120" loading="lazy" />
+          <img src={al.cover} alt="" width="120" height="120" loading="lazy" onerror={`this.onerror=null;this.src='${al.coverFallback}'`} />
           <div class="panel-meta">
             <h3 dir="auto">{al.title}</h3>
             <p class="muted">{al.artist} · {al.tracks.length} {al.tracks.length === 1 ? 'song' : 'songs'} · YouTube Topic</p>
@@ -142,17 +145,19 @@ const DEFAULT_ALBUM = 'OLAK5uy_kUyWu3Zq3EOtjljABbvVW2TIwGgW_hDA4';
         for (const p of panels) p.hidden = p.dataset.panel !== list;
         const card = cards.find((c) => c.dataset.list === list);
         if (card && scroll) {
-          shelfEl.scrollTo({ left: card.offsetLeft - shelfEl.offsetLeft - 12, behavior: 'smooth' });
+          shelfEl.scrollLeft = card.offsetLeft - shelfEl.offsetLeft - 12;
         }
       };
       for (const c of cards) {
         c.addEventListener('click', () => select(c.dataset.list!, false));
       }
+      // Direct scrollLeft jumps: smooth scrollBy on a scroll-snap row can
+      // snap straight back to the starting card in some browsers.
       document.querySelector('[data-shelf-prev]')?.addEventListener('click', () => {
-        shelfEl.scrollBy({ left: -560, behavior: 'smooth' });
+        shelfEl.scrollLeft -= shelfEl.clientWidth * 0.8;
       });
       document.querySelector('[data-shelf-next]')?.addEventListener('click', () => {
-        shelfEl.scrollBy({ left: 560, behavior: 'smooth' });
+        shelfEl.scrollLeft += shelfEl.clientWidth * 0.8;
       });
       for (const chip of document.querySelectorAll<HTMLElement>('[data-shelf-filter]')) {
         chip.addEventListener('click', () => {
