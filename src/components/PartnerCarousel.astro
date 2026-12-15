@@ -195,17 +195,22 @@ const items: Item[] = [
     });
     vp.addEventListener('pointerleave', () => { hoveringChip = false; });
 
-    const step = (now: number) => {
-      if (!vp.isConnected) return; // page changed; a fresh init takes over
-      const dt = Math.min(now - lastTime, 100);
+    // setInterval, not requestAnimationFrame: rAF is starved in background
+    // or headless tabs, which silently froze the drift while the wheel
+    // handler (same script) kept working.
+    const timer = window.setInterval(() => {
+      if (!vp.isConnected) {
+        window.clearInterval(timer); // page changed; a fresh init takes over
+        return;
+      }
+      const now = performance.now();
+      const dt = Math.min(now - lastTime, 250);
       lastTime = now;
       if (!hoveringChip && now - lastManual > RESUME_MS) {
         vp.scrollLeft += (SPEED * dt) / 1000;
         wrap();
       }
-      requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
+    }, 50);
   }
 
   initCarousel();
