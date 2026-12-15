@@ -68,16 +68,19 @@ const items: Item[] = [
     background: var(--cream);
     border: 1px solid var(--line);
     border-radius: 14px;
-    padding: 10px 20px;
-    min-height: 68px;
+    padding: 10px 16px;
+    width: 216px;
+    height: 76px;
     flex: none;
     text-decoration: none;
+    position: relative;
   }
   .partner-chip:hover { border-color: var(--gold); }
   .partner-chip img {
-    height: 44px;
+    max-height: 46px;
+    max-width: 158px;
     width: auto;
-    max-width: 190px;
+    height: auto;
     object-fit: contain;
   }
   .partner-chip-text {
@@ -100,8 +103,16 @@ const items: Item[] = [
   }
   @media (prefers-reduced-motion: no-preference) {
     .partners-track { animation: partners-scroll 45s linear infinite; }
-    .partners:hover .partners-track,
-    .partners:focus-within .partners-track { animation-play-state: paused; }
+    /* Movement stops only while the pointer is over a logo itself —
+       hovering the strip's empty space keeps the scroll running. */
+    .partners-track:has(.partner-chip:hover),
+    .partners-track:has(.partner-chip:focus-visible) { animation-play-state: paused; }
+    .partner-chip { transition: transform 0.25s ease, border-color 0.15s ease; }
+    .partner-chip:hover,
+    .partner-chip:focus-visible {
+      transform: scale(1.14);
+      z-index: 2;
+    }
     @keyframes partners-scroll {
       from { transform: translateX(0); }
       to { transform: translateX(calc(-50% - 7px)); }
