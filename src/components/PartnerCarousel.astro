@@ -75,10 +75,13 @@ const items: Item[] = [
   .partners { margin-top: 28px; }
   .partners-label { margin-bottom: 10px; }
   .partners-viewport {
-    overflow: hidden;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
     -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
     mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
   }
+  .partners-viewport::-webkit-scrollbar { display: none; }
   .partners-track {
     display: flex;
     gap: 14px;
@@ -126,21 +129,85 @@ const items: Item[] = [
     font-size: 1rem;
     color: #0e2a1d;
   }
-  /* The carousel always auto-scrolls (the site owner's explicit choice —
-     it is not gated on prefers-reduced-motion). */
-  .partners-track { animation: partners-scroll 45s linear infinite; }
-  /* Movement stops only while the pointer is over a logo itself —
-     hovering the strip's empty space keeps the scroll running. */
-  .partners-track:has(.partner-chip:hover),
-  .partners-track:has(.partner-chip:focus-visible) { animation-play-state: paused; }
+  /* Auto-scroll is driven by the script below (a real scroll position, so
+     visitors can also scroll the strip themselves). It always runs — the
+     site owner's explicit choice, not gated on prefers-reduced-motion. */
   .partner-chip { transition: transform 0.25s ease, border-color 0.15s ease; }
   .partner-chip:hover,
   .partner-chip:focus-visible {
     transform: scale(1.14);
     z-index: 2;
   }
-  @keyframes partners-scroll {
-    from { transform: translateX(0); }
-    to { transform: translateX(calc(-50% - 7px)); }
-  }
 </style>
+
+<script>
+  // Endless auto-scroll on a real scroll position:
+  // - the strip drifts left at a steady pace and wraps seamlessly (the track
+  //   holds the chip set twice, so wrapping by one set's pitch is invisible);
+  // - scrolling with the wheel (or swiping) over the strip scrolls the strip
+  //   itself, in either direction, endlessly;
+  // - the drift pauses while the pointer is over a logo, and for a moment
+  //   after any manual scrolling, then resumes on its own.
+  const SPEED = 66; // px per second, matching the old CSS marquee pace
+  const RESUME_MS = 1200;
+
+  function initCarousel() {
+    const vp = document.querySelector<HTMLElement>('.partners-viewport');
+    if (!vp || vp.dataset.carouselInit) return;
+    vp.dataset.carouselInit = '1';
+    const track = vp.querySelector<HTMLElement>('.partners-track')!;
+    const chips = track.querySelectorAll<HTMLElement>('.partner-chip');
+    if (chips.length < 2) return;
+    const pitch = chips[chips.length / 2].offsetLeft - chips[0].offsetLeft;
+    if (!pitch) return;
+
+    let hoveringChip = false;
+    let lastManual = 0;
+    let lastTime = performance.now();
+
+    // Seamless wrap in both directions.
+    const wrap = () => {
+      if (vp.scrollLeft >= pitch) vp.scrollLeft -= pitch;
+      else if (vp.scrollLeft <= 0) vp.scrollLeft += pitch;
+    };
+    vp.addEventListener('scroll', wrap, { passive: true });
+
+    // Wheel over the strip scrolls the strip, not the page.
+    vp.addEventListener(
+      'wheel',
+      (e) => {
+        e.preventDefault();
+        vp.scrollLeft += Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+        lastManual = performance.now();
+        wrap();
+      },
+      { passive: false },
+    );
+    vp.addEventListener('touchstart', () => { lastManual = performance.now(); }, { passive: true });
+    vp.addEventListener('touchend', () => { lastManual = performance.now(); }, { passive: true });
+
+    // Pause only while the pointer is on a logo itself.
+    track.addEventListener('pointerover', (e) => {
+      hoveringChip = !!(e.target as HTMLElement).closest('.partner-chip');
+    });
+    track.addEventListener('pointerout', (e) => {
+      if ((e.target as HTMLElement).closest('.partner-chip')) hoveringChip = false;
+    });
+    vp.addEventListener('pointerleave', () => { hoveringChip = false; });
+
+    const step = (now: number) => {
+      if (!vp.isConnected) return; // page changed; a fresh init takes over
+      const dt = Math.min(now - lastTime, 100);
+      lastTime = now;
+      if (!hoveringChip && now - lastManual > RESUME_MS) {
+        vp.scrollLeft += (SPEED * dt) / 1000;
+        wrap();
+      }
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  initCarousel();
+  document.addEventListener('astro:page-load', initCarousel);
+</script>
