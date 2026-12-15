@@ -6,8 +6,24 @@ import cover from '../assets/unlock-your-heart-album-cover.jpg';
 import ktlCover from '../assets/key-to-light-album-cover.png';
 import { ALBUM, KEY_TO_LIGHT } from '../data/links';
 import { YOUTUBE_ARTISTS } from '../data/youtube-music';
+import tracksData from '../data/youtube-tracks.json';
 import { musicGroup } from '../lib/schema';
 import { url } from '../lib/url';
+
+type AlbumTracks = { cover: string; tracks: { id: string; title: string }[] };
+const TD = tracksData as Record<string, AlbumTracks>;
+const shelf = YOUTUBE_ARTISTS.flatMap((artist) =>
+  artist.albums.map((al) => ({
+    artist: artist.name,
+    channel: artist.channel,
+    channelLabel: artist.channelLabel,
+    title: al.title,
+    list: al.list,
+    cover: TD[al.list]?.cover ?? '',
+    tracks: TD[al.list]?.tracks ?? [],
+  })),
+);
+const DEFAULT_ALBUM = 'OLAK5uy_kUyWu3Zq3EOtjljABbvVW2TIwGgW_hDA4';
 ---
 <Base
   title="Music by MIFTAH — English Madih Albums | Miftah Studios"
@@ -47,59 +63,173 @@ import { url } from '../lib/url';
   <section class="section" aria-label="Listen on YouTube">
     <div class="section-head"><h2>Listen on YouTube</h2></div>
     <p class="muted" style="max-width:640px">
-      Every album from MIFTAH and the featured artists' YouTube Topic channels, playable right
-      here: press play on any album and a mini player pops out and follows you around the site.
-      Starting the radio replaces it — and starting music replaces the radio.
-      Key to Light joins MIFTAH's Topic channel on release day, December 18.
+      Browse the shelf: scroll through every album from MIFTAH and the featured artists' YouTube
+      Topic channels, hover to see the title and artist, and pick one to see its songs. Every song
+      plays right here in the mini player — and starting the radio replaces it, just as starting
+      music replaces the radio. Key to Light joins MIFTAH's Topic channel on release day, December 18.
     </p>
-    {YOUTUBE_ARTISTS.map((artist) => (
-      <div class="artist">
-        <div class="artist-head">
-          <h3>{artist.name}</h3>
-          <a class="btn" href={artist.channel} target="_blank" rel="noopener">{artist.channelLabel}</a>
-        </div>
-        <div class="album-grid">
-          {artist.albums.map((al) => (
-            <div class="album-row">
-              <span class="album-name">{al.title}</span>
-              <span class="album-meta">{al.tracks} {al.tracks === 1 ? 'song' : 'songs'}</span>
-              <button
-                type="button"
-                class="play-btn"
-                data-music-play
-                data-music-list={al.list}
-                data-music-title={`${artist.name} — ${al.title}`}
-                aria-label={`Play ${al.title} by ${artist.name}`}
-              >Play</button>
+
+    <div class="filter-row" role="group" aria-label="Filter the shelf by artist">
+      <button type="button" class="filter-chip is-active" data-shelf-filter="all">All artists</button>
+      {YOUTUBE_ARTISTS.map((a) => (
+        <button type="button" class="filter-chip" data-shelf-filter={a.name}>{a.name}</button>
+      ))}
+    </div>
+
+    <div class="shelf-wrap">
+      <button type="button" class="shelf-btn" data-shelf-prev aria-label="Scroll the shelf back">‹</button>
+      <div class="shelf" data-shelf>
+        {shelf.map((al) => (
+          <button
+            type="button"
+            class="album-card"
+            data-album-card
+            data-list={al.list}
+            data-artist={al.artist}
+            aria-pressed={al.list === DEFAULT_ALBUM ? 'true' : 'false'}
+          >
+            <img src={al.cover} alt="" loading="lazy" width="400" height="400" />
+            <span class="album-shade">
+              <span class="album-t" dir="auto">{al.title}</span>
+              <span class="album-a">{al.artist} · {al.tracks.length} {al.tracks.length === 1 ? 'song' : 'songs'}</span>
+            </span>
+          </button>
+        ))}
+      </div>
+      <button type="button" class="shelf-btn" data-shelf-next aria-label="Scroll the shelf forward">›</button>
+    </div>
+
+    {shelf.map((al) => (
+      <div class="album-panel" data-panel={al.list} hidden={al.list !== DEFAULT_ALBUM}>
+        <div class="panel-head">
+          <img src={al.cover} alt="" width="120" height="120" loading="lazy" />
+          <div class="panel-meta">
+            <h3 dir="auto">{al.title}</h3>
+            <p class="muted">{al.artist} · {al.tracks.length} {al.tracks.length === 1 ? 'song' : 'songs'} · YouTube Topic</p>
+            <div class="btn-row">
+              <button type="button" class="btn btn-gold" data-music-play data-music-list={al.list} data-music-title={`${al.artist} — ${al.title}`}>Play all</button>
+              <a class="btn" href={`https://www.youtube.com/playlist?list=${al.list}`} target="_blank" rel="noopener">Open on YouTube</a>
+              <a class="btn" href={al.channel} target="_blank" rel="noopener">{al.channelLabel}</a>
             </div>
-          ))}
+          </div>
         </div>
+        <ol class="song-list">
+          {al.tracks.map((t, i) => (
+            <li>
+              <button type="button" class="song" data-music-play data-music-video={t.id} data-music-title={`${al.artist} — ${t.title}`}>
+                <span class="n">{String(i + 1).padStart(2, '0')}</span>
+                <span class="song-t" dir="auto">{t.title}</span>
+                <span class="song-go">Play</span>
+              </button>
+            </li>
+          ))}
+        </ol>
       </div>
     ))}
   </section>
+
+  <script>
+    // The shelf: picking an album card presents its track list below.
+    function initShelf() {
+      const shelfEl = document.querySelector<HTMLElement>('[data-shelf]');
+      if (!shelfEl || shelfEl.dataset.shelfInit) return;
+      shelfEl.dataset.shelfInit = '1';
+      const cards = [...document.querySelectorAll<HTMLElement>('[data-album-card]')];
+      const panels = [...document.querySelectorAll<HTMLElement>('[data-panel]')];
+
+      const select = (list: string, scroll = true) => {
+        for (const c of cards) c.setAttribute('aria-pressed', c.dataset.list === list ? 'true' : 'false');
+        for (const p of panels) p.hidden = p.dataset.panel !== list;
+        const card = cards.find((c) => c.dataset.list === list);
+        if (card && scroll) {
+          shelfEl.scrollTo({ left: card.offsetLeft - shelfEl.offsetLeft - 12, behavior: 'smooth' });
+        }
+      };
+      for (const c of cards) {
+        c.addEventListener('click', () => select(c.dataset.list!, false));
+      }
+      document.querySelector('[data-shelf-prev]')?.addEventListener('click', () => {
+        shelfEl.scrollBy({ left: -560, behavior: 'smooth' });
+      });
+      document.querySelector('[data-shelf-next]')?.addEventListener('click', () => {
+        shelfEl.scrollBy({ left: 560, behavior: 'smooth' });
+      });
+      for (const chip of document.querySelectorAll<HTMLElement>('[data-shelf-filter]')) {
+        chip.addEventListener('click', () => {
+          document.querySelectorAll('[data-shelf-filter]').forEach((x) => x.classList.toggle('is-active', x === chip));
+          const f = chip.dataset.shelfFilter;
+          for (const c of cards) c.hidden = f !== 'all' && c.dataset.artist !== f;
+          const selected = cards.find((c) => c.getAttribute('aria-pressed') === 'true');
+          if (selected?.hidden) {
+            const first = cards.find((c) => !c.hidden);
+            if (first) select(first.dataset.list!);
+          }
+          shelfEl.scrollTo({ left: 0 });
+        });
+      }
+    }
+    initShelf();
+    document.addEventListener('astro:page-load', initShelf);
+  </script>
 
   <NextStep heading="Hear it live" text="Nasheeds and madih around the clock on the radio." href={url('/listen/')} cta="Listen to the radio" />
 </Base>
 
 <style>
   .albums .card { display: grid; gap: 10px; align-content: start; }
-  .artist { margin-top: 28px; }
-  .artist-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 12px; }
-  .album-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); }
-  .album-row {
-    display: flex; align-items: center; gap: 10px;
-    background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
-    padding: 10px 12px 10px 16px;
+  .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .filter-chip {
+    font: inherit; font-weight: 600; cursor: pointer;
+    background: var(--surface); color: var(--text);
+    border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; min-height: 40px;
   }
-  .album-name { flex: 1; min-width: 0; font-weight: 600; }
-  .album-meta { color: var(--muted); font-size: 0.85rem; white-space: nowrap; }
-  .play-btn {
-    flex: none; font: inherit; font-weight: 700; cursor: pointer;
-    background: var(--gold); color: var(--bg);
-    border: 1px solid var(--gold); border-radius: 999px;
-    padding: 8px 18px; min-height: 40px;
+  .filter-chip.is-active { background: var(--gold); border-color: var(--gold); color: var(--bg); }
+  .shelf-wrap { display: flex; align-items: center; gap: 8px; margin-top: 14px; }
+  .shelf-btn {
+    flex: none; font: inherit; font-size: 1.5rem; line-height: 1; cursor: pointer;
+    width: 44px; height: 44px; border-radius: 999px;
+    background: var(--surface); color: var(--gold); border: 1px solid var(--line);
   }
-  .play-btn:hover { background: var(--gold-bright); }
+  .shelf-btn:hover { border-color: var(--gold); }
+  .shelf {
+    flex: 1; min-width: 0; display: flex; gap: 14px;
+    overflow-x: auto; scroll-snap-type: x proximity;
+    padding: 8px 2px 16px; scrollbar-width: thin;
+  }
+  .album-card {
+    position: relative; flex: 0 0 188px; width: 188px; aspect-ratio: 1 / 1;
+    padding: 0; border: 2px solid var(--line); border-radius: 14px; overflow: hidden;
+    cursor: pointer; scroll-snap-align: start; background: var(--surface);
+    font: inherit; text-align: start;
+  }
+  .album-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .album-card[aria-pressed="true"] { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold); }
+  .album-shade {
+    position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end;
+    gap: 2px; padding: 12px;
+    background: linear-gradient(to top, rgba(4, 20, 13, 0.88) 0%, rgba(4, 20, 13, 0.25) 55%, transparent 80%);
+    opacity: 0; transition: opacity 0.2s ease;
+  }
+  .album-card:hover .album-shade, .album-card:focus-visible .album-shade { opacity: 1; }
+  @media (hover: none) { .album-shade { opacity: 1; } }
+  .album-t { color: var(--cream); font-weight: 700; font-size: 1.02rem; line-height: 1.25; }
+  .album-a { color: var(--gold-bright); font-size: 0.85rem; font-weight: 600; }
+  .album-panel { margin-top: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+  .panel-head { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
+  .panel-head img { width: 120px; height: 120px; border-radius: 12px; object-fit: cover; }
+  .panel-meta { flex: 1 1 300px; min-width: 0; display: grid; gap: 8px; }
+  .panel-meta h3 { margin: 0; }
+  .song-list { list-style: none; margin: 16px 0 0; padding: 0; }
+  .song {
+    display: flex; align-items: center; gap: 14px; width: 100%;
+    font: inherit; font-weight: 600; text-align: start; cursor: pointer;
+    background: none; border: none; border-top: 1px solid var(--line);
+    color: var(--text); padding: 11px 6px; min-height: 44px;
+  }
+  .song:hover { color: var(--gold-bright); }
+  .song .n { color: var(--gold); font-family: var(--heading); flex: none; }
+  .song-t { flex: 1; min-width: 0; }
+  .song-go { flex: none; color: var(--gold); font-size: 0.85rem; font-weight: 700; }
   .album-link { color: var(--text); text-decoration: none; }
   .albums :global(.cover), .cover-slot { width: 100%; aspect-ratio: 1 / 1; height: auto; object-fit: cover; border-radius: 16px; }
   .cover-slot { display: grid; place-items: center; border: 1px dashed var(--line-strong); color: var(--muted); font-size: 0.9rem; }

@@ -5,6 +5,13 @@ import ShareButton from '../../components/ShareButton.astro';
 import NextStep from '../../components/NextStep.astro';
 import cover from '../../assets/unlock-your-heart-album-cover.jpg';
 import { ALBUM } from '../../data/links';
+import tracksData from '../../data/youtube-tracks.json';
+
+// YouTube Topic track order matches the album order (verified Dec 15, 2026),
+// so each tracklist row plays its own song in the site's mini player.
+const ytTracks = (tracksData as Record<string, { tracks: { id: string }[] }>)[
+  'OLAK5uy_kUyWu3Zq3EOtjljABbvVW2TIwGgW_hDA4'
+]?.tracks ?? [];
 import { musicGroup, musicAlbum } from '../../lib/schema';
 import { url, abs } from '../../lib/url';
 import { SITE_URL } from '../../config/deploy.mjs';
@@ -45,6 +52,16 @@ const coverAbs = new URL(big.src, SITE_URL).href;
           <span class="n">{String(i + 1).padStart(2, '0')}</span>
           {t.ar ? <span lang="ar" dir="rtl" class="ar">{t.title}</span> : <span>{t.title}</span>}
           {t.suffix && <span> {t.suffix}</span>}
+          {ytTracks[i] && (
+            <button
+              type="button"
+              class="song-play"
+              data-music-play
+              data-music-video={ytTracks[i].id}
+              data-music-title={`MIFTAH — ${t.title}`}
+              aria-label={`Play ${t.title}`}
+            >Play</button>
+          )}
         </li>
       ))}
     </ol>
@@ -62,4 +79,10 @@ const coverAbs = new URL(big.src, SITE_URL).href;
   .tracks li { break-inside: avoid; display: flex; gap: 14px; align-items: baseline; padding: 12px 0; border-top: 1px solid var(--line); font-weight: 600; }
   .n { color: var(--gold); font-family: var(--heading); }
   .ar { font-size: 1.3rem; }
+  .song-play {
+    margin-inline-start: auto; flex: none; font: inherit; font-size: 0.85rem; font-weight: 700;
+    cursor: pointer; background: var(--gold); color: var(--bg);
+    border: 1px solid var(--gold); border-radius: 999px; padding: 6px 16px; min-height: 36px;
+  }
+  .song-play:hover { background: var(--gold-bright); }
 </style>
