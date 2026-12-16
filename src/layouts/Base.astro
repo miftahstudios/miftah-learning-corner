@@ -106,6 +106,25 @@ const ld = [...schema, ...breadcrumbLd];
   <StreamDock />
   <MusicDock />
   <script>
+    // Every external link opens in a new tab, so visitors never lose the
+    // page they are on. Exempt: the Watch grid's video links (data-play),
+    // which play in the on-site dock instead of navigating.
+    const upgradeExternalLinks = () => {
+      document.querySelectorAll<HTMLAnchorElement>('a[href^="http"]').forEach((a) => {
+        if (a.hasAttribute('data-play')) return;
+        try {
+          if (new URL(a.href).origin === window.location.origin) return;
+        } catch {
+          return;
+        }
+        a.target = '_blank';
+        const rel = new Set((a.getAttribute('rel') || '').split(/\s+/).filter(Boolean));
+        rel.add('noopener');
+        a.setAttribute('rel', [...rel].join(' '));
+      });
+    };
+    upgradeExternalLinks();
+    document.addEventListener('astro:page-load', upgradeExternalLinks);
     // Outbound-click events for cookieless analytics (no-op if GoatCounter isn't configured).
     document.addEventListener('click', (e) => {
       const a = (e.target as HTMLElement).closest('a');

@@ -330,5 +330,3 @@ export const WATCH_SERIES = [
     playlistId: 'PLfDWkZGg322qgDbaN5LVcI2UqrmhoDHZ2',
   },
 ];
-/** The full stream playlist (nasheeds and reminders together). */
-export const ALL_VIDEOS_PLAYLIST_ID = 'PLTepdigcSlFw';
