@@ -1,6 +1,5 @@
 ---
 import Base from '../../layouts/Base.astro';
-import PlaylistFacade from '../../components/PlaylistFacade.astro';
 import NextStep from '../../components/NextStep.astro';
 import { url } from '../../lib/url';
 import { WATCH_SERIES, ALL_VIDEOS_PLAYLIST_ID } from '../../data/links';
@@ -18,7 +17,12 @@ import { WATCH_SERIES, ALL_VIDEOS_PLAYLIST_ID } from '../../data/links';
 
   <section class="section" aria-labelledby="all-h">
     <h2 id="all-h" style="margin-bottom:16px">Everything from the stream</h2>
-    <PlaylistFacade playlistId={ALL_VIDEOS_PLAYLIST_ID} title="the full stream playlist" />
+    <div class="card">
+      <p class="muted">Every video that plays on the 24/7 stream, in one playlist. It lives on YouTube — head over there to watch them all.</p>
+      <div class="btn-row" style="margin-top:16px">
+        <a class="btn btn-gold" href={`https://www.youtube.com/playlist?list=${ALL_VIDEOS_PLAYLIST_ID}`}>Watch the full playlist on YouTube</a>
+      </div>
+    </div>
   </section>
 
   <section class="section" aria-labelledby="series-h">
