@@ -21,11 +21,21 @@ const modules = import.meta.glob<{ frontmatter: Omit<ArticleMeta, 'slug'>; Conte
   { eager: true },
 );
 
+function toISODate(d: string | Date): string {
+  // YAML may hand back a Date object or a full ISO timestamp string;
+  // both reduce to their 'YYYY-MM-DD' prefix.
+  return d instanceof Date ? d.toISOString().slice(0, 10) : String(d).slice(0, 10);
+}
+
 /** Published articles only: an article with draft: true gets no page and appears nowhere. */
 export function getArticles() {
   return Object.entries(modules)
     .map(([file, m]) => ({
       ...m.frontmatter,
+      // YAML parses an unquoted date into a Date object; normalise to an ISO
+      // 'YYYY-MM-DD' string so templates can format it as text.
+      date: toISODate(m.frontmatter.date),
+      updated: m.frontmatter.updated ? toISODate(m.frontmatter.updated) : undefined,
       slug: file.split('/').pop()!.replace(/\.md$/, ''),
       Content: m.Content,
     }))

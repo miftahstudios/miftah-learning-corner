@@ -20,4 +20,4 @@ For those travelling in, AICP has secured a special discounted hotel rate at Hom
 
 More exciting details are coming soon. Stay up to date through the [AICP website](https://aicp.org), [AICP USA on Instagram](https://www.instagram.com/aicpusa), and [AICP Philadelphia on Instagram](https://www.instagram.com/aicp.philly).
 
-**About the AICP:** The Association of Islamic Charitable Projects is an organization objectively teaching the authentic knowledge of the Religion, and encourages Muslims to better themselves through excellence. Its USA headquarters is based in Philadelphia, Pennsylvania. Learn more at [aicp.org](https://aicp.org).
+<p class="about-note"><strong>About the AICP:</strong> The Association of Islamic Charitable Projects is an organization objectively teaching the authentic knowledge of the Religion, and encourages Muslims to better themselves through excellence. Its USA headquarters is based in Philadelphia, Pennsylvania. Learn more at <a href="https://aicp.org">aicp.org</a>.</p>
