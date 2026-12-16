@@ -17,6 +17,9 @@ import { getArticles } from '../lib/articles';
 
 const all = getArticles();
 const articles = all.slice(0, 2);
+const gameArt = import.meta.glob<{ default: ImageMetadata }>('../assets/games/*.jpg', { eager: true });
+const gameCover = (slug: string) => gameArt[`../assets/games/${slug}.jpg`]?.default;
+const arcadeGames = GAMES.filter((g) => g.playtestLink);
 // Hero: the stream, unless HOME_FEATURE is 'articles' AND an article is published.
 const lead = HOME_FEATURE === 'articles' ? all.find((a) => !a.draft) : undefined;
 ---
@@ -112,13 +115,64 @@ const lead = HOME_FEATURE === 'articles' ? all.find((a) => !a.draft) : undefined
 
   <section class="section" aria-labelledby="games-h">
     <div class="section-head"><h2 id="games-h">Miftah Arcade</h2><a href={url('/play/')}>Enter the arcade</a></div>
-    <div class="grid">
-      {GAMES.map((g) => (
-        <a class="card" href={url(`/play/${g.slug}/`)}><p class="eyebrow">{g.kind}</p><h3 style="margin-top:6px">{g.name}</h3><p class="muted">{g.blurb}</p><span class="go">Play {g.name}</span></a>
-      ))}
-      <a class="card card-gold" href={url('/playtest/')}><h3>Madih Light needs playtesters</h3><p>About 15 minutes, headphones on, then a few questions. Your answers shape the game.</p><span class="go">See how to playtest</span></a>
+    <div class="gshelf-wrap">
+      <button type="button" class="gshelf-btn" data-gshelf-prev aria-label="Scroll the games back">‹</button>
+      <div class="gshelf" data-gshelf>
+        {arcadeGames.map((g) => {
+          const img = gameCover(g.slug);
+          return (
+            <a class="game-card" href={url(`/play/${g.slug}/`)}>
+              {img && <Image src={img} alt="" width={640} height={360} />}
+              <span class="game-shade"><span class="game-t">{g.name}</span><span class="game-k">{g.kind}</span></span>
+            </a>
+          );
+        })}
+        <a class="game-card game-card-gold" href={url('/playtest/')}>
+          <span class="game-gold-inner">
+            <span class="game-t">Every game needs playtesters</span>
+            <span class="game-gold-text">Play any game for about 15 minutes, then send a short report. Your answers shape the games.</span>
+            <span class="go">See how to playtest</span>
+          </span>
+        </a>
+      </div>
+      <button type="button" class="gshelf-btn" data-gshelf-next aria-label="Scroll the games forward">›</button>
     </div>
   </section>
+  <script>
+    // Homepage arcade shelf: arrow buttons glide the row sideways with the
+    // same eased interval tween as the Music shelf (native smooth scrolling
+    // fights scroll-snap and can snap straight back).
+    document.addEventListener('astro:page-load', () => {
+      const shelfEl = document.querySelector<HTMLElement>('[data-gshelf]');
+      if (!shelfEl || shelfEl.dataset.gshelfInit) return;
+      shelfEl.dataset.gshelfInit = '1';
+      let glideTimer: number | undefined;
+      const glideTo = (target: number) => {
+        const start = shelfEl.scrollLeft;
+        const dist = target - start;
+        if (!dist) return;
+        const t0 = performance.now();
+        const dur = 340;
+        shelfEl.style.scrollSnapType = 'none';
+        window.clearInterval(glideTimer);
+        glideTimer = window.setInterval(() => {
+          const k = Math.min(1, (performance.now() - t0) / dur);
+          const e = 1 - Math.pow(1 - k, 3);
+          shelfEl.scrollLeft = start + dist * e;
+          if (k >= 1) {
+            window.clearInterval(glideTimer);
+            shelfEl.style.scrollSnapType = '';
+          }
+        }, 16);
+      };
+      document.querySelector('[data-gshelf-prev]')?.addEventListener('click', () => {
+        glideTo(Math.max(0, shelfEl.scrollLeft - shelfEl.clientWidth * 0.8));
+      });
+      document.querySelector('[data-gshelf-next]')?.addEventListener('click', () => {
+        glideTo(shelfEl.scrollLeft + shelfEl.clientWidth * 0.8);
+      });
+    });
+  </script>
 
   <section class="section" aria-labelledby="watch-h">
     <div class="section-head"><h2 id="watch-h">Watch</h2><a href={url('/watch/')}>All videos</a></div>
@@ -150,4 +204,34 @@ const lead = HOME_FEATURE === 'articles' ? all.find((a) => !a.draft) : undefined
   .album { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; }
   .album > div { flex: 1 1 300px; min-width: 0; }
   .album :global(.cover) { width: 200px; height: 200px; object-fit: cover; border-radius: 16px; }
+  .gshelf-wrap { display: flex; align-items: center; gap: 8px; margin-top: 14px; }
+  .gshelf-btn {
+    flex: none; font: inherit; font-size: 1.5rem; line-height: 1; cursor: pointer;
+    width: 44px; height: 44px; border-radius: 999px;
+    background: var(--surface); color: var(--gold); border: 1px solid var(--line);
+  }
+  .gshelf-btn:hover { border-color: var(--gold); }
+  .gshelf {
+    flex: 1; min-width: 0; display: flex; gap: 14px;
+    overflow-x: auto; scroll-snap-type: x proximity;
+    padding: 8px 2px 16px; scrollbar-width: thin;
+  }
+  .game-card {
+    position: relative; flex: 0 0 300px; width: 300px; aspect-ratio: 16 / 9;
+    border: 2px solid var(--line); border-radius: 14px; overflow: hidden;
+    scroll-snap-align: start; background: var(--surface); text-decoration: none;
+    transition: border-color 0.2s ease, box-shadow 0.25s ease;
+  }
+  .game-card:hover, .game-card:focus-visible { border-color: var(--gold); }
+  .game-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .game-shade {
+    position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end;
+    gap: 2px; padding: 12px;
+    background: linear-gradient(to top, rgba(4, 20, 13, 0.88) 0%, rgba(4, 20, 13, 0.25) 55%, transparent 80%);
+  }
+  .game-t { color: var(--cream); font-weight: 700; font-size: 1.05rem; line-height: 1.25; }
+  .game-k { color: var(--gold-bright); font-size: 0.85rem; font-weight: 600; }
+  .game-card-gold { background: linear-gradient(160deg, var(--surface-2), #0a2016); border-color: var(--gold); }
+  .game-gold-inner { display: flex; flex-direction: column; gap: 8px; padding: 16px; height: 100%; }
+  .game-gold-text { color: var(--muted); font-size: 0.95rem; line-height: 1.45; }
 </style>
