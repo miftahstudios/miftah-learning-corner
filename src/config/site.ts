@@ -18,7 +18,7 @@ export const STREAM: {
   /** Plain-language return date, e.g. "Sunday, January 4". Leave '' if unknown. */
   backOn: string;
 } = {
-  status: 'offair',
+  status: 'live',
   backOn: '',
 };
 
