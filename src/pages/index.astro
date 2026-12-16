@@ -134,44 +134,107 @@ const lead = HOME_FEATURE === 'articles' ? all.find((a) => !a.draft) : undefined
             <span class="go">See how to playtest</span>
           </span>
         </a>
+        {arcadeGames.map((g) => {
+          const img = gameCover(g.slug);
+          return (
+            <a class="game-card" href={url(`/play/${g.slug}/`)} aria-hidden="true" tabindex="-1">
+              {img && <Image src={img} alt="" width={640} height={360} />}
+              <span class="game-shade"><span class="game-t">{g.name}</span><span class="game-k">{g.kind}</span></span>
+            </a>
+          );
+        })}
+        <a class="game-card game-card-gold" href={url('/playtest/')} aria-hidden="true" tabindex="-1">
+          <span class="game-gold-inner">
+            <span class="game-t">Every game needs playtesters</span>
+            <span class="game-gold-text">Play any game for about 15 minutes, then send a short report. Your answers shape the games.</span>
+            <span class="go">See how to playtest</span>
+          </span>
+        </a>
       </div>
       <button type="button" class="gshelf-btn" data-gshelf-next aria-label="Scroll the games forward">›</button>
     </div>
   </section>
   <script>
-    // Homepage arcade shelf: arrow buttons glide the row sideways with the
-    // same eased interval tween as the Music shelf (native smooth scrolling
-    // fights scroll-snap and can snap straight back).
-    document.addEventListener('astro:page-load', () => {
-      const shelfEl = document.querySelector<HTMLElement>('[data-gshelf]');
-      if (!shelfEl || shelfEl.dataset.gshelfInit) return;
-      shelfEl.dataset.gshelfInit = '1';
-      let glideTimer: number | undefined;
-      const glideTo = (target: number) => {
-        const start = shelfEl.scrollLeft;
-        const dist = target - start;
-        if (!dist) return;
-        const t0 = performance.now();
-        const dur = 340;
-        shelfEl.style.scrollSnapType = 'none';
-        window.clearInterval(glideTimer);
-        glideTimer = window.setInterval(() => {
-          const k = Math.min(1, (performance.now() - t0) / dur);
-          const e = 1 - Math.pow(1 - k, 3);
-          shelfEl.scrollLeft = start + dist * e;
-          if (k >= 1) {
-            window.clearInterval(glideTimer);
-            shelfEl.style.scrollSnapType = '';
-          }
-        }, 16);
+    // Homepage arcade shelf: the same endless carousel as the partner strip
+    // (real scroll position, seamless wrap, wheel/swipe scrolling, drift
+    // pauses on a card and just after manual scrolling) — except the drift
+    // runs the OPPOSITE way: the partners drift left, the games drift right.
+    const GSHELF_SPEED = 66; // px per second, matching the partner strip
+    const GSHELF_RESUME_MS = 1200;
+
+    function initGshelf() {
+      const vp = document.querySelector<HTMLElement>('[data-gshelf]');
+      if (!vp || vp.dataset.gshelfInit) return;
+      vp.dataset.gshelfInit = '1';
+      const cards = vp.querySelectorAll<HTMLElement>('.game-card');
+      if (cards.length < 2) return;
+      const pitch = cards[cards.length / 2].offsetLeft - cards[0].offsetLeft;
+      if (!pitch) return;
+      // Rightward drift needs room to run: start one full set in.
+      if (vp.scrollLeft === 0) vp.scrollLeft = pitch;
+
+      let hoveringCard = false;
+      let lastManual = 0;
+      let lastTime = performance.now();
+
+      // Seamless wrap in both directions.
+      const wrap = () => {
+        if (vp.scrollLeft >= pitch) vp.scrollLeft -= pitch;
+        else if (vp.scrollLeft <= 0) vp.scrollLeft += pitch;
       };
-      document.querySelector('[data-gshelf-prev]')?.addEventListener('click', () => {
-        glideTo(Math.max(0, shelfEl.scrollLeft - shelfEl.clientWidth * 0.8));
+      vp.addEventListener('scroll', wrap, { passive: true });
+
+      // Wheel over the row scrolls the row, not the page.
+      vp.addEventListener(
+        'wheel',
+        (e) => {
+          e.preventDefault();
+          vp.scrollLeft += Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+          lastManual = performance.now();
+          wrap();
+        },
+        { passive: false },
+      );
+      vp.addEventListener('touchstart', () => { lastManual = performance.now(); }, { passive: true });
+      vp.addEventListener('touchend', () => { lastManual = performance.now(); }, { passive: true });
+
+      // Pause only while the pointer is on a card itself.
+      vp.addEventListener('pointerover', (e) => {
+        hoveringCard = !!(e.target as HTMLElement).closest('.game-card');
       });
-      document.querySelector('[data-gshelf-next]')?.addEventListener('click', () => {
-        glideTo(shelfEl.scrollLeft + shelfEl.clientWidth * 0.8);
+      vp.addEventListener('pointerout', (e) => {
+        if ((e.target as HTMLElement).closest('.game-card')) hoveringCard = false;
       });
-    });
+      vp.addEventListener('pointerleave', () => { hoveringCard = false; });
+
+      // Arrow buttons step one card, then wrap like everything else.
+      const step = (dir: number) => {
+        vp.scrollLeft += dir * (cards[0].offsetWidth + 14);
+        lastManual = performance.now();
+        wrap();
+      };
+      document.querySelector('[data-gshelf-prev]')?.addEventListener('click', () => step(-1));
+      document.querySelector('[data-gshelf-next]')?.addEventListener('click', () => step(1));
+
+      // setInterval, not requestAnimationFrame: rAF is starved in background
+      // or headless tabs, which silently froze the partner drift before.
+      const timer = window.setInterval(() => {
+        if (!vp.isConnected) {
+          window.clearInterval(timer); // page changed; a fresh init takes over
+          return;
+        }
+        const now = performance.now();
+        const dt = Math.min(now - lastTime, 250);
+        lastTime = now;
+        if (!hoveringCard && now - lastManual > GSHELF_RESUME_MS) {
+          vp.scrollLeft -= (GSHELF_SPEED * dt) / 1000; // opposite of the partners
+          wrap();
+        }
+      }, 50);
+    }
+
+    initGshelf();
+    document.addEventListener('astro:page-load', initGshelf);
   </script>
 
   <section class="section" aria-labelledby="watch-h">
@@ -213,13 +276,16 @@ const lead = HOME_FEATURE === 'articles' ? all.find((a) => !a.draft) : undefined
   .gshelf-btn:hover { border-color: var(--gold); }
   .gshelf {
     flex: 1; min-width: 0; display: flex; gap: 14px;
-    overflow-x: auto; scroll-snap-type: x proximity;
-    padding: 8px 2px 16px; scrollbar-width: thin;
+    overflow-x: auto; overflow-y: hidden;
+    padding: 8px 2px 16px; scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
   }
+  .gshelf::-webkit-scrollbar { display: none; }
   .game-card {
     position: relative; flex: 0 0 300px; width: 300px; aspect-ratio: 16 / 9;
     border: 2px solid var(--line); border-radius: 14px; overflow: hidden;
-    scroll-snap-align: start; background: var(--surface); text-decoration: none;
+    background: var(--surface); text-decoration: none;
     transition: border-color 0.2s ease, box-shadow 0.25s ease;
   }
   .game-card:hover, .game-card:focus-visible { border-color: var(--gold); }
