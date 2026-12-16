@@ -27,6 +27,17 @@ const cover = (slug: string) => art[`../assets/games/${slug}.jpg`]?.default;
     <p class="lede">Skill-based Islamic games you play right here. No dice, no luck — just your timing and your memory. Free, no sign-up.</p>
   </section>
 
+  <section class="section">
+    <div class="card" style="text-align:center; padding:28px 24px">
+      <p class="eyebrow">Playtesters wanted</p>
+      <h2 style="margin-top:6px">We’re looking for playtest reports</h2>
+      <p class="muted" style="margin:8px auto 0; max-width:560px">Every game here is still growing. Play any of them, then send a short report — what was fun, what broke, and what confused you. Your feedback shapes what gets fixed next.</p>
+      <div class="btn-row" style="justify-content:center; margin-top:16px">
+        <a class="btn btn-gold" href={url('/playtest/')}>Become a playtester</a>
+      </div>
+    </div>
+  </section>
+
   <section class="section cabinets" aria-label="Games">
     {GAMES.map((g) => {
       const img = cover(g.slug);
@@ -42,7 +53,6 @@ const cover = (slug: string) => art[`../assets/games/${slug}.jpg`]?.default;
             <p class="muted">{g.blurb}</p>
             <div class="btn-row">
               <a class="btn btn-gold" href={url(`/play/${g.slug}/`)}>Play {g.name}</a>
-              {g.playtestLink && <a class="btn" href={url('/playtest/')}>Become a playtester</a>}
             </div>
           </div>
         </article>
@@ -50,7 +60,7 @@ const cover = (slug: string) => art[`../assets/games/${slug}.jpg`]?.default;
     })}
   </section>
 
-  <NextStep heading="Help shape Madih Light" text="About 15 minutes with headphones, then a few questions." href={url('/playtest/')} cta="Become a playtester" />
+  <NextStep heading="Played something? Tell us how it went" text="Pick any game, play about 15 minutes, then send a short playtest report." href={url('/playtest/')} cta="Send a playtest report" />
 </Base>
 
 <style>
