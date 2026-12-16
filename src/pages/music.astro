@@ -27,6 +27,25 @@ const shelf = YOUTUBE_ARTISTS.flatMap((artist) =>
   })),
 );
 const DEFAULT_ALBUM = 'OLAK5uy_kUyWu3Zq3EOtjljABbvVW2TIwGgW_hDA4';
+// Compact data island for the shelf script: panels are built on demand in
+// the browser instead of server-rendering all 428 of them (which made this
+// page ~1.5 MB of HTML). Artists are factored out by index; each album is
+// [list, title, artistIndex, cover, [[videoId, trackTitle], ...]].
+const artistIndex = new Map(YOUTUBE_ARTISTS.map((a, i) => [a.name, i]));
+const shelfJson = JSON.stringify({
+  artists: YOUTUBE_ARTISTS.map((a) => [a.name, a.channel, a.channelLabel]),
+  albums: shelf.map((al) => [
+    al.list,
+    al.title,
+    artistIndex.get(al.artist) ?? 0,
+    al.cover,
+    al.tracks.map((t) => [t.id, t.title]),
+  ]),
+}).replace(/</g, '\\u003c');
+// Shelf cards show the medium cover (~21 KB) instead of the largest
+// (~65 KB); the selected panel keeps the large one.
+const cardCover = (cover: string) => cover.replace('maxresdefault', 'hqdefault');
+const cardCoverFallback = (cover: string) => cover.replace('maxresdefault', 'mqdefault');
 ---
 <Base
   title="Music by MIFTAH — English Madih Albums | Miftah Studios"
@@ -103,7 +122,7 @@ const DEFAULT_ALBUM = 'OLAK5uy_kUyWu3Zq3EOtjljABbvVW2TIwGgW_hDA4';
             data-artist={al.artist}
             aria-pressed={al.list === DEFAULT_ALBUM ? 'true' : 'false'}
           >
-            <img src={al.cover} alt="" loading="lazy" width="400" height="400" onerror={`this.onerror=null;this.src='${al.coverFallback}'`} />
+            <img src={cardCover(al.cover)} alt="" loading="lazy" width="400" height="400" onerror={`this.onerror=null;this.src='${cardCoverFallback(al.cover)}'`} />
             <span class="album-shade">
               <span class="album-t" dir="auto">{al.title}</span>
               <span class="album-a">{al.artist} · {al.tracks.length} {al.tracks.length === 1 ? 'song' : 'songs'}</span>
@@ -115,33 +134,8 @@ const DEFAULT_ALBUM = 'OLAK5uy_kUyWu3Zq3EOtjljABbvVW2TIwGgW_hDA4';
     </div>
     <p class="shelf-empty muted" data-shelf-empty hidden>No albums match that search. Try a shorter word, or clear the search to see the whole shelf.</p>
 
-    {shelf.map((al) => (
-      <div class="album-panel" data-panel={al.list} hidden={al.list !== DEFAULT_ALBUM}>
-        <div class="panel-head">
-          <img src={al.cover} alt="" width="120" height="120" loading="lazy" onerror={`this.onerror=null;this.src='${al.coverFallback}'`} />
-          <div class="panel-meta">
-            <h3 dir="auto">{al.title}</h3>
-            <p class="muted">{al.artist} · {al.tracks.length} {al.tracks.length === 1 ? 'song' : 'songs'} · YouTube Topic</p>
-            <div class="btn-row">
-              <button type="button" class="btn btn-gold" data-music-play data-music-list={al.list} data-music-title={`${al.artist} — ${al.title}`}>Play all</button>
-              <a class="btn" href={`https://www.youtube.com/playlist?list=${al.list}`} target="_blank" rel="noopener">Open on YouTube</a>
-              <a class="btn" href={al.channel} target="_blank" rel="noopener">{al.channelLabel}</a>
-            </div>
-          </div>
-        </div>
-        <ol class="song-list">
-          {al.tracks.map((t, i) => (
-            <li>
-              <button type="button" class="song" data-music-play data-music-video={t.id} data-music-title={`${al.artist} — ${t.title}`}>
-                <span class="n">{String(i + 1).padStart(2, '0')}</span>
-                <span class="song-t" dir="auto">{t.title}</span>
-                <span class="song-go">Play</span>
-              </button>
-            </li>
-          ))}
-        </ol>
-      </div>
-    ))}
+    <div data-panel-root></div>
+    <script type="application/json" id="shelf-data" set:html={shelfJson}></script>
   </section>
 
   <script>
@@ -151,7 +145,52 @@ const DEFAULT_ALBUM = 'OLAK5uy_kUyWu3Zq3EOtjljABbvVW2TIwGgW_hDA4';
       if (!shelfEl || shelfEl.dataset.shelfInit) return;
       shelfEl.dataset.shelfInit = '1';
       const cards = [...document.querySelectorAll<HTMLElement>('[data-album-card]')];
-      const panels = [...document.querySelectorAll<HTMLElement>('[data-panel]')];
+      const panelRoot = document.querySelector<HTMLElement>('[data-panel-root]');
+      // Album data from the JSON island: panels are built on demand (and
+      // cached) instead of shipping all 428 in the HTML.
+      type ShelfAlbum = {
+        list: string; title: string; artist: string; channel: string;
+        channelLabel: string; cover: string; tracks: [string, string][];
+      };
+      const raw = JSON.parse(document.getElementById('shelf-data')?.textContent ?? '{"artists":[],"albums":[]}');
+      const albums = new Map<string, ShelfAlbum>(
+        (raw.albums as [string, string, number, string, [string, string][]][]).map((a) => {
+          const [name, channel, channelLabel] = raw.artists[a[2]] as [string, string, string];
+          return [a[0], { list: a[0], title: a[1], artist: name, channel, channelLabel, cover: a[3], tracks: a[4] }] as [string, ShelfAlbum];
+        }),
+      );
+      const esc = (s: string) =>
+        s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      const panelCache = new Map<string, string>();
+      const buildPanel = (al: ShelfAlbum): string => {
+        const cached = panelCache.get(al.list);
+        if (cached) return cached;
+        const n = al.tracks.length;
+        const fallback = al.tracks[0] ? `https://i.ytimg.com/vi/${al.tracks[0][0]}/hqdefault.jpg` : '';
+        const songs = al.tracks
+          .map(
+            (t, i) =>
+              `<li><button type="button" class="song" data-music-play data-music-video="${esc(t[0])}" data-music-title="${esc(`${al.artist} — ${t[1]}`)}"><span class="n">${String(i + 1).padStart(2, '0')}</span><span class="song-t" dir="auto">${esc(t[1])}</span><span class="song-go">Play</span></button></li>`,
+          )
+          .join('');
+        const html = `<div class="album-panel" data-panel="${esc(al.list)}">
+          <div class="panel-head">
+            <img src="${esc(al.cover)}" alt="" width="120" height="120" loading="lazy" onerror="this.onerror=null;this.src='${esc(fallback)}'" />
+            <div class="panel-meta">
+              <h3 dir="auto">${esc(al.title)}</h3>
+              <p class="muted">${esc(al.artist)} · ${n} ${n === 1 ? 'song' : 'songs'} · YouTube Topic</p>
+              <div class="btn-row">
+                <button type="button" class="btn btn-gold" data-music-play data-music-list="${esc(al.list)}" data-music-title="${esc(`${al.artist} — ${al.title}`)}">Play all</button>
+                <a class="btn" href="https://www.youtube.com/playlist?list=${esc(al.list)}" target="_blank" rel="noopener">Open on YouTube</a>
+                <a class="btn" href="${esc(al.channel)}" target="_blank" rel="noopener">${esc(al.channelLabel)}</a>
+              </div>
+            </div>
+          </div>
+          <ol class="song-list">${songs}</ol>
+        </div>`;
+        panelCache.set(al.list, html);
+        return html;
+      };
 
       // Glide the shelf sideways with an eased interval tween. Native
       // smooth scrolling fights the row's scroll-snap and can snap
@@ -178,12 +217,15 @@ const DEFAULT_ALBUM = 'OLAK5uy_kUyWu3Zq3EOtjljABbvVW2TIwGgW_hDA4';
 
       const select = (list: string, scroll = true) => {
         for (const c of cards) c.setAttribute('aria-pressed', c.dataset.list === list ? 'true' : 'false');
-        for (const p of panels) p.hidden = p.dataset.panel !== list;
+        const al = albums.get(list);
+        if (panelRoot && al) panelRoot.innerHTML = buildPanel(al);
         const card = cards.find((c) => c.dataset.list === list);
         if (card && scroll) {
           glideTo(card.offsetLeft - shelfEl.offsetLeft - 12);
         }
       };
+      const initial = cards.find((c) => c.getAttribute('aria-pressed') === 'true');
+      if (initial) select(initial.dataset.list!, false);
       for (const c of cards) {
         c.addEventListener('click', () => select(c.dataset.list!, false));
       }
@@ -193,14 +235,17 @@ const DEFAULT_ALBUM = 'OLAK5uy_kUyWu3Zq3EOtjljABbvVW2TIwGgW_hDA4';
       document.querySelector('[data-shelf-next]')?.addEventListener('click', () => {
         glideTo(shelfEl.scrollLeft + shelfEl.clientWidth * 0.8);
       });
-      // Search index: each album's card text plus its panel text, so a
-      // song title finds the album it sits on. Diacritics are folded so
-      // "taybah" and an unvowelled Arabic query still match.
+      // Search index: each album's card text plus its song titles from the
+      // data island, so a song title finds the album it sits on. Diacritics
+      // are folded so "taybah" and an unvowelled Arabic query still match.
       const fold = (s: string) =>
         s.normalize('NFD').replace(/[\u0300-\u036f\u064b-\u0652\u0670\u0640]/g, '').toLowerCase();
-      const panelText = new Map(panels.map((p) => [p.dataset.panel, fold(p.textContent ?? '')]));
       const cardText = new Map(
-        cards.map((c) => [c, `${fold(c.textContent ?? '')} ${panelText.get(c.dataset.list) ?? ''}`]),
+        cards.map((c) => {
+          const al = albums.get(c.dataset.list ?? '');
+          const songs = al ? al.tracks.map((t) => t[1]).join(' ') : '';
+          return [c, `${fold(c.textContent ?? '')} ${fold(songs)}`] as [HTMLElement, string];
+        }),
       );
       const searchInput = document.querySelector<HTMLInputElement>('[data-shelf-search]');
       const countEl = document.querySelector<HTMLElement>('[data-shelf-count]');
