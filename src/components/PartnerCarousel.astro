@@ -164,6 +164,15 @@ const items: Item[] = [
     let hoveringChip = false;
     let lastManual = 0;
     let lastTime = performance.now();
+    // Drift only while the strip is actually on screen (and the tab is
+    // visible): an always-repainting carousel makes the whole page feel
+    // laggy on phones even when nobody is looking at it.
+    let inView = true;
+    const io = new IntersectionObserver(
+      (entries) => { inView = entries[0]?.isIntersecting ?? true; },
+      { threshold: 0 },
+    );
+    io.observe(vp);
 
     // Seamless wrap in both directions.
     const wrap = () => {
@@ -201,12 +210,13 @@ const items: Item[] = [
     const timer = window.setInterval(() => {
       if (!vp.isConnected) {
         window.clearInterval(timer); // page changed; a fresh init takes over
+        io.disconnect();
         return;
       }
       const now = performance.now();
       const dt = Math.min(now - lastTime, 250);
       lastTime = now;
-      if (!hoveringChip && now - lastManual > RESUME_MS) {
+      if (inView && !document.hidden && !hoveringChip && now - lastManual > RESUME_MS) {
         vp.scrollLeft += (SPEED * dt) / 1000;
         wrap();
       }

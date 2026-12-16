@@ -176,6 +176,14 @@ const lead = HOME_FEATURE === 'articles' ? all.find((a) => !a.draft) : undefined
       let hoveringCard = false;
       let lastManual = 0;
       let lastTime = performance.now();
+      // Drift only while the row is actually on screen (and the tab is
+      // visible), same as the partner strip.
+      let inView = true;
+      const io = new IntersectionObserver(
+        (entries) => { inView = entries[0]?.isIntersecting ?? true; },
+        { threshold: 0 },
+      );
+      io.observe(vp);
 
       // Seamless wrap in both directions.
       const wrap = () => {
@@ -221,12 +229,13 @@ const lead = HOME_FEATURE === 'articles' ? all.find((a) => !a.draft) : undefined
       const timer = window.setInterval(() => {
         if (!vp.isConnected) {
           window.clearInterval(timer); // page changed; a fresh init takes over
+          io.disconnect();
           return;
         }
         const now = performance.now();
         const dt = Math.min(now - lastTime, 250);
         lastTime = now;
-        if (!hoveringCard && now - lastManual > GSHELF_RESUME_MS) {
+        if (inView && !document.hidden && !hoveringCard && now - lastManual > GSHELF_RESUME_MS) {
           vp.scrollLeft -= (GSHELF_SPEED * dt) / 1000; // opposite of the partners
           wrap();
         }
