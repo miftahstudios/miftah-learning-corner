@@ -2,32 +2,40 @@
 import Base from '../layouts/Base.astro';
 import ShareButton from '../components/ShareButton.astro';
 import { PLAYTEST_FORM, GAMES } from '../data/links';
-const ml = GAMES.find((g) => g.slug === 'madih-light')!;
+import { url } from '../lib/url';
+const games = GAMES.filter((g) => g.playtestLink);
 ---
+
 <Base
-  title="Playtest Madih Light — Islamic Rhythm Game | Miftah Studios"
-  description="Help test Madih Light, a skill-based rhythm game set to madih. Play for about 15 minutes with headphones, answer a few questions, shape the game."
+  title="Playtest Our Games | Miftah Studios"
+  description="Play any game on Miftah Studios and send a playtest report — what was fun, what broke, and what confused you. Your feedback shapes the games."
   path="/playtest/"
   crumbs={[{ name: 'Play', path: '/play/' }, { name: 'Playtest', path: '/playtest/' }]}
 >
   <section class="hero">
     <p class="eyebrow">Playtesters wanted</p>
-    <h1 style="margin-top:8px">Help us test Madih Light</h1>
-    <p class="lede">Madih Light is a rhythm game set to madih. We need players to tell us what works and what doesn’t before the next version.</p>
+    <h1 style="margin-top:8px">Playtest any of our games</h1>
+    <p class="lede">Every game on this site is still growing. Pick one, play it, and tell us how it went — your report goes straight to the people building it.</p>
   </section>
 
   <section class="section grid">
-    <div class="card"><p class="eyebrow">1 · Play</p><h2 style="margin-top:6px">About 15 minutes</h2><p class="muted" style="margin-top:8px">Put your headphones on and play Madih Light in your browser.</p></div>
-    <div class="card"><p class="eyebrow">2 · Tell us</p><h2 style="margin-top:6px">Answer the questions</h2><p class="muted" style="margin-top:8px">The sign-up form asks what felt fun, what felt hard and what broke.</p></div>
+    <div class="card"><p class="eyebrow">1 · Play</p><h2 style="margin-top:6px">Pick a game below</h2><p class="muted" style="margin-top:8px">Play it right here in your browser. About 15 minutes is plenty — headphones help for the music games.</p></div>
+    <div class="card"><p class="eyebrow">2 · Tell us</p><h2 style="margin-top:6px">Send a playtest report</h2><p class="muted" style="margin-top:8px">One short form for every game: what was fun, what broke, and what confused you.</p></div>
     <div class="card"><p class="eyebrow">3 · See it change</p><h2 style="margin-top:6px">Your feedback ships</h2><p class="muted" style="margin-top:8px">Your answers decide what gets fixed and improved next.</p></div>
+  </section>
+
+  <section class="section">
+    <h2>Choose a game to test</h2>
+    <ul class="more" style="margin-top:12px">
+      {games.map((g) => <li><a href={url(`/play/${g.slug}/`)}>{g.name}</a> — {g.blurb}</li>)}
+    </ul>
   </section>
 
   <p class="card section"><strong>Under 18?</strong> Please get a parent or guardian’s OK before you fill in the playtest form.</p>
 
   <div class="btn-row section">
-    <a class="btn btn-gold" href={PLAYTEST_FORM}>Sign up to playtest</a>
-    <a class="btn" href={ml.url}>Try Madih Light first</a>
-    <ShareButton title="Playtest Madih Light" text="Help test Madih Light, a rhythm game set to madih" path="/playtest/" label="Invite a friend" />
+    <a class="btn btn-gold" href={PLAYTEST_FORM}>Send a playtest report</a>
+    <ShareButton title="Playtest Miftah Studios games" text="Help test the games at Miftah Studios — play one and send a report" path="/playtest/" label="Invite a friend" />
   </div>
-  <p class="section muted">Thank you — every playtest makes the game better.</p>
+  <p class="section muted">Thank you — every playtest makes the games better.</p>
 </Base>

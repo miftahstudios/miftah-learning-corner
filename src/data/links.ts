@@ -83,7 +83,7 @@ export const ALBUM = {
 };
 
 export const PLAYTEST_FORM =
-  'https://docs.google.com/forms/d/1SdeUMKDSI8Zk6z6GQ3msyXJ74ddpv2pUjroZK80_5ww/viewform';
+  'https://docs.google.com/forms/d/e/1FAIpQLSewj-oe7fZDXR4LnKYz5Gk0hoGA_MHxBqSGhqkyHRPTS4Kn0Q/viewform';
 
 /**
  * The Miftah Arcade. Each game plays inside the site at /play/<slug>/ (framed from its
@@ -107,7 +107,7 @@ export const GAMES = [
     repo: 'miftahstudios/adhkar-arcade',
     status: 'live' as 'live' | 'playtest',
     // Playtest button under the game: off by default for new games.
-    playtestLink: false,
+    playtestLink: true,
   },
   {
     slug: 'madih-light',
@@ -144,7 +144,7 @@ export const GAMES = [
     repo: 'miftahstudios/naqsh',
     status: 'live' as 'live' | 'playtest',
     // Playtest button under the game: off by default for new games.
-    playtestLink: false,
+    playtestLink: true,
   },
   {
     slug: 'souk-sums',
@@ -162,7 +162,7 @@ export const GAMES = [
     repo: 'miftahstudios/souk-sums',
     status: 'playtest' as 'live' | 'playtest',
     // Playtest button under the game: off by default for new games.
-    playtestLink: false,
+    playtestLink: true,
   },
   {
     slug: 'qanat',
@@ -180,7 +180,7 @@ export const GAMES = [
     repo: 'miftahstudios/qanat',
     status: 'playtest' as 'live' | 'playtest',
     // Playtest button under the game: off by default for new games.
-    playtestLink: false,
+    playtestLink: true,
   },
   {
     slug: 'dune-rider',
@@ -199,7 +199,7 @@ export const GAMES = [
     repo: 'miftahstudios/dune-rider',
     status: 'playtest' as 'live' | 'playtest',
     // Playtest button under the game: off by default for new games.
-    playtestLink: false,
+    playtestLink: true,
   },
   {
     slug: 'just-rule',
@@ -218,7 +218,7 @@ export const GAMES = [
     repo: 'miftahstudios/just-rule',
     status: 'playtest' as 'live' | 'playtest',
     // Playtest button under the game: off by default for new games.
-    playtestLink: false,
+    playtestLink: true,
   },
   {
     slug: 'guard-the-lanterns',
@@ -237,7 +237,7 @@ export const GAMES = [
     repo: 'miftahstudios/guard-the-lanterns',
     status: 'playtest' as 'live' | 'playtest',
     // Playtest button under the game: off by default for new games.
-    playtestLink: false,
+    playtestLink: true,
   },
   {
     slug: 'sirocco-rush',
@@ -256,7 +256,7 @@ export const GAMES = [
     repo: 'miftahstudios/sirocco-rush',
     status: 'playtest' as 'live' | 'playtest',
     // Playtest button under the game: off by default for new games.
-    playtestLink: false,
+    playtestLink: true,
   },
   {
     slug: 'sharbat-stall-classic',
@@ -275,7 +275,7 @@ export const GAMES = [
     repo: 'miftahstudios/sharbat-stall-classic',
     status: 'playtest' as 'live' | 'playtest',
     // Playtest button under the game: off by default for new games.
-    playtestLink: false,
+    playtestLink: true,
   },
   {
     slug: 'masjid-valley',
@@ -294,7 +294,7 @@ export const GAMES = [
     repo: 'miftahstudios/masjid-valley',
     status: 'playtest' as 'live' | 'playtest',
     // Playtest button under the game: off by default for new games.
-    playtestLink: false,
+    playtestLink: true,
   },
 ];
 
