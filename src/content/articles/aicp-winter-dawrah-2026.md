@@ -12,7 +12,7 @@ covers:
 related: []
 ---
 
-PHILADELPHIA, PA — The Association of Islamic Charitable Projects (AICP) announces its Annual Winter Dawrah, eight full days of beneficial Islamic knowledge, evening activities, and beautiful moments with brothers and sisters from across the world. The Dawrah runs from Friday, December 25, 2026 through Saturday, January 2, 2027, in Philadelphia, Pennsylvania.
+PHILADELPHIA, PA — The Association of Islamic Charitable Projects ([AICP](https://aicp.org)) announces its Annual Winter Dawrah, eight full days of beneficial Islamic knowledge, evening activities, and beautiful moments with brothers and sisters from across the world. The Dawrah runs from Friday, December 25, 2026 through Saturday, January 2, 2027, in Philadelphia, Pennsylvania.
 
 Classes and evening activities are led by Shaykh Dr. Muhammad Bakri and [Shaykh Gilles Sadek](https://www.instagram.com/shaykhgilles), and are held at Musalla Ahlis-Sunnah, 4431 Walnut Street, Philadelphia.
 
