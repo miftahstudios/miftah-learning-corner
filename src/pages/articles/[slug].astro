@@ -25,7 +25,7 @@ const { Content } = a;
   schema={[articleLd({ title: a.title, description: a.description, path, date: a.date, updated: a.updated })]}
   crumbs={[{ name: 'Articles', path: '/articles/' }, { name: a.title, path }]}
 >
-  <article class="section" style="margin-top:24px">
+  <article class="section" style="margin-top:24px; max-width:720px; margin-inline:auto">
     <header>
       <p class="eyebrow">{a.subject}</p>
       <h1 style="margin-top:8px">{a.title}</h1>
