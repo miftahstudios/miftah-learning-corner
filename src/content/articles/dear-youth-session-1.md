@@ -103,7 +103,7 @@ Our history is full of great events and people. God-willing we will continue to 
 </div>
 
 <nav class="series-nav">
-<p><strong>Dear Youth series:</strong> Session 1 of 8 · Next: Session 2 — The Creator Is Different from the Creation</p>
+<p><strong>Dear Youth series:</strong> Session 1 of 8 · Next: <a href="/articles/dear-youth-session-2/">Session 2 — The Creator Is Different from the Creation</a></p>
 </nav>
 
 *[Dear Youth](/articles/) is a series of lessons for young Muslims published by the Association of Islamic Charitable Projects (AICP). This is Session 1, adapted for the Miftah Read page. The original is linked at the end.*
