@@ -122,7 +122,7 @@ const cardCoverFallback = (cover: string) => cover.replace('maxresdefault', 'mqd
             data-artist={al.artist}
             aria-pressed={al.list === DEFAULT_ALBUM ? 'true' : 'false'}
           >
-            <img src={cardCover(al.cover)} alt="" loading="lazy" width="400" height="400" onerror={`this.onerror=null;this.src='${cardCoverFallback(al.cover)}'`} />
+            <img src={cardCover(al.cover)} alt={`${al.title} — ${al.artist}`} loading="lazy" width="400" height="400" onerror={`this.onerror=null;this.src='${cardCoverFallback(al.cover)}'`} />
             <span class="album-shade">
               <span class="album-t" dir="auto">{al.title}</span>
               <span class="album-a">{al.artist} · {al.tracks.length} {al.tracks.length === 1 ? 'song' : 'songs'}</span>
@@ -175,7 +175,7 @@ const cardCoverFallback = (cover: string) => cover.replace('maxresdefault', 'mqd
           .join('');
         const html = `<div class="album-panel" data-panel="${esc(al.list)}">
           <div class="panel-head">
-            <img src="${esc(al.cover)}" alt="" width="120" height="120" loading="lazy" onerror="this.onerror=null;this.src='${esc(fallback)}'" />
+            <img src="${esc(al.cover)}" alt="${esc(al.title)} — ${esc(al.artist)}" width="120" height="120" loading="lazy" onerror="this.onerror=null;this.src='${esc(fallback)}'" />
             <div class="panel-meta">
               <h3 dir="auto">${esc(al.title)}</h3>
               <p class="muted">${esc(al.artist)} · ${n} ${n === 1 ? 'song' : 'songs'} · YouTube Topic</p>
