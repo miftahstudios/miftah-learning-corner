@@ -367,7 +367,7 @@ const cardCoverFallback = (cover: string) => cover.replace('maxresdefault', 'mqd
     from { opacity: 0; transform: translateY(8px) scale(0.98); }
     to { opacity: 1; transform: none; }
   }
-  [data-panel]:not([hidden]) { animation: panel-in 0.3s ease both; }
+  :global([data-panel]:not([hidden])) { animation: panel-in 0.3s ease both; }
   [data-panel]:not([hidden]) :global(.cover) { animation: cover-in 0.45s ease both; }
   .album-card.card-in { animation: card-in 0.3s ease both; }
   .album-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -382,22 +382,22 @@ const cardCoverFallback = (cover: string) => cover.replace('maxresdefault', 'mqd
   @media (hover: none) { .album-shade { opacity: 1; } }
   .album-t { color: var(--cream); font-weight: 700; font-size: 1.02rem; line-height: 1.25; }
   .album-a { color: var(--gold-bright); font-size: 0.85rem; font-weight: 600; }
-  .album-panel { margin-top: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
-  .panel-head { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
-  .panel-head img { width: 120px; height: 120px; border-radius: 12px; object-fit: cover; }
-  .panel-meta { flex: 1 1 300px; min-width: 0; display: grid; gap: 8px; }
-  .panel-meta h3 { margin: 0; }
-  .song-list { list-style: none; margin: 16px 0 0; padding: 0; }
-  .song {
+  :global(.album-panel) { margin-top: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+  :global(.panel-head) { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
+  :global(.panel-head img) { width: 120px; height: 120px; border-radius: 12px; object-fit: cover; }
+  :global(.panel-meta) { flex: 1 1 300px; min-width: 0; display: grid; gap: 8px; }
+  :global(.panel-meta h3) { margin: 0; }
+  :global(.song-list) { list-style: none; margin: 16px 0 0; padding: 0; }
+  :global(.song) {
     display: flex; align-items: center; gap: 14px; width: 100%;
     font: inherit; font-weight: 600; text-align: start; cursor: pointer;
     background: none; border: none; border-top: 1px solid var(--line);
     color: var(--text); padding: 11px 6px; min-height: 44px;
   }
-  .song:hover { color: var(--gold-bright); }
-  .song .n { color: var(--gold); font-family: var(--heading); flex: none; }
-  .song-t { flex: 1; min-width: 0; }
-  .song-go { flex: none; color: var(--gold); font-size: 0.85rem; font-weight: 700; }
+  :global(.song:hover) { color: var(--gold-bright); }
+  :global(.song .n) { color: var(--gold); font-family: var(--heading); flex: none; }
+  :global(.song-t) { flex: 1; min-width: 0; }
+  :global(.song-go) { flex: none; color: var(--gold); font-size: 0.85rem; font-weight: 700; }
   .album-link { color: var(--text); text-decoration: none; }
   .albums :global(.cover), .cover-slot { width: 100%; aspect-ratio: 1 / 1; height: auto; object-fit: cover; border-radius: 16px; }
   .cover-slot { display: grid; place-items: center; border: 1px dashed var(--line-strong); color: var(--muted); font-size: 0.9rem; }
