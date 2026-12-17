@@ -16,7 +16,12 @@ export interface ArticleMeta {
   related?: string[];
 }
 
-const modules = import.meta.glob<{ frontmatter: Omit<ArticleMeta, 'slug'>; Content: any }>(
+const modules = import.meta.glob<{
+  frontmatter: Omit<ArticleMeta, 'slug'>;
+  Content: any;
+  getHeadings?: () => { depth: number; slug: string; text: string }[];
+  rawContent?: () => string;
+}>(
   '../content/articles/*.md',
   { eager: true },
 );
@@ -38,6 +43,8 @@ export function getArticles() {
       updated: m.frontmatter.updated ? toISODate(m.frontmatter.updated) : undefined,
       slug: file.split('/').pop()!.replace(/\.md$/, ''),
       Content: m.Content,
+      headings: m.getHeadings ? m.getHeadings().filter((h) => h.depth === 2 || h.depth === 3) : [],
+      readMins: m.rawContent ? Math.max(1, Math.round(m.rawContent().split(/\s+/).length / 200)) : undefined,
     }))
     .filter((a) => !a.draft)
     .sort((a, b) => (a.date < b.date ? 1 : -1));

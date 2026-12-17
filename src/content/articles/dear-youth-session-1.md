@@ -41,7 +41,7 @@ God does not change. We change. We start out not knowing things and then we get 
 
 God does not need anything. God does not need our worship. He does not benefit by our worship. We do. When we do bad things we hurt ourselves. We do not hurt God. God does not need angels, jinn, humans, or anything. He created them all. All of them need Him. Even the ignorant person who does not believe that God exists needs God. God gives him life and a lot of things. But after that person dies he will be tortured forever.
 
-<figure data-playonce data-gif="/images/dear-youth-1-truth-about-god-anim.gif" data-duration="4640"><img src="/images/dear-youth-1-truth-about-god-anim-poster.png" alt="The truth about God: He always existed; God has no beginning and no end; God does not change; God does not need anything" /></figure>
+<figure><img src="/images/dear-youth-1-truth-about-god-v2.png" alt="The truth about God: He always existed; God has no beginning and no end; God does not change; God does not need anything" /></figure>
 
 ## The Prophets of God
 
@@ -55,7 +55,7 @@ Another special characteristic of Prophets is that they do not lie. Another is t
 
 God sent many Prophets to the people after the first man and Prophet (Adam) died. Noah, Abraham, Moses, and Jesus are some of the greatest of them. After God sent Prophet Jesus, He sent Prophet Muhammad. Prophet Muhammad is the Prophet of our time; he is the last and the greatest Prophet until the Day of Judgement. Prophet Muhammad taught the rules that we have to follow nowadays.
 
-<figure data-playonce data-gif="/images/dear-youth-1-prophets-anim.gif" data-duration="4640"><img src="/images/dear-youth-1-prophets-anim-poster.png" alt="The Prophets of God: they always have the right belief about God; they do not lie; they do not cheat; they do not get ugly or repulsive" /></figure>
+<figure><img src="/images/dear-youth-1-prophets-v2.png" alt="The Prophets of God: they always have the right belief about God; they do not lie; they do not cheat; they do not get ugly or repulsive" /></figure>
 
 ## How a person becomes Muslim
 
@@ -63,7 +63,7 @@ All the Muslims believe the things we have just said. Many people may claim to b
 
 Even if a person does not have Muslim parents he still can be a Muslim. He becomes a Muslim by having the proper belief about God and the Prophets and saying this belief at least loud enough to hear himself. He can say his belief in the language he speaks. He says: **"There is no Creator except God and Muhammad is the Prophet of God"**. Or he could say **"No one is God except Allah and Muhammad is the Messenger of Allah"**. The Arabic word for God is: Allah.
 
-<figure data-playonce data-gif="/images/dear-youth-1-testifications-anim.gif" data-duration="4640"><img src="/images/dear-youth-1-testifications-anim-poster.png" alt="The two statements of the Testification of Faith" /></figure>
+<figure><img src="/images/dear-youth-1-testifications-v2.png" alt="The two statements of the Testification of Faith" /></figure>
 
 Both of these statements have the same meaning. There are other statements with the same meaning that one can say to become Muslim. When a person does this he is a Muslim. He then must continue his life keeping his belief in the truth about God and the Prophets. He will enter Paradise after he dies. Therein, his happiness will never end.
 
@@ -81,7 +81,7 @@ After creating the "original" water, Allah created a giant creation called the ^
 
 Before creating Prophet Adam, Allah created all the other kinds of creation like angels, jinn, plants, and animals. He created this earth and others earths. He created Paradise, Hellfire, and seven heavens which are above us.
 
-<figure data-playonce data-gif="/images/dear-youth-1-order-of-creation-anim.gif" data-duration="4640"><img src="/images/dear-youth-1-order-of-creation-anim-poster.png" alt="Created before Prophet Adam: water, then the ^Arsh, then angels, jinn, animals and the earth, then Prophet Adam" /></figure>
+<figure><img src="/images/dear-youth-1-order-of-creation-v2.png" alt="Created before Prophet Adam: water, then the ^Arsh, then angels, jinn, animals and the earth, then Prophet Adam" /></figure>
 
 ### The creation of Prophet Adam
 

@@ -13,7 +13,8 @@ export function getStaticPaths() {
 const all = getArticles();
 const a = all.find((x) => x.slug === Astro.params.slug)!;
 const path = `/articles/${a.slug}/`;
-const related = (a.related || []).map((s) => all.find((x) => x.slug === s)).filter(Boolean) as typeof all;
+const explicit = (a.related || []).map((s) => all.find((x) => x.slug === s)).filter(Boolean) as typeof all;
+const related = explicit.length > 0 ? explicit : all.filter((x) => x.slug !== a.slug).slice(0, 3);
 const fmt = (d: string) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 const { Content } = a;
 ---
@@ -25,71 +26,76 @@ const { Content } = a;
   schema={[articleLd({ title: a.title, description: a.description, path, date: a.date, updated: a.updated })]}
   crumbs={[{ name: 'Articles', path: '/articles/' }, { name: a.title, path }]}
 >
-  <article class="section" style="margin-top:24px; max-width:720px; margin-inline:auto">
-    <header>
-      <p class="eyebrow">{a.subject}</p>
-      <h1 style="margin-top:8px">{a.title}</h1>
-      <p class="small muted" style="margin-top:12px">
-        By Miftah Studios · Published <time datetime={a.date}>{fmt(a.date)}</time>
+  <div class="article-shell">
+    <header class="article-head">
+      <div class="article-meta-row">
+        <span class="pill">ARTICLE</span>
+        <span class="article-subject">{a.subject}</span>
+      </div>
+      <h1>{a.title}</h1>
+      <p class="article-sub">{a.description}</p>
+      <p class="article-byline">
+        By <strong>Miftah Studios</strong> · Published <time datetime={a.date}>{fmt(a.date)}</time>
         {a.updated && <> · Updated <time datetime={a.updated}>{fmt(a.updated)}</time></>}
+        {a.readMins && <> · {a.readMins} min read</>}
       </p>
+      <div class="article-tools btn-row">
+        <ShareButton title={a.title} text={a.title} path={path} label="Share this article" />
+      </div>
     </header>
 
-    <div class="prose" style="margin-top:28px"><Content /></div>
+    <div class="article-cols">
+      <aside>
+        {a.headings.length > 0 && (
+          <nav class="toc" aria-label="Contents">
+            <p class="toc-title">CONTENTS</p>
+            <ul>
+              {a.headings.map((h) => (
+                <li><a href={`#${h.slug}`} class={h.depth === 3 ? 'sub' : undefined} data-toc={h.slug}>{h.text}</a></li>
+              ))}
+            </ul>
+          </nav>
+        )}
+        <p class="rail-note"><strong>Sources &amp; corrections:</strong> every piece of religious content on Miftah Studios is sourced and reviewed before it is published. Spotted a mistake? <a href="mailto:miftahlearningcorner@gmail.com">Tell us</a> and we’ll correct it openly.</p>
+      </aside>
 
-    <p class="small muted" style="margin-top:32px; max-width:720px"><strong>Sources &amp; corrections:</strong> every piece of religious content on Miftah Studios is sourced and reviewed before it is published. Spotted a mistake? <a href="mailto:miftahlearningcorner@gmail.com">Tell us</a> and we’ll correct it openly.</p>
-    <div class="btn-row" style="margin-top:16px"><ShareButton title={a.title} text={a.title} path={path} label="Share this article" /></div>
-  </article>
+      <article>
+        <div class="prose"><Content /></div>
+      </article>
+    </div>
+  </div>
 
   {related.length > 0 && (
     <section class="section" aria-labelledby="keep-h">
       <h2 id="keep-h" style="margin-bottom:16px">Keep reading</h2>
       <div class="grid">
-        {related.map((r) => <a class="card" href={url(`/articles/${r.slug}/`)}><p class="eyebrow">{r.subject}</p><h3 style="margin-top:6px">{r.title}</h3></a>)}
+        {related.map((r) => <a class="card" href={url(`/articles/${r.slug}/`)}><p class="eyebrow">{r.subject}</p><h3 style="margin-top:6px">{r.title}</h3><p class="muted small" style="margin-top:6px">{r.description}</p></a>)}
       </div>
     </section>
   )}
 
-  <script>
-    function initPlayOnce() {
-      document.querySelectorAll('figure[data-playonce]').forEach(function (fig) {
-        if (fig.dataset.init) return;
-        fig.dataset.init = '1';
-        var img = fig.querySelector('img');
-        if (!img) return;
-        var gif = fig.getAttribute('data-gif');
-        var poster = img.getAttribute('src');
-        var dur = parseInt(fig.getAttribute('data-duration') || '4640', 10);
-        var playing = false, timer = null;
-        function swap(src) {
-          var fresh = img.cloneNode();
-          fresh.src = src;
-          img.replaceWith(fresh);
-          img = fresh;
-        }
-        function play() {
-          if (timer) clearTimeout(timer);
-          playing = true;
-          fig.classList.remove('has-played');
-          swap(gif);
-          timer = setTimeout(function () {
-            swap(poster);
-            playing = false;
-            fig.classList.add('has-played');
-          }, dur);
-        }
-        fig.addEventListener('click', play);
-        var io = new IntersectionObserver(function (entries) {
-          entries.forEach(function (e) {
-            if (e.isIntersecting) { play(); io.disconnect(); }
-          });
-        }, { threshold: 0.35 });
-        io.observe(fig);
-      });
-    }
-    initPlayOnce();
-    document.addEventListener('astro:page-load', initPlayOnce);
-  </script>
-
   <NextStep heading="Take a dhikr break" text="Check off each dhikr as you say it. Works offline." href={url('/dhikr/')} cta="Open the adhkar checklist" />
+
+  <script>
+    function initToc() {
+      var links = Array.prototype.slice.call(document.querySelectorAll('[data-toc]'));
+      if (!links.length || !('IntersectionObserver' in window)) return;
+      var byId = {};
+      links.forEach(function (l) { byId[l.getAttribute('data-toc')] = l; });
+      var heads = links.map(function (l) { return document.getElementById(l.getAttribute('data-toc')); }).filter(Boolean);
+      if (!heads.length) return;
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) {
+            links.forEach(function (l) { l.classList.remove('active'); });
+            var link = byId[e.target.id];
+            if (link) link.classList.add('active');
+          }
+        });
+      }, { rootMargin: '-12% 0px -70% 0px' });
+      heads.forEach(function (h) { io.observe(h); });
+    }
+    initToc();
+    document.addEventListener('astro:page-load', initToc);
+  </script>
 </Base>
