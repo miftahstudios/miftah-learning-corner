@@ -50,5 +50,46 @@ const { Content } = a;
     </section>
   )}
 
+  <script>
+    function initPlayOnce() {
+      document.querySelectorAll('figure[data-playonce]').forEach(function (fig) {
+        if (fig.dataset.init) return;
+        fig.dataset.init = '1';
+        var img = fig.querySelector('img');
+        if (!img) return;
+        var gif = fig.getAttribute('data-gif');
+        var poster = img.getAttribute('src');
+        var dur = parseInt(fig.getAttribute('data-duration') || '4640', 10);
+        var playing = false, timer = null;
+        function swap(src) {
+          var fresh = img.cloneNode();
+          fresh.src = src;
+          img.replaceWith(fresh);
+          img = fresh;
+        }
+        function play() {
+          if (timer) clearTimeout(timer);
+          playing = true;
+          fig.classList.remove('has-played');
+          swap(gif);
+          timer = setTimeout(function () {
+            swap(poster);
+            playing = false;
+            fig.classList.add('has-played');
+          }, dur);
+        }
+        fig.addEventListener('click', play);
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { play(); io.disconnect(); }
+          });
+        }, { threshold: 0.35 });
+        io.observe(fig);
+      });
+    }
+    initPlayOnce();
+    document.addEventListener('astro:page-load', initPlayOnce);
+  </script>
+
   <NextStep heading="Take a dhikr break" text="Check off each dhikr as you say it. Works offline." href={url('/dhikr/')} cta="Open the adhkar checklist" />
 </Base>
