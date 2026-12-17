@@ -60,6 +60,20 @@ export const ALBUM_BANNER: {
 export const HOME_FEATURE: 'stream' | 'articles' = 'stream';
 
 /**
+ * A pinned lead article for the home page Reading Room.
+ *   slug  → the article that takes the wide card, regardless of date order
+ *           or of newer articles published while the pin holds.
+ *   until → last day (YYYY-MM-DD) the pin holds; after that date the newest
+ *           article leads again (takes effect on the next rebuild).
+ * Set to null for no pin. Current pin: the AICP Winter Dawrah article,
+ * pinned until the event ends (the Dawrah runs Dec 25, 2026 – Jan 2, 2027).
+ */
+export const HOME_PIN: { slug: string; until: string } | null = {
+  slug: 'aicp-winter-dawrah-2026',
+  until: '2027-01-02',
+};
+
+/**
  * The Merch shop (Fourthwall, print-on-demand).
  *   status 'coming-soon' → the Merch tab shows the products and prices with NO buy links.
  *                          Keep it here until the samples are approved: Fourthwall's

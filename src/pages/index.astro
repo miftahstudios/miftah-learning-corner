@@ -12,13 +12,19 @@ import cover from '../assets/unlock-your-heart-album-cover.jpg';
 import { url } from '../lib/url';
 import { organization, website } from '../lib/schema';
 import { ALBUM, GAMES, TWITCH, WATCH_SERIES } from '../data/links';
+import { HOME_PIN } from '../config/site';
 import { getArticles } from '../lib/articles';
 
 const all = getArticles();
 // Draft 2 "Reading Room": the newest article leads as the wide card,
-// the next three sit beneath it as small cards.
-const leadArticle = all[0];
-const moreArticles = all.slice(1, 4);
+// the next three sit beneath it as small cards — unless HOME_PIN pins
+// one article to the wide card until its date passes.
+const todayISO = new Date().toISOString().slice(0, 10);
+const pinned =
+  HOME_PIN && todayISO <= HOME_PIN.until ? all.find((a) => a.slug === HOME_PIN.slug) : undefined;
+const leadArticle = pinned ?? all[0];
+const leadLabel = pinned ? 'Featured' : 'Latest';
+const moreArticles = all.filter((a) => a.slug !== leadArticle?.slug).slice(0, 3);
 const fmtDate = (d: string) =>
   new Date(`${d}T12:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 const gameArt = import.meta.glob<{ default: ImageMetadata }>('../assets/games/*.jpg', { eager: true });
@@ -39,7 +45,7 @@ const arcadeGames = GAMES.filter((g) => g.playtestLink);
         <a class="rr-all" href={url('/articles/')}>All articles →</a>
       </div>
       <a class="rr-wide" href={url(`/articles/${leadArticle.slug}/`)}>
-        <p class="rr-subject">{leadArticle.subject} · Latest</p>
+        <p class="rr-subject">{leadArticle.subject} · {leadLabel}</p>
         <h1 id="read-h" class="rr-wide-title">{leadArticle.title}</h1>
         <p class="rr-desc">{leadArticle.description}</p>
         <p class="rr-meta">{fmtDate(leadArticle.date)}{leadArticle.readMins && <> · {leadArticle.readMins} min read</>} · <span class="rr-go">Read it now →</span></p>
