@@ -5,6 +5,7 @@ description: "Session 1 of the AICP's Dear Youth lessons: the proper belief in G
 subject: Seerah & Belief
 date: 2026-12-17
 draft: false
+ogImage: /images/dear-youth-1-og.jpg
 covers:
   - The proper belief in God and His Prophets
   - How a person becomes Muslim
@@ -105,4 +106,4 @@ Our history is full of great events and people. God-willing we will continue to 
 <p><strong>Dear Youth series:</strong> Session 1 of 8 · Next: Session 2 — The Creator Is Different from the Creation</p>
 </nav>
 
-*Dear Youth is a series of lessons for young Muslims published by the Association of Islamic Charitable Projects (AICP). This is Session 1, adapted for the Miftah Read page. The original is linked at the end.*
+*[Dear Youth](/articles/) is a series of lessons for young Muslims published by the Association of Islamic Charitable Projects (AICP). This is Session 1, adapted for the Miftah Read page. The original is linked at the end.*

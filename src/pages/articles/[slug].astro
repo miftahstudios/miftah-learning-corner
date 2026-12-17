@@ -23,6 +23,7 @@ const { Content } = a;
   description={a.description}
   path={path}
   ogType="article"
+  ogImage={a.ogImage}
   schema={[articleLd({ title: a.title, description: a.description, path, date: a.date, updated: a.updated })]}
   crumbs={[{ name: 'Articles', path: '/articles/' }, { name: a.title, path }]}
 >

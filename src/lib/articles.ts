@@ -13,6 +13,8 @@ export interface ArticleMeta {
   draft: boolean;
   /** Planning outline for an unfinished article (not shown on the site). */
   covers?: string[];
+  /** Social-share image path (1200×630); defaults to the site-wide OG image. */
+  ogImage?: string;
   related?: string[];
 }
 
