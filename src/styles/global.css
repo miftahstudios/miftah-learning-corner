@@ -84,7 +84,7 @@ a.card-gold .go { color: var(--bg); }
 .tile strong { font-family: var(--heading); font-size: 1.25rem; }
 
 .pill { display: inline-flex; align-items: center; gap: 8px; font-size: 0.85rem; font-weight: 600; background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; }
-.dot { width: 9px; height: 9px; border-radius: 50%; border: 2px solid var(--gold); flex: none; }
+.dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; border: 2px solid var(--gold); flex: none; }
 .dot.live { background: #4ade80; border-color: #4ade80; }
 
 
@@ -128,7 +128,7 @@ a.card-gold .go { color: var(--bg); }
 /* Article page (Yaqeen-style layout, Miftah colours) */
 .article-shell { margin-top: 24px; }
 .article-meta-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
-.pill { display: inline-block; border: 1.5px solid var(--gold); color: var(--gold-bright); border-radius: 999px; padding: 3px 14px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; }
+.article-pill { display: inline-block; border: 1.5px solid var(--gold); color: var(--gold-bright); border-radius: 999px; padding: 3px 14px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; }
 .article-subject { color: var(--gold-bright); font-weight: 700; letter-spacing: 0.1em; font-size: 0.85rem; text-transform: uppercase; }
 .article-head h1 { margin-top: 14px; }
 .article-sub { color: var(--muted); font-size: 1.15rem; line-height: 1.5; max-width: 780px; margin-top: 10px; }
