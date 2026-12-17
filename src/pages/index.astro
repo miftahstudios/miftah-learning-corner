@@ -12,16 +12,18 @@ import cover from '../assets/unlock-your-heart-album-cover.jpg';
 import { url } from '../lib/url';
 import { organization, website } from '../lib/schema';
 import { ALBUM, GAMES, TWITCH, WATCH_SERIES } from '../data/links';
-import { HOME_FEATURE } from '../config/site';
 import { getArticles } from '../lib/articles';
 
 const all = getArticles();
-const articles = all.slice(0, 2);
+// Draft 2 "Reading Room": the newest article leads as the wide card,
+// the next three sit beneath it as small cards.
+const leadArticle = all[0];
+const moreArticles = all.slice(1, 4);
+const fmtDate = (d: string) =>
+  new Date(`${d}T12:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 const gameArt = import.meta.glob<{ default: ImageMetadata }>('../assets/games/*.jpg', { eager: true });
 const gameCover = (slug: string) => gameArt[`../assets/games/${slug}.jpg`]?.default;
 const arcadeGames = GAMES.filter((g) => g.playtestLink);
-// Hero: the stream, unless HOME_FEATURE is 'articles' AND an article is published.
-const lead = HOME_FEATURE === 'articles' ? all.find((a) => !a.draft) : undefined;
 ---
 <Base
   title="Miftah Studios | Islamic Radio, Nasheeds & Games for Youth"
@@ -30,30 +32,44 @@ const lead = HOME_FEATURE === 'articles' ? all.find((a) => !a.draft) : undefined
   schema={[organization(), website()]}
 >
   <AlbumBanner slot="banner" />
-  {lead ? (
-    <section class="hero">
-      <p class="eyebrow">New on Miftah · {lead.subject}</p>
-      <h1>{lead.title}</h1>
-      <p class="lede">{lead.description}</p>
-      <div class="btn-row" style="margin-top:20px">
-        <a class="btn btn-gold" href={url(`/articles/${lead.slug}/`)}>Read it now</a>
-        <a class="btn" href="#radio">Listen to the radio</a>
+  {leadArticle && (
+    <section class="reading-room" aria-labelledby="read-h">
+      <div class="rr-head">
+        <p class="rr-eyebrow">Miftah Read</p>
+        <a class="rr-all" href={url('/articles/')}>All articles →</a>
       </div>
-    </section>
-  ) : (
-    <section id="radio" class="hero radio-hero" aria-labelledby="radio-h">
-      <StreamStatus />
-      <h1 id="radio-h" style="margin-top:14px">Miftah Learning Corner: 24/7 nasheed radio.</h1>
-      <p class="lede">Nasheeds and reminders around the clock on Twitch. Tap play — nothing heavy loads until you do.</p>
-      <div class="radio-player"><TwitchFacade /></div>
-      <div class="btn-row" style="margin-top:16px">
-        <a class="btn btn-gold" href={TWITCH.url}>Listen on Twitch</a>
-        <ShareButton title="Miftah Learning Corner radio" text="24/7 nasheed radio from Miftah Studios" path="/listen/" />
-      </div>
+      <a class="rr-wide" href={url(`/articles/${leadArticle.slug}/`)}>
+        <p class="rr-subject">{leadArticle.subject} · Latest</p>
+        <h1 id="read-h" class="rr-wide-title">{leadArticle.title}</h1>
+        <p class="rr-desc">{leadArticle.description}</p>
+        <p class="rr-meta">{fmtDate(leadArticle.date)}{leadArticle.readMins && <> · {leadArticle.readMins} min read</>} · <span class="rr-go">Read it now →</span></p>
+      </a>
+      {moreArticles.length > 0 && (
+        <div class="rr-grid">
+          {moreArticles.map((a) => (
+            <a class="rr-card" href={url(`/articles/${a.slug}/`)}>
+              <p class="rr-subject">{a.subject}</p>
+              <h3 class="rr-card-title">{a.title}</h3>
+              <p class="rr-meta">{fmtDate(a.date)}{a.readMins && <> · {a.readMins} min read</>}</p>
+            </a>
+          ))}
+        </div>
+      )}
     </section>
   )}
 
   <PartnerCarousel />
+
+  <section id="radio" class="card radio theatre section" aria-labelledby="radio-h">
+    <StreamStatus />
+    <h2 id="radio-h" style="margin-top:14px">Miftah Learning Corner: 24/7 nasheed radio</h2>
+    <p class="muted" style="margin:8px 0 18px">Nasheeds and reminders around the clock on Twitch. Tap play — nothing heavy loads until you do.</p>
+    <div class="theatre-frame"><TwitchFacade /></div>
+    <div class="btn-row" style="margin-top:16px">
+      <a class="btn btn-gold" href={TWITCH.url}>Listen on Twitch</a>
+      <ShareButton title="Miftah Learning Corner radio" text="24/7 nasheed radio from Miftah Studios" path="/listen/" />
+    </div>
+  </section>
 
   <nav class="tiles section" style="margin-top:24px" aria-label="Jump to">
     <a class="card tile" href={url('/listen/')}><span class="eyebrow">Listen</span><strong>24/7 Radio</strong></a>
@@ -61,15 +77,6 @@ const lead = HOME_FEATURE === 'articles' ? all.find((a) => !a.draft) : undefined
     <a class="card tile" href={url('/play/')}><span class="eyebrow">Play</span><strong>Arcade</strong></a>
     <a class="card tile" href={url('/watch/')}><span class="eyebrow">Watch</span><strong>Videos</strong></a>
   </nav>
-
-  {lead && (
-    <section id="radio" class="card radio section" aria-labelledby="radio-h2">
-      <StreamStatus />
-      <h2 id="radio-h2" style="margin-top:14px">Miftah Learning Corner radio</h2>
-      <p class="muted" style="margin:8px 0 18px">Nasheeds and reminders on Twitch, around the clock.</p>
-      <TwitchFacade />
-    </section>
-  )}
 
   <section class="card dhikr-card section" aria-labelledby="dhikr-h" data-adhkar-key={ADHKAR_KEY} data-totals={JSON.stringify(Object.fromEntries(DHIKR_SETS.map((s) => [s.name, { label: s.label, total: s.items.length }])))}>
     <div>
@@ -255,23 +262,32 @@ const lead = HOME_FEATURE === 'articles' ? all.find((a) => !a.draft) : undefined
     </div>
   </section>
 
-  {articles.length > 0 && (
-    <section class="section" aria-labelledby="read-h">
-      <div class="section-head"><h2 id="read-h">Read</h2><a href={url('/articles/')}>All articles</a></div>
-      <div class="grid">
-        {articles.map((a) => (
-          <a class="card" href={url(`/articles/${a.slug}/`)}><p class="eyebrow">{a.subject}</p><h3 style="margin-top:6px">{a.title}</h3></a>
-        ))}
-      </div>
-    </section>
-  )}
-
   <NextStep heading="Start with the album" text="Eleven tracks of English madih from MIFTAH." href={ALBUM.spotify} cta="Listen on Spotify" />
 </Base>
 
 <style>
-  .radio-hero .radio-player { margin-top: 20px; max-width: 880px; }
   .radio { background: linear-gradient(160deg, var(--surface-2), #0a2016); }
+  /* Draft 2 "Reading Room": a parchment panel leads the page (same palette
+     as the article pages), dark sections resume below it. */
+  .reading-room { background: #f4f1ea; color: #1a1a1a; border: 1px solid #e8e2d5; border-radius: 20px; padding: 28px; margin-top: 24px; }
+  .rr-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+  .rr-eyebrow { color: #0b6b3a; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.8rem; margin: 0; }
+  .rr-all { color: #0b6b3a; font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .rr-all:hover { text-decoration: underline; }
+  .rr-wide { display: block; background: #fffdf8; border: 1px solid #e8e2d5; border-radius: 16px; padding: 24px; text-decoration: none; color: #1a1a1a; margin-top: 18px; transition: border-color 0.2s ease; }
+  .rr-wide:hover, .rr-wide:focus-visible { border-color: #0b6b3a; }
+  .rr-subject { color: #0b6b3a; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.75rem; margin: 0; }
+  .rr-wide-title { color: #1a1a1a; font-size: 1.6rem; line-height: 1.25; margin-top: 8px; }
+  .rr-desc { color: #4a463e; margin-top: 8px; line-height: 1.55; }
+  .rr-meta { color: #6b665c; font-size: 0.9rem; margin-top: 14px; }
+  .rr-go { color: #0b6b3a; font-weight: 700; }
+  .rr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 14px; margin-top: 14px; }
+  .rr-card { display: block; background: #fffdf8; border: 1px solid #e8e2d5; border-radius: 14px; padding: 18px; text-decoration: none; color: #1a1a1a; transition: border-color 0.2s ease; }
+  .rr-card:hover, .rr-card:focus-visible { border-color: #0b6b3a; }
+  .rr-card-title { color: #1a1a1a; font-size: 1.05rem; line-height: 1.35; margin-top: 6px; }
+  .rr-card .rr-meta { margin-top: 10px; }
+  /* The stream as a framed theatre block under the partners strip. */
+  .theatre-frame { border: 1px solid var(--gold); border-radius: 16px; padding: 10px; background: #000; }
   .dhikr-card { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; margin-top: 16px; background: var(--surface-2); border-color: var(--line-strong); }
   .album { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; }
   .album > div { flex: 1 1 300px; min-width: 0; }
