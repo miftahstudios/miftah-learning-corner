@@ -24,23 +24,24 @@ const HOOKS: Record<string, string> = {
   'sharbat-stall-classic': 'Pour it right, serve it with care.',
   'masjid-valley': 'Restore the masjid, one neighbour at a time.',
   'fanous': 'Gather every date before the Shadows dim your light!',
+  'hisn': 'Ten quiet rooms. One book to bring home.',
 };
 
 /** Category rows. Every game appears in exactly one row. */
 const ROWS: { title: string; slugs: string[] }[] = [
   { title: 'Quick plays', slugs: ['fanous', 'dune-rider', 'sirocco-rush', 'sharbat-stall-classic'] },
-  { title: 'Think & solve', slugs: ['naqsh', 'qanat', 'souk-sums'] },
+  { title: 'Think & solve', slugs: ['hisn', 'naqsh', 'qanat', 'souk-sums'] },
   { title: 'Big worlds', slugs: ['masjid-valley', 'just-rule', 'guard-the-lanterns'] },
   { title: 'Rhythm & dhikr', slugs: ['madih-light', 'adhkar-arcade'] },
 ];
 
-const NEW_SLUGS = new Set(['fanous']);
+const NEW_SLUGS = new Set(['fanous', 'hisn']);
 const featured = bySlug['fanous'];
 const featuredImg = featured ? cover(featured.slug) : undefined;
 ---
 <Base
   title="Miftah Arcade — Free Islamic Games for Teens | Miftah"
-  description="Play 12 free Islamic games online: Adhkar Arcade, Madih Light, Naqsh, Souk Sums, Qanat, Just Rule, Sharbat Stall, Masjid Valley, Fanous and more."
+  description="Play 13 free Islamic games online: Adhkar Arcade, Madih Light, Naqsh, Souk Sums, Qanat, Dune Rider, Just Rule, Masjid Valley, Fanous, Hisn and more."
   path="/play/"
   ogImage="/og/arcade.png"
   crumbs={[{ name: 'Arcade', path: '/play/' }]}
@@ -83,13 +84,21 @@ const featuredImg = featured ? cover(featured.slug) : undefined;
 
   <section class="section searchbar">
     <label class="search-label" for="arcade-search">Search the arcade</label>
-    <input id="arcade-search" type="search" placeholder="Try “maze”, “maths”, “lantern”…" autocomplete="off" />
+    <div class="search-row">
+      <input id="arcade-search" type="search" placeholder="Try “maze”, “maths”, “lantern”…" autocomplete="off" />
+      <div class="chips" role="group" aria-label="Filter games by category">
+        <button type="button" class="chip is-active" data-chip="all" aria-pressed="true">All games</button>
+        {ROWS.map((row) => (
+          <button type="button" class="chip" data-chip={row.title} aria-pressed="false">{row.title}</button>
+        ))}
+      </div>
+    </div>
     <p class="search-count muted" data-search-count aria-live="polite"></p>
   </section>
 
   <div data-rows>
     {ROWS.map((row) => (
-      <section class="section game-row" data-row>
+      <section class="section game-row" data-row data-cat={row.title}>
         <h2 class="row-title">{row.title}</h2>
         <div class="strip">
           {row.slugs.map((slug) => {
@@ -98,7 +107,7 @@ const featuredImg = featured ? cover(featured.slug) : undefined;
             const img = cover(g.slug);
             const searchText = `${g.name} ${g.genre} ${g.kind} ${HOOKS[g.slug] ?? ''}`.toLowerCase();
             return (
-              <article class="mini" data-search={searchText}>
+              <article class="mini" data-search={searchText} data-cat={row.title}>
                 <a class="mscreen" href={url(`/play/${g.slug}/`)} aria-label={`Play ${g.name}`}>
                   {img && <Image src={img} alt="" width={480} height={270} />}
                   {NEW_SLUGS.has(g.slug) && <span class="ribbon ribbon-new">NEW</span>}
@@ -134,11 +143,14 @@ const featuredImg = featured ? cover(featured.slug) : undefined;
       const empty = document.querySelector<HTMLElement>('[data-empty]');
       const count = document.querySelector<HTMLElement>('[data-search-count]');
       const fold = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      const chips = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-chip]'));
+      let activeCat = 'all';
       function apply() {
         const q = fold(input.value.trim());
         let visible = 0;
         for (const card of cards) {
-          const show = !q || fold(card.dataset.search || '').includes(q);
+          const inCat = activeCat === 'all' || card.dataset.cat === activeCat;
+          const show = inCat && (!q || fold(card.dataset.search || '').includes(q));
           card.style.display = show ? '' : 'none';
           if (show) visible++;
         }
@@ -147,7 +159,23 @@ const featuredImg = featured ? cover(featured.slug) : undefined;
           row.style.display = any ? '' : 'none';
         }
         if (empty) empty.hidden = visible !== 0;
-        if (count) count.textContent = q ? `${visible} game${visible === 1 ? '' : 's'} match${visible === 1 ? 'es' : ''} “${input.value.trim()}”` : '';
+        if (count) {
+          const parts: string[] = [];
+          if (q) parts.push(`“${input.value.trim()}”`);
+          if (activeCat !== 'all') parts.push(activeCat);
+          count.textContent = parts.length ? `${visible} game${visible === 1 ? '' : 's'} match${visible === 1 ? 'es' : ''} ${parts.join(' in ')}` : '';
+        }
+      }
+      for (const chip of chips) {
+        chip.addEventListener('click', () => {
+          activeCat = chip.dataset.chip || 'all';
+          for (const c of chips) {
+            const on = c === chip;
+            c.classList.toggle('is-active', on);
+            c.setAttribute('aria-pressed', on ? 'true' : 'false');
+          }
+          apply();
+        });
       }
       input.addEventListener('input', apply);
       input.addEventListener('keydown', (e) => { if (e.key === 'Escape') { input.value = ''; apply(); } });
@@ -211,7 +239,18 @@ const featuredImg = featured ? cover(featured.slug) : undefined;
   .ribbon-new { background: var(--gold); color: #231a02; }
   .ribbon-test { background: rgba(6, 23, 15, 0.85); color: var(--cream); border: 1px solid var(--gold); top: auto; bottom: 10px; left: 10px; }
   .spot-screen .ribbon-test { bottom: auto; }
-  .searchbar { display: grid; gap: 8px; max-width: 560px; }
+  .searchbar { display: grid; gap: 8px; }
+  .search-row { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
+  .search-row input { flex: 1 1 240px; max-width: 420px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    font: 600 0.85rem var(--heading); letter-spacing: 0.04em;
+    padding: 7px 14px; border-radius: 999px; cursor: pointer;
+    background: transparent; color: var(--gold-bright);
+    border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent);
+  }
+  .chip:hover { border-color: var(--gold); }
+  .chip.is-active { background: var(--gold); border-color: var(--gold); color: var(--bg); }
   .search-label { font: 700 0.8rem var(--heading); letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-bright); }
   .searchbar input {
     width: 100%; padding: 12px 16px; border-radius: 999px; font-size: 1rem;
