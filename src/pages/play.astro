@@ -24,23 +24,24 @@ const HOOKS: Record<string, string> = {
   'sharbat-stall-classic': 'Pour it right, serve it with care.',
   'masjid-valley': 'Restore the masjid, one neighbour at a time.',
   'fanous': 'Gather every date before the Shadows dim your light!',
+  'hisn': 'Ten quiet rooms. One book to bring home.',
 };
 
 /** Category rows. Every game appears in exactly one row. */
 const ROWS: { title: string; slugs: string[] }[] = [
   { title: 'Quick plays', slugs: ['fanous', 'dune-rider', 'sirocco-rush', 'sharbat-stall-classic'] },
-  { title: 'Think & solve', slugs: ['naqsh', 'qanat', 'souk-sums'] },
+  { title: 'Think & solve', slugs: ['hisn', 'naqsh', 'qanat', 'souk-sums'] },
   { title: 'Big worlds', slugs: ['masjid-valley', 'just-rule', 'guard-the-lanterns'] },
   { title: 'Rhythm & dhikr', slugs: ['madih-light', 'adhkar-arcade'] },
 ];
 
-const NEW_SLUGS = new Set(['fanous']);
+const NEW_SLUGS = new Set(['fanous', 'hisn']);
 const featured = bySlug['fanous'];
 const featuredImg = featured ? cover(featured.slug) : undefined;
 ---
 <Base
   title="Miftah Arcade — Free Islamic Games for Teens | Miftah"
-  description="Play 12 free Islamic games online: Adhkar Arcade, Madih Light, Naqsh, Souk Sums, Qanat, Just Rule, Sharbat Stall, Masjid Valley, Fanous and more."
+  description="Play 13 free Islamic games online: Adhkar Arcade, Madih Light, Naqsh, Souk Sums, Qanat, Dune Rider, Just Rule, Masjid Valley, Fanous, Hisn and more."
   path="/play/"
   ogImage="/og/arcade.png"
   crumbs={[{ name: 'Arcade', path: '/play/' }]}

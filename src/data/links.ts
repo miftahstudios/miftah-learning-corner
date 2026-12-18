@@ -315,6 +315,25 @@ export const GAMES = [
     // Playtest button under the game: off by default for new games.
     playtestLink: true,
   },
+  {
+    slug: 'hisn',
+    name: 'Hisn: The Sealed Fortress',
+    kind: 'Puzzle adventure · in playtest',
+    genre: 'Puzzle',
+    blurb: 'Explore an empty mountain fortress, solve its locks and lifts, and bring the Book of Routes safely home.',
+    howTo: [
+      'Tap anything in the room to look at it. Tap a door to go through.',
+      'Choose LOOK, TAKE, OPEN or USE, then tap a thing in the room. The keys L, T, O and U do the same.',
+      'To use an item, tap it in your bag, then tap the thing you want to use it on.',
+      'Read every carving and note. They are copied into your journal, and the clues you need are there.',
+      'There are no enemies and you cannot get stuck. Leave before the 40th bell for the early ending.',
+    ],
+    url: 'https://miftahstudios.github.io/hisn/play/hisn/',
+    repo: 'miftahstudios/hisn',
+    status: 'playtest' as 'live' | 'playtest',
+    // Playtest button under the game: off by default for new games.
+    playtestLink: false,
+  },
 ];
 
 /**
