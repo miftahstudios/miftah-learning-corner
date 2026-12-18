@@ -99,7 +99,7 @@ God willing we will continue to tell you more about this great and honorable Pro
 </div>
 
 <nav class="series-nav">
-<p><strong>Dear Youth series:</strong> Session 2 of 8 · Previous: <a href="/articles/dear-youth-session-1/">Session 1 — The Most Important Knowledge</a> · Next: Session 3</p>
+<p><strong>Dear Youth series:</strong> Session 2 of 8 · Previous: <a href="/articles/dear-youth-session-1/">Session 1 — The Most Important Knowledge</a> · Next: <a href="/articles/dear-youth-session-3/">Session 3 — God Does Not Make a Mistake</a></p>
 </nav>
 
 *[Dear Youth](/articles/) is a series of lessons for young Muslims published by the Association of Islamic Charitable Projects (AICP). This is Session 2, adapted for the Miftah Read page. The original is linked at the end.*
