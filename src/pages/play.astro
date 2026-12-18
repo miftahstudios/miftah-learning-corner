@@ -7,6 +7,36 @@ import { GAMES } from '../data/links';
 
 const art = import.meta.glob<{ default: ImageMetadata }>('../assets/games/*.jpg', { eager: true });
 const cover = (slug: string) => art[`../assets/games/${slug}.jpg`]?.default;
+
+const bySlug = Object.fromEntries(GAMES.map((g) => [g.slug, g]));
+
+/** One-line hooks, Cool-Math-Games style: cover + title + a single punchy line. */
+const HOOKS: Record<string, string> = {
+  'adhkar-arcade': 'Count your dhikr, raise a companion, beat the clock.',
+  'madih-light': 'Ride the beat. Clear the shadows with light.',
+  'naqsh': 'Follow the numbers. Reveal the pattern.',
+  'souk-sums': 'Give the right change, every time.',
+  'qanat': 'Bring the water home, one stone at a time.',
+  'dune-rider': 'Lean back, land the jump, keep the engine cool.',
+  'just-rule': 'Rule fairly. Unite 14 provinces.',
+  'guard-the-lanterns': 'Hold the line until dawn.',
+  'sirocco-rush': 'Fly the satchel over the rooftops.',
+  'sharbat-stall-classic': 'Pour it right, serve it with care.',
+  'masjid-valley': 'Restore the masjid, one neighbour at a time.',
+  'fanous': 'Gather every date before the Shadows dim your light!',
+};
+
+/** Category rows. Every game appears in exactly one row. */
+const ROWS: { title: string; slugs: string[] }[] = [
+  { title: 'Quick plays', slugs: ['fanous', 'dune-rider', 'sirocco-rush', 'sharbat-stall-classic'] },
+  { title: 'Think & solve', slugs: ['naqsh', 'qanat', 'souk-sums'] },
+  { title: 'Big worlds', slugs: ['masjid-valley', 'just-rule', 'guard-the-lanterns'] },
+  { title: 'Rhythm & dhikr', slugs: ['madih-light', 'adhkar-arcade'] },
+];
+
+const NEW_SLUGS = new Set(['fanous']);
+const featured = bySlug['fanous'];
+const featuredImg = featured ? cover(featured.slug) : undefined;
 ---
 <Base
   title="Miftah Arcade — Free Islamic Games for Teens | Miftah"
@@ -27,40 +57,104 @@ const cover = (slug: string) => art[`../assets/games/${slug}.jpg`]?.default;
     <p class="lede">Skill-based Islamic games you play right here. No dice, no luck — just your timing and your memory. Free, no sign-up.</p>
   </section>
 
-  <section class="section">
-    <div class="card" style="text-align:center; padding:28px 24px">
-      <p class="eyebrow">Playtesters wanted</p>
-      <h2 style="margin-top:6px">We’re looking for playtest reports</h2>
-      <p class="muted" style="margin:8px auto 0; max-width:560px">Every game here is still growing. Play any of them, then send a short report — what was fun, what broke, and what confused you. Your feedback shapes what gets fixed next.</p>
-      <div class="btn-row" style="justify-content:center; margin-top:16px">
-        <a class="btn btn-gold" href={url('/playtest/')}>Become a playtester</a>
+  <section class="section slim-banner">
+    <p><strong>Playtesters wanted</strong> — every game here is still growing. Play one, then tell us what was fun, what broke, and what confused you.</p>
+    <a class="btn btn-gold" href={url('/playtest/')}>Become a playtester</a>
+  </section>
+
+  {featured && (
+    <section class="section spotlight">
+      <a class="spot-screen" href={url(`/play/${featured.slug}/`)} aria-label={`Play ${featured.name}`}>
+        {featuredImg && <Image src={featuredImg} alt="" width={960} height={540} />}
+        <span class="ribbon ribbon-new">NEW</span>
+        <span class="insert">PRESS PLAY</span>
+      </a>
+      <div class="spot-panel">
+        <p class="eyebrow">New in the Arcade</p>
+        <h2>{featured.name}</h2>
+        <p class="hook-big">{HOOKS[featured.slug]}</p>
+        <p class="muted">{featured.blurb}</p>
+        <div class="btn-row">
+          <a class="btn btn-gold" href={url(`/play/${featured.slug}/`)}>Play {featured.name}</a>
+        </div>
       </div>
+    </section>
+  )}
+
+  <section class="section searchbar">
+    <label class="search-label" for="arcade-search">Search the arcade</label>
+    <input id="arcade-search" type="search" placeholder="Try “maze”, “maths”, “lantern”…" autocomplete="off" />
+    <p class="search-count muted" data-search-count aria-live="polite"></p>
+  </section>
+
+  <div data-rows>
+    {ROWS.map((row) => (
+      <section class="section game-row" data-row>
+        <h2 class="row-title">{row.title}</h2>
+        <div class="strip">
+          {row.slugs.map((slug) => {
+            const g = bySlug[slug];
+            if (!g) return null;
+            const img = cover(g.slug);
+            const searchText = `${g.name} ${g.genre} ${g.kind} ${HOOKS[g.slug] ?? ''}`.toLowerCase();
+            return (
+              <article class="mini" data-search={searchText}>
+                <a class="mscreen" href={url(`/play/${g.slug}/`)} aria-label={`Play ${g.name}`}>
+                  {img && <Image src={img} alt="" width={480} height={270} />}
+                  {NEW_SLUGS.has(g.slug) && <span class="ribbon ribbon-new">NEW</span>}
+                  {g.status === 'playtest' && <span class="ribbon ribbon-test">IN PLAYTEST</span>}
+                </a>
+                <h3>{g.name}</h3>
+                <p class="hook">{HOOKS[g.slug]}</p>
+                <a class="btn btn-gold btn-sm" href={url(`/play/${g.slug}/`)}>Play</a>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+    ))}
+  </div>
+
+  <section class="section empty-state" data-empty hidden>
+    <div class="card" style="text-align:center; padding:28px 24px">
+      <h2>No game matches that — yet</h2>
+      <p class="muted" style="margin-top:8px">Try a shorter word, or browse the rows above. New games land in the Arcade all the time.</p>
     </div>
   </section>
 
-  <section class="section cabinets" aria-label="Games">
-    {GAMES.map((g) => {
-      const img = cover(g.slug);
-      return (
-        <article class="cabinet">
-          <a class="screen" href={url(`/play/${g.slug}/`)} aria-label={`Play ${g.name}`} tabindex="-1">
-            {img && <Image src={img} alt="" width={640} height={360} />}
-            <span class="insert">PRESS PLAY</span>
-          </a>
-          <div class="panel">
-            <p class="eyebrow">{g.kind}</p>
-            <h2>{g.name}</h2>
-            <p class="muted">{g.blurb}</p>
-            <div class="btn-row">
-              <a class="btn btn-gold" href={url(`/play/${g.slug}/`)}>Play {g.name}</a>
-            </div>
-          </div>
-        </article>
-      );
-    })}
-  </section>
-
   <NextStep heading="Played something? Tell us how it went" text="Pick any game, play about 15 minutes, then send a short playtest report." href={url('/playtest/')} cta="Send a playtest report" />
+
+  <script>
+    function initArcadeSearch() {
+      const input = document.getElementById('arcade-search') as HTMLInputElement | null;
+      if (!input || input.dataset.init) return;
+      input.dataset.init = '1';
+      const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-search]'));
+      const rows = Array.from(document.querySelectorAll<HTMLElement>('[data-row]'));
+      const empty = document.querySelector<HTMLElement>('[data-empty]');
+      const count = document.querySelector<HTMLElement>('[data-search-count]');
+      const fold = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      function apply() {
+        const q = fold(input.value.trim());
+        let visible = 0;
+        for (const card of cards) {
+          const show = !q || fold(card.dataset.search || '').includes(q);
+          card.style.display = show ? '' : 'none';
+          if (show) visible++;
+        }
+        for (const row of rows) {
+          const any = Array.from(row.querySelectorAll<HTMLElement>('[data-search]')).some((c) => c.style.display !== 'none');
+          row.style.display = any ? '' : 'none';
+        }
+        if (empty) empty.hidden = visible !== 0;
+        if (count) count.textContent = q ? `${visible} game${visible === 1 ? '' : 's'} match${visible === 1 ? 'es' : ''} “${input.value.trim()}”` : '';
+      }
+      input.addEventListener('input', apply);
+      input.addEventListener('keydown', (e) => { if (e.key === 'Escape') { input.value = ''; apply(); } });
+    }
+    initArcadeSearch();
+    document.addEventListener('astro:page-load', initArcadeSearch);
+  </script>
 </Base>
 
 <style>
@@ -78,18 +172,28 @@ const cover = (slug: string) => art[`../assets/games/${slug}.jpg`]?.default;
     text-shadow: 0 0 18px rgba(230, 190, 70, 0.55), 0 0 2px #fff6d5;
     margin: 6px 0 10px;
   }
-  .cabinets { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); }
-  .cabinet {
+  .slim-banner {
+    display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: space-between;
     background: linear-gradient(180deg, #14301f, #0a1e14); border: 1px solid var(--line-strong);
-    border-radius: 22px 22px 14px 14px; padding: 14px; display: flex; flex-direction: column; gap: 14px;
+    border-radius: 16px; padding: 16px 20px;
+  }
+  .slim-banner p { margin: 0; max-width: 640px; }
+  .spotlight {
+    display: grid; gap: 22px; grid-template-columns: 1.4fr 1fr; align-items: center;
+    background: linear-gradient(180deg, #14301f, #0a1e14); border: 1px solid var(--line-strong);
+    border-radius: 22px; padding: 18px;
     box-shadow: 0 0 0 4px rgba(201, 162, 39, 0.12) inset;
   }
-  .screen {
+  @media (max-width: 760px) { .spotlight { grid-template-columns: 1fr; } }
+  .spot-screen {
     position: relative; display: block; border-radius: 12px; overflow: hidden; aspect-ratio: 16 / 9;
     background: #000; border: 3px solid #050c08; box-shadow: 0 0 24px rgba(201, 162, 39, 0.18);
   }
-  .screen :global(img) { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s; }
-  .screen:hover :global(img) { transform: scale(1.03); }
+  .spot-screen :global(img) { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s; }
+  .spot-screen:hover :global(img) { transform: scale(1.03); }
+  .spot-panel { display: grid; gap: 8px; padding: 4px 6px; }
+  .spot-panel h2 { font-size: 2rem; }
+  .hook-big { font-size: 1.15rem; color: var(--gold-bright); margin: 0; }
   .insert {
     position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%);
     font: 700 0.8rem var(--heading); letter-spacing: 0.2em; color: var(--gold-bright);
@@ -99,6 +203,41 @@ const cover = (slug: string) => art[`../assets/games/${slug}.jpg`]?.default;
     .insert { animation: blink 1.6s steps(2, start) infinite; }
   }
   @keyframes blink { to { visibility: hidden; } }
-  .panel { padding: 0 6px 6px; display: grid; gap: 8px; }
-  .panel h2 { font-size: 1.6rem; }
+  .ribbon {
+    position: absolute; top: 10px; left: 10px; z-index: 2;
+    font: 700 0.68rem var(--heading); letter-spacing: 0.14em;
+    padding: 4px 9px; border-radius: 999px;
+  }
+  .ribbon-new { background: var(--gold); color: #231a02; }
+  .ribbon-test { background: rgba(6, 23, 15, 0.85); color: var(--cream); border: 1px solid var(--gold); top: auto; bottom: 10px; left: 10px; }
+  .spot-screen .ribbon-test { bottom: auto; }
+  .searchbar { display: grid; gap: 8px; max-width: 560px; }
+  .search-label { font: 700 0.8rem var(--heading); letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-bright); }
+  .searchbar input {
+    width: 100%; padding: 12px 16px; border-radius: 999px; font-size: 1rem;
+    background: var(--surface); border: 1px solid var(--line-strong); color: var(--cream);
+  }
+  .searchbar input:focus { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .search-count { margin: 0; min-height: 1.2em; font-size: 0.9rem; }
+  .row-title { font-size: 1.5rem; margin-bottom: 12px; }
+  .strip {
+    display: flex; gap: 16px; overflow-x: auto; padding: 4px 2px 12px;
+    scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch;
+  }
+  .mini {
+    flex: 0 0 248px; scroll-snap-align: start;
+    background: linear-gradient(180deg, #14301f, #0a1e14); border: 1px solid var(--line-strong);
+    border-radius: 18px 18px 12px 12px; padding: 10px; display: flex; flex-direction: column; gap: 8px;
+    box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.10) inset;
+  }
+  .mscreen {
+    position: relative; display: block; border-radius: 10px; overflow: hidden; aspect-ratio: 16 / 9;
+    background: #000; border: 2px solid #050c08;
+  }
+  .mscreen :global(img) { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s; }
+  .mscreen:hover :global(img) { transform: scale(1.04); }
+  .mini h3 { font-size: 1.15rem; margin: 2px 2px 0; }
+  .mini .hook { margin: 0 2px; color: var(--muted); font-size: 0.95rem; flex: 1; }
+  .mini .btn { align-self: flex-start; margin: 2px; }
+  .btn-sm { padding: 7px 14px; font-size: 0.9rem; }
 </style>
