@@ -19,12 +19,12 @@ SOCIALS.push({ name: 'Facebook', handle: 'Miftah Learning Corner', url: FACEBOOK
 /** Second album. Store links: '' hides the buttons. Official release is the
  *  DistroKid date, Friday December 18, 2026 (the Suno listing came earlier). */
 export const KEY_TO_LIGHT = {
-  title: 'Key to Light',
+  title: 'Key To Light',
   artist: 'MIFTAH',
   trackCount: 10,
   released: '2026-12-18',
   presave: 'https://distrokid.com/hyperfollow/miftah/key-to-light',
-  spotify: '',
+  spotify: 'https://open.spotify.com/album/5Ng5v0TojlknQRCPoaIqH7',
   apple: '',
 };
 
