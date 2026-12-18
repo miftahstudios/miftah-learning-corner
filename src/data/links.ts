@@ -296,6 +296,25 @@ export const GAMES = [
     // Playtest button under the game: off by default for new games.
     playtestLink: true,
   },
+  {
+    slug: 'fanous',
+    name: 'Fanous: The Lantern Maze',
+    kind: 'Maze game · in playtest',
+    genre: 'Arcade',
+    blurb: 'Guide a small lantern through the old souk courtyard and gather every date before the Shadows catch its light.',
+    howTo: [
+      'Steer with the arrow keys or WASD. On a phone, swipe, or tap the way you want to go.',
+      'Gather every date in the courtyard to set the iftar table and clear the night.',
+      'Pick up a Great Lantern to flare. While you glow, you can turn the Shadows back for points.',
+      'The side alleys join up, and Shadows are slow inside them. Use them to get away.',
+      'Nothing is random. Learn how each Shadow moves and you can plan your route.',
+    ],
+    url: 'https://miftahstudios.github.io/fanous/play/fanous/',
+    repo: 'miftahstudios/fanous',
+    status: 'playtest' as 'live' | 'playtest',
+    // Playtest button under the game: off by default for new games.
+    playtestLink: false,
+  },
 ];
 
 /**
