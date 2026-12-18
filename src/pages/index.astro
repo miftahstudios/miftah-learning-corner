@@ -55,7 +55,7 @@ const arcadeGames = GAMES.filter((g) => g.playtestLink);
           {moreArticles.map((a) => (
             <a class="rr-card" href={url(`/articles/${a.slug}/`)}>
               <p class="rr-subject">{a.subject}</p>
-              <h3 class="rr-card-title">{a.title}</h3>
+              <h2 class="rr-card-title">{a.title}</h2>
               <p class="rr-meta">{fmtDate(a.date)}{a.readMins && <> · {a.readMins} min read</>}</p>
             </a>
           ))}
