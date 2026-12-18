@@ -313,7 +313,7 @@ export const GAMES = [
     repo: 'miftahstudios/fanous',
     status: 'playtest' as 'live' | 'playtest',
     // Playtest button under the game: off by default for new games.
-    playtestLink: false,
+    playtestLink: true,
   },
 ];
 
