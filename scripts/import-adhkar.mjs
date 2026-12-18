@@ -67,8 +67,5 @@ console.log('sample with count:', sample && { id: sample.id, count: sample.count
 // 2. Cabinet art (the games' own files, resized only).
 fs.mkdirSync('src/assets/games', { recursive: true });
 await sharp(await get(`${RAW}/adhkar-arcade/main/arcade-header.jpg`, 'buf')).resize(960, 540, { fit: 'cover' }).jpeg({ quality: 82 }).toFile('src/assets/games/adhkar-arcade.jpg');
-const icon = await get(`${RAW}/miftah-light/main/icon.svg`, 'buf');
-const glyph = await sharp(icon, { density: 400 }).resize(360, 360, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toBuffer();
-await sharp({ create: { width: 960, height: 540, channels: 3, background: '#07101f' } })
-  .composite([{ input: glyph, left: 300, top: 90 }]).jpeg({ quality: 85 }).toFile('src/assets/games/madih-light.jpg');
+// madih-light.jpg is a screenshot of the live game (desert world), so it is not fetched here.
 console.log('Cabinet art written to src/assets/games/');

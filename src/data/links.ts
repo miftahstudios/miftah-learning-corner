@@ -114,12 +114,14 @@ export const GAMES = [
     name: 'Madih Light',
     kind: 'Rhythm game · in playtest',
     genre: 'Rhythm',
-    blurb: 'A rhythm game of light: move a glowing orb on the beat and clear the shadows.',
+    blurb: 'A one-tap rhythm game: guide a ribbon of light along a winding path and turn it on the beat.',
     howTo: [
       'Put your headphones on — the madih sets the beat.',
-      'Swipe the glowing orb one cell at a time.',
-      'Move into the dark shadows on the beat to clear them.',
-      'Keep your Light above zero to finish the song.',
+      'The light moves on its own. Tap, click or press Space to turn it at each corner.',
+      'Turn on the beat: the closer your timing, the better. Each turn scores Perfect, Great or Good.',
+      'Gather the gold sparks for points and Light. A stumble costs 25 Light, and the run ends at zero.',
+      'Finish with Light left to open the next song. There are 40 in all.',
+      'New to it? Practice uses the full first song and costs no Light.',
     ],
     // v2 brief says /madih-light/ but that 404s (re-checked Dec 8, 2026); /miftah-light/ is live.
     url: 'https://miftahstudios.github.io/miftah-light/',
