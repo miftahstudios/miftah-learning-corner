@@ -96,7 +96,7 @@ After Prophet Adam died, his children and their children stayed Muslim. Allah ma
 </div>
 
 <nav class="series-nav">
-<p><strong>Dear Youth series:</strong> Session 3 of 8 · Previous: <a href="/articles/dear-youth-session-2/">Session 2 — The Creator Is Different from the Creation</a> · Next: Session 4</p>
+<p><strong>Dear Youth series:</strong> Session 3 of 8 · Previous: <a href="/articles/dear-youth-session-2/">Session 2 — The Creator Is Different from the Creation</a> · Next: <a href="/articles/dear-youth-session-4/">Session 4 — The Creator Does Not Resemble the Creation</a></p>
 </nav>
 
 *[Dear Youth](/articles/) is a series of lessons for young Muslims published by the Association of Islamic Charitable Projects (AICP). This is Session 3, adapted for the Miftah Read page.*
