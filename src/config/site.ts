@@ -46,8 +46,8 @@ export const ALBUM_BANNER: {
   artist: 'MIFTAH',
   releaseDate: '2026-12-18',
   releaseLabel: 'Dec 18',
-  presaveUrl: 'https://distrokid.com/hyperfollow/miftah/key-to-light',
-  spotifyUrl: 'https://open.spotify.com/album/5Ng5v0TojlknQRCPoaIqH7',
+  presaveUrl: 'https://distrokid.com/hyperfollow/miftah/key-to-light-2',
+  spotifyUrl: 'https://open.spotify.com/album/7pdU6tD3DhLD5oRuFWcuYx',
   appleUrl: '',
 };
 

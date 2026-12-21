@@ -13,7 +13,7 @@ related: []
 ogImage: /images/key-to-light-og.jpg
 ---
 
-PHILADELPHIA, PA — **Key to Light**, the second album from [MIFTAH](https://open.spotify.com/artist/79nfZDXSi7ETOYg3J5J2D1), is out now on streaming platforms. Released today, Friday, December 18, 2026, through DistroKid, the ten-track album is streaming now on [Spotify](https://open.spotify.com/album/5Ng5v0TojlknQRCPoaIqH7) and [YouTube](https://www.youtube.com/playlist?list=OLAK5uy_k63QEqEu3G_3za8usGnhtFlSY0ICsh1zc), and rolling out today to Apple Music, Amazon Music, TikTok and more.
+PHILADELPHIA, PA — **Key to Light**, the second album from [MIFTAH](https://open.spotify.com/artist/79nfZDXSi7ETOYg3J5J2D1), is out now on streaming platforms. Released today, Friday, December 18, 2026, through DistroKid, the ten-track album is streaming now on [Spotify](https://open.spotify.com/album/7pdU6tD3DhLD5oRuFWcuYx) and [YouTube](https://www.youtube.com/playlist?list=OLAK5uy_k63QEqEu3G_3za8usGnhtFlSY0ICsh1zc), and rolling out today to Apple Music, Amazon Music, TikTok and more.
 
 ## A second album of English and Arabic madih
 
@@ -23,7 +23,7 @@ Two songs anchor the album's heart. [هدى على هدى](https://open.spotify.
 
 ## Listen to Key to Light
 
-Stream the full album on [Spotify](https://open.spotify.com/album/5Ng5v0TojlknQRCPoaIqH7), or find it on your platform of choice through the [Key to Light release page](https://distrokid.com/hyperfollow/miftah/key-to-light). Follow [MIFTAH on Spotify](https://open.spotify.com/artist/79nfZDXSi7ETOYg3J5J2D1) so the next release lands in your library the day it drops.
+Stream the full album on [Spotify](https://open.spotify.com/album/7pdU6tD3DhLD5oRuFWcuYx), or find it on your platform of choice through the [Key to Light release page](https://distrokid.com/hyperfollow/miftah/key-to-light-2). Follow [MIFTAH on Spotify](https://open.spotify.com/artist/79nfZDXSi7ETOYg3J5J2D1) so the next release lands in your library the day it drops.
 
 Prefer to listen on YouTube? The full album is on the [MIFTAH – Topic channel](https://www.youtube.com/playlist?list=OLAK5uy_k63QEqEu3G_3za8usGnhtFlSY0ICsh1zc) as an official album playlist — the same ten tracks, in the same order.
 

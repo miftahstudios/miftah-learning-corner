@@ -23,8 +23,8 @@ export const KEY_TO_LIGHT = {
   artist: 'MIFTAH',
   trackCount: 10,
   released: '2026-12-18',
-  presave: 'https://distrokid.com/hyperfollow/miftah/key-to-light',
-  spotify: 'https://open.spotify.com/album/5Ng5v0TojlknQRCPoaIqH7',
+  presave: 'https://distrokid.com/hyperfollow/miftah/key-to-light-2',
+  spotify: 'https://open.spotify.com/album/7pdU6tD3DhLD5oRuFWcuYx',
   apple: '',
 };
 
