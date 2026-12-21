@@ -2,7 +2,7 @@
 title: "What Is Islam?"
 seoTitle: "What Is Islam? | Miftah Studios"
 description: "What is Islam? The Two Testifications of Faith, the basic Islamic belief, Prophet Muhammad, the Qur'an, and some of the Attributes of Allah, from AICP."
-subject: Belief
+subject: Seerah & Belief
 date: 2026-12-21
 draft: false
 ogImage: /images/what-is-islam-og.jpg
