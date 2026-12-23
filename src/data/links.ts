@@ -16,6 +16,9 @@ export const SOCIALS = [
 export const FACEBOOK_URL = 'https://www.facebook.com/61588620476111';
 SOCIALS.push({ name: 'Facebook', handle: 'Miftah Learning Corner', url: FACEBOOK_URL });
 
+/** YouTube channel "Miftah Learning Corner" (ID UCbilZTAVrGvSqcbY3I6PxeQ), confirmed by the owner 2026-12-22. */
+export const YOUTUBE_URL = 'https://www.youtube.com/@miftahlearningcorner';
+
 /** Second album. Store links: '' hides the buttons. Official release is the
  *  DistroKid date, Friday December 18, 2026 (the Suno listing came earlier). */
 export const KEY_TO_LIGHT = {
@@ -81,6 +84,13 @@ export const ALBUM = {
   ] as { title: string; ar?: boolean; suffix?: string }[],
   sunoExclusive: 'Keep Walking',
 };
+
+/** Profiles listed for search and AI tools only (Organization sameAs, llms.txt).
+ *  Kept out of SOCIALS, which also builds the footer and the Connect page. */
+export const EXTRA_PROFILES = [
+  { name: 'YouTube (Miftah Learning Corner)', url: YOUTUBE_URL },
+  { name: 'Spotify (MIFTAH)', url: ALBUM.spotifyArtist },
+];
 
 export const PLAYTEST_FORM =
   'https://docs.google.com/forms/d/e/1FAIpQLSewj-oe7fZDXR4LnKYz5Gk0hoGA_MHxBqSGhqkyHRPTS4Kn0Q/viewform';
@@ -337,6 +347,23 @@ export const GAMES = [
     playtestLink: false,
   },
 ];
+
+/** Alt text for each game's cover art (src/assets/games/<slug>.jpg). Update it when the art changes. */
+export const GAME_ART_ALT: Record<string, string> = {
+  'adhkar-arcade': 'Rows of neon-lit arcade cabinets in a dark, misty hall',
+  'madih-light': 'A glowing light travelling along a zigzag green and gold path above red desert rocks',
+  'naqsh': 'A number-clue grid puzzle filled in to show a gold geometric tile pattern',
+  'souk-sums': 'A balance scale weighing three spice jars against gram weights, with coins below',
+  'qanat': 'A winding water channel running from a spring past green fields to a small village',
+  'dune-rider': 'Three dirt bike riders crossing desert dunes at sunset, one in mid-jump',
+  'just-rule': 'A parchment-style map of a valley divided into named provinces with a river running through',
+  'guard-the-lanterns': 'Hooded lantern guards defending a ring of lit lanterns from shadows on a stone floor',
+  'sirocco-rush': 'A flyer with a wind-pack above souk rooftops, with gold coins and a bright sunbeam ahead',
+  'sharbat-stall-classic': 'A finished iced drink topped with cream and a date on a stall counter, with order tickets above',
+  'masjid-valley': 'Pixel-art title screen showing a white masjid with a blue dome and two minarets',
+  'fanous': 'A small lit lantern in a green maze lined with dates, with four shadows nearby',
+  'hisn': 'A stone fortress courtyard at night with wooden doors, an iron gate and a well',
+};
 
 /**
  * Watch series. Each series page lists its videos from src/data/videos.json

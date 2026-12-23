@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import NextStep from '../components/NextStep.astro';
 import { url, abs } from '../lib/url';
-import { GAMES } from '../data/links';
+import { GAMES, GAME_ART_ALT } from '../data/links';
 
 const art = import.meta.glob<{ default: ImageMetadata }>('../assets/games/*.jpg', { eager: true });
 const cover = (slug: string) => art[`../assets/games/${slug}.jpg`]?.default;
@@ -66,7 +66,7 @@ const featuredImg = featured ? cover(featured.slug) : undefined;
   {featured && (
     <section class="section spotlight">
       <a class="spot-screen" href={url(`/play/${featured.slug}/`)} aria-label={`Play ${featured.name}`}>
-        {featuredImg && <Image src={featuredImg} alt="" width={960} height={540} />}
+        {featuredImg && <Image src={featuredImg} alt={GAME_ART_ALT[featured.slug] ?? ''} width={960} height={540} />}
         <span class="ribbon ribbon-new">NEW</span>
         <span class="insert">PRESS PLAY</span>
       </a>
@@ -109,7 +109,7 @@ const featuredImg = featured ? cover(featured.slug) : undefined;
             return (
               <article class="mini" data-search={searchText} data-cat={row.title}>
                 <a class="mscreen" href={url(`/play/${g.slug}/`)} aria-label={`Play ${g.name}`}>
-                  {img && <Image src={img} alt="" width={480} height={270} />}
+                  {img && <Image src={img} alt={GAME_ART_ALT[g.slug] ?? ''} width={480} height={270} />}
                   {NEW_SLUGS.has(g.slug) && <span class="ribbon ribbon-new">NEW</span>}
                   {g.status === 'playtest' && <span class="ribbon ribbon-test">IN PLAYTEST</span>}
                 </a>
