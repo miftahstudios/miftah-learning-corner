@@ -1,8 +1,7 @@
 /**
  * YouTube Topic channels and every album playlist on them, enumerated on
  * YouTube Dec 15, 2026. `list` ids feed the site's music mini player
- * (MusicDock). Key to Light has no YouTube album playlist yet — expected at
- * the Dec 18, 2026 release.
+ * (MusicDock). Key to Light was added Dec 22, 2026, after its Dec 18 release.
  */
 export type YtAlbum = { title: string; list: string; tracks: number };
 export type YtArtist = {
@@ -19,6 +18,7 @@ export const YOUTUBE_ARTISTS: YtArtist[] = [
     channel: 'https://www.youtube.com/channel/UC5RikJq67K4CBaI6eKy6Ipw',
     albums: [
       { title: 'Unlock Your Heart', list: 'OLAK5uy_kUyWu3Zq3EOtjljABbvVW2TIwGgW_hDA4', tracks: 11 },
+      { title: 'Key to Light', list: 'OLAK5uy_nwgBUHSbtNX3dL3LZ3Q3snn55GhzjH2kk', tracks: 10 },
       { title: 'هدى على هدى', list: 'OLAK5uy_nU47tsyGCTwbX_8bELUXsM2fVZrTMuDCs', tracks: 3 },
     ],
   },
