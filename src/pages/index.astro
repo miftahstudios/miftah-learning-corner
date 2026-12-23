@@ -11,7 +11,7 @@ import NextStep from '../components/NextStep.astro';
 import cover from '../assets/unlock-your-heart-album-cover.jpg';
 import { url } from '../lib/url';
 import { organization, website } from '../lib/schema';
-import { ALBUM, GAMES, TWITCH, WATCH_SERIES } from '../data/links';
+import { ALBUM, GAMES, GAME_ART_ALT, TWITCH, WATCH_SERIES } from '../data/links';
 import { HOME_PIN } from '../config/site';
 import { getArticles } from '../lib/articles';
 
@@ -135,7 +135,7 @@ const arcadeGames = GAMES.filter((g) => g.playtestLink);
           const img = gameCover(g.slug);
           return (
             <a class="game-card" href={url(`/play/${g.slug}/`)}>
-              {img && <Image src={img} alt="" width={640} height={360} />}
+              {img && <Image src={img} alt={GAME_ART_ALT[g.slug] ?? ''} width={640} height={360} />}
               <span class="game-shade"><span class="game-t">{g.name}</span><span class="game-k">{g.kind}</span></span>
             </a>
           );

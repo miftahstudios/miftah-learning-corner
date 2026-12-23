@@ -5,7 +5,7 @@ import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import ShareButton from '../../components/ShareButton.astro';
 import { url, abs } from '../../lib/url';
-import { GAMES } from '../../data/links';
+import { GAMES, GAME_ART_ALT } from '../../data/links';
 
 export function getStaticPaths() {
   return GAMES.map((g) => ({ params: { game: g.slug } }));
@@ -103,7 +103,7 @@ const img = art[`../../assets/games/${g.slug}.jpg`]?.default;
 
   <section class="section" aria-label={`${g.name} game`}>
     <div class="stage" data-src={g.url} data-name={g.name}>
-      {img && <Image src={img} alt="" width={960} height={540} class="poster" loading="eager" />}
+      {img && <Image src={img} alt={GAME_ART_ALT[g.slug] ?? ''} width={960} height={540} class="poster" loading="eager" />}
       <div class="start">
         <button type="button" class="btn btn-gold big" data-start>Start {g.name}</button>
         <p class="small">Free · no sign-up · {g.slug === 'madih-light' ? 'headphones on' : 'progress saves on this device'}</p>

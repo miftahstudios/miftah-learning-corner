@@ -1,8 +1,8 @@
 import { abs } from './url';
 import { ORG } from '../config/site';
-import { ALBUM, SOCIALS, FACEBOOK_URL } from '../data/links';
+import { ALBUM, SOCIALS, FACEBOOK_URL, EXTRA_PROFILES } from '../data/links';
 
-const sameAs = [...new Set([...SOCIALS.map((s) => s.url), ...(FACEBOOK_URL ? [FACEBOOK_URL] : [])])];
+const sameAs = [...new Set([...SOCIALS.map((s) => s.url), ...(FACEBOOK_URL ? [FACEBOOK_URL] : []), ...EXTRA_PROFILES.map((p) => p.url)])];
 
 export const organization = () => ({
   '@context': 'https://schema.org',

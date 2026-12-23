@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import DhikrChecklist from '../components/DhikrChecklist.astro';
 import NextStep from '../components/NextStep.astro';
+import { GAME_ART_ALT } from '../data/links';
 import { url } from '../lib/url';
 import arcadeArt from '../assets/games/adhkar-arcade.jpg';
 import { getArticles } from '../lib/articles';
@@ -28,7 +29,7 @@ const morningArticle = getArticles().some((a) => a.slug === 'morning-adhkar-befo
 
   <section class="section" aria-labelledby="arcade-h">
     <a class="card cabinet" href={url('/play/adhkar-arcade/')}>
-      <Image src={arcadeArt} alt="" width={480} height={270} class="art" />
+      <Image src={arcadeArt} alt={GAME_ART_ALT['adhkar-arcade']} width={480} height={270} class="art" />
       <div>
         <p class="eyebrow">Miftah Arcade</p>
         <h2 id="arcade-h" style="margin-top:6px">Play the full game: Adhkar Arcade</h2>
