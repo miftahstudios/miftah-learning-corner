@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import NextStep from '../components/NextStep.astro';
 import cover from '../assets/unlock-your-heart-album-cover.jpg';
 import ktlCover from '../assets/key-to-light-album-cover.png';
-import { ALBUM, KEY_TO_LIGHT } from '../data/links';
+import { AICP_TILE, ALBUM, KEY_TO_LIGHT } from '../data/links';
 import { YOUTUBE_ARTISTS } from '../data/youtube-music';
 import tracksData from '../data/youtube-tracks.json';
 import { musicGroup } from '../lib/schema';
@@ -308,6 +308,23 @@ const cardCoverFallback = (cover: string) => cover.replace('maxresdefault', 'mqd
     document.addEventListener('astro:page-load', initShelf);
   </script>
 
+  <section class="section" aria-labelledby="aicp-playlist-h">
+    <div class="aicp-head">
+      <span class="aicp-logo"><img src={AICP_TILE.logo} alt="AICP logo" width="256" height="256" /></span>
+      <h2 id="aicp-playlist-h">From our partners at AICP</h2>
+    </div>
+    <p class="muted" style="max-width:640px">A big collection of nasheeds on Spotify, gathered by the AICP community — press play and let it run.</p>
+    <iframe
+      class="aicp-player"
+      src="https://open.spotify.com/embed/playlist/0X4ZAIARhWINxEXaOX907y?utm_source=generator&theme=0"
+      title="AICP nasheed playlist on Spotify"
+      width="100%"
+      height="352"
+      loading="lazy"
+      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+    ></iframe>
+  </section>
+
   <NextStep heading="Hear it live" text="Nasheeds and madih around the clock on the radio." href={url('/listen/')} cta="Listen to the radio" />
 </Base>
 
@@ -397,6 +414,13 @@ const cardCoverFallback = (cover: string) => cover.replace('maxresdefault', 'mqd
   :global(.song .n) { color: var(--gold); font-family: var(--heading); flex: none; }
   :global(.song-t) { flex: 1; min-width: 0; }
   :global(.song-go) { flex: none; color: var(--gold); font-size: 0.85rem; font-weight: 700; }
+  .aicp-head { display: flex; align-items: center; gap: 16px; margin-bottom: 12px; }
+  .aicp-logo {
+    flex: none; display: inline-flex; align-items: center; justify-content: center;
+    background: var(--cream); border: 1px solid var(--line); border-radius: 14px; padding: 10px; height: 76px;
+  }
+  .aicp-logo img { width: auto; height: 54px; object-fit: contain; }
+  .aicp-player { display: block; width: 100%; height: 352px; margin-top: 16px; border: 0; border-radius: var(--radius); }
   .album-link { color: var(--text); text-decoration: none; }
   .albums :global(.cover), .cover-slot { width: 100%; aspect-ratio: 1 / 1; height: auto; object-fit: cover; border-radius: 16px; }
   .cover-slot { display: grid; place-items: center; border: 1px dashed var(--line-strong); color: var(--muted); font-size: 0.9rem; }
