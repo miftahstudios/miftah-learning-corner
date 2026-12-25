@@ -171,13 +171,7 @@
   .wiki-menu-phone .wiki-menu-group ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
   .wiki-menu-phone nav { margin-inline: -10px; }
   .wiki-menu-phone a { min-height: 44px; }
-}
-
-@media (max-width: 760px) {
-  .wiki-mark { display: none; }
-  .wiki-bar { border-bottom: 0; padding-bottom: 0; }
-  .wiki-bar .wiki-search { flex: 1 1 auto; }
-  .wiki-search input { font-size: 16px; }
+  /* the box of facts comes after the opening words, across the page */
   .wiki-page:not(.wiki-category) { display: flex; flex-direction: column; }
   .infobox { float: none; width: 100%; margin: 18px 0 0; order: 2; }
   .wiki-page > * { order: 3; }
@@ -185,6 +179,24 @@
   .wiki-page > .wiki-warn { order: 1; }
   .wiki-page > .wiki-lead { order: 1; }
   .wiki-page > .infobox { order: 2; }
+}
+
+/* a tablet: the picture beside the facts, so the tables have the whole width */
+@media (min-width: 761px) and (max-width: 1000px) {
+  .infobox:has(.infobox-pic) { display: grid; grid-template-columns: 270px minmax(0, 1fr); }
+  .infobox-name { grid-column: 1 / -1; }
+  .infobox-pic { grid-column: 1; grid-row: 2 / span 2; border-bottom: 0; border-right: 1px solid var(--line); align-content: center; }
+  .infobox:has(.infobox-pic) > :not(.infobox-name, .infobox-pic) { grid-column: 2; }
+  .infobox:has(.infobox-pic) > dl { border-top: 1px solid var(--gold); }
+  .infobox dl > div { grid-template-columns: 130px minmax(0, 1fr); }
+  .wiki-toc { display: block; margin-top: 18px; }
+}
+
+@media (max-width: 760px) {
+  .wiki-mark { display: none; }
+  .wiki-bar { border-bottom: 0; padding-bottom: 0; }
+  .wiki-bar .wiki-search { flex: 1 1 auto; }
+  .wiki-search input { font-size: 16px; }
   .infobox-pic:not(.small) img { max-height: 240px; object-fit: cover; }
   .infobox-person .infobox-pic img, .infobox-quest .infobox-pic img { width: 168px; }
   .infobox dl > div { grid-template-columns: 116px minmax(0, 1fr); align-items: baseline; }
