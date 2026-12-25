@@ -56,6 +56,7 @@ Keep the old site live until this one is reviewed and the domain works.
 - **Articles**: `src/content/articles/*.md`. Keep `draft: true` until the body is sourced from your library and religiously reviewed. Drafts stay out of search and the sitemap.
 - **Dhikr**: `src/data/dhikr.ts` (sourced wording only).
 - **Boilerplate**: `src/data/boilerplate.ts`.
+- **The Keystone Valley Wiki** (`/wiki/`): its pages and pictures are made from the game's own data, in the game's project (`node tools/wiki-export.mjs <this folder> <pictures folder>`), which writes `src/data/wiki/` and `public/wiki/img/`. Never change those by hand. How they look is in `src/components/wiki/`, `src/layouts/Wiki.astro` and `src/styles/wiki.css`.
 - **Share images and icons**: `scripts/og-images.mjs` (runs on build). When the brand files arrive, add them to `brand/` and composite them there, as the exact files and never redrawn.
 
 ## Ideas for more reach (not built)

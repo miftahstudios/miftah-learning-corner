@@ -1,0 +1,13 @@
+---
+/** Every category, with the number of pages in each. */
+import Wiki from '../../../layouts/Wiki.astro';
+import { url } from '../../../lib/url';
+import { catPath, docTitle, say, site } from '../../../lib/wiki';
+const cats = Object.entries(site.cats).sort((a, b) => a[1].title.localeCompare(b[1].title, 'en'));
+---
+<Wiki title={docTitle(say('categories'))} description={say('catsdesc')} path="/wiki/category/" crumbs={[{ name: say('short'), path: '/wiki/' }, { name: say('categories'), path: '/wiki/category/' }]} here="category">
+  <article class="wiki-page wiki-category">
+    <h1>{say('categories')}</h1>
+    <ul class="wiki-late">{cats.map(([k, c]) => <li><a href={url(catPath(k))}>{c.title}</a> <span class="muted">{c.pages.length}</span></li>)}</ul>
+  </article>
+</Wiki>

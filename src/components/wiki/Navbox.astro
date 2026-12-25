@@ -1,0 +1,23 @@
+---
+/** The box of links at the foot of related pages. Open on a wide screen, closed on a phone; it opens and closes either way. */
+import { html, plain, say, site } from '../../lib/wiki';
+interface Props { id: string; here?: string }
+const { id, here } = Astro.props;
+const box = site.nav[id];
+const mark = (s: string) => html(s).replace(/<a href="([^"]+)">/, (m, to) => (here && to.endsWith(`/${here}/`) ? `<a href="${to}" aria-current="page">` : m));
+const open = box.rows.filter((r) => !r.spoiler), late = box.rows.filter((r) => r.spoiler);
+---
+<nav class="navbox" aria-label={plain(box.title)}>
+  <details open data-wide>
+    <summary><span set:html={html(box.title)} /></summary>
+    <div class="navbox-rows">
+      {open.map((r) => <div class="navbox-row"><p>{r.h}</p><ul>{r.links.map((l) => <li set:html={mark(l)} />)}</ul></div>)}
+      {late.length > 0 && (
+        <details class="wiki-fold">
+          <summary>{say('foldmore')}</summary>
+          {late.map((r) => <div class="navbox-row"><p>{r.h}</p><ul>{r.links.map((l) => <li set:html={mark(l)} />)}</ul></div>)}
+        </details>
+      )}
+    </div>
+  </details>
+</nav>

@@ -1,0 +1,17 @@
+---
+/** The menu of the wiki: the guides, the valley, and the things in it. */
+import { menu, say, wikiUrl } from '../../lib/wiki';
+import { url } from '../../lib/url';
+interface Props { here?: string }
+const { here } = Astro.props;
+---
+<ul class="wiki-menu-top">
+  <li><a href={wikiUrl()} aria-current={here === '' ? 'page' : undefined}>{say('home')}</a></li>
+</ul>
+{menu().map((g) => (
+  <div class="wiki-menu-group">
+    <p>{g.h}</p>
+    <ul>{g.links.map(([slug, title]) => <li><a href={wikiUrl(slug)} aria-current={here === slug ? 'page' : undefined}>{title}</a></li>)}</ul>
+  </div>
+))}
+<ul class="wiki-menu-top"><li><a href={url('/wiki/category/')} aria-current={here === 'category' ? 'page' : undefined}>{say('every')}</a></li></ul>

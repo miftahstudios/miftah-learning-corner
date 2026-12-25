@@ -1,0 +1,24 @@
+---
+/** The body of a section: paragraphs, lists, quotes, pictures and tables, exactly as the game's data gave them. */
+import { html, picture, say, type Block } from '../../lib/wiki';
+import WikiTable from './WikiTable.astro';
+import Fold from './Fold.astro';
+interface Props { blocks: Block[]; compact?: boolean }
+const { blocks, compact } = Astro.props;
+---
+{blocks.map((b) => {
+  const Body = b.spoiler ? Fold : 'div';
+  const props = b.spoiler ? { title: say('foldmore') } : { class: 'wiki-block' };
+  return (
+    <Body {...props}>
+      {b.t === 'p' && <p set:html={html(b.text!)} />}
+      {b.t === 'h3' && <h3 set:html={html(b.text!)} />}
+      {b.t === 'quote' && <blockquote class="wiki-quote"><p set:html={html(b.text!)} /></blockquote>}
+      {b.t === 'ul' && <ul>{b.items!.map((i) => <li set:html={html(i)} />)}</ul>}
+      {b.t === 'ol' && <ol>{b.items!.map((i) => <li set:html={html(i)} />)}</ol>}
+      {b.t === 'img' && <figure class="wiki-frame"><img src={picture(b.src!)} alt={b.alt} loading="lazy" decoding="async" />{b.cap && <figcaption>{b.cap}</figcaption>}</figure>}
+      {b.t === 'table' && <WikiTable table={b} compact={compact} />}
+      {b.t === 'todo' && <p class="wiki-stub" data-line={b.n}>{say('stub')}</p>}
+    </Body>
+  );
+})}

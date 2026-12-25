@@ -1,0 +1,2897 @@
+{
+ "home": {
+  "welcome": [
+   {
+    "t": "todo",
+    "at": "home",
+    "n": 566
+   }
+  ],
+  "path": [
+   "Make your traveller, and see the first day: [[getting-started|Getting Started]]",
+   "Learn the keys, or the touches: [[controls|Controls]]",
+   "Take the first quest: [[new-keys|New Keys]]",
+   "Pick a skill to train: [[skills|Skills]]"
+  ],
+  "tiles": [
+   {
+    "title": "Getting Started",
+    "link": "[[getting-started|Getting Started]]",
+    "text": "Make a traveller and spend a first day",
+    "img": "views/masjid-ground.webp"
+   },
+   {
+    "title": "Skills",
+    "link": "[[skills|Skills]]",
+    "text": "What each one does, and every level it opens",
+    "img": "icons/starter_axe.webp"
+   },
+   {
+    "title": "Quests",
+    "link": "[[quests|Quests]]",
+    "text": "What each asks for, step by step",
+    "img": "people/yusuf.webp"
+   },
+   {
+    "title": "Regions",
+    "link": "[[regions|Regions]]",
+    "text": "Maps, roads and what is where",
+    "img": "views/fields.webp"
+   },
+   {
+    "title": "People",
+    "link": "[[people|People]]",
+    "text": "Where they live and how they spend the day",
+    "img": "people/fatimah.webp"
+   },
+   {
+    "title": "Items",
+    "link": "[[items|Items]]",
+    "text": "Where a thing comes from, and what it is for",
+    "img": "icons/clay_pot.webp"
+   },
+   {
+    "title": "Equipment",
+    "link": "[[equipment|Equipment]]",
+    "text": "Weapons, armour and clothing sets",
+    "img": "icons/iron_body.webp"
+   },
+   {
+    "title": "Combat",
+    "link": "[[combat-guide|Combat guide]]",
+    "text": "Holds, heavy presses and the brace",
+    "img": "icons/wooden_staff.webp"
+   },
+   {
+    "title": "Housing",
+    "link": "[[housing|Housing]]",
+    "text": "Your house, its rooms and its guests",
+    "img": "icons/wood_table.webp"
+   }
+  ],
+  "counts": [
+   [
+    "[[skills|Skills]]",
+    "20"
+   ],
+   [
+    "[[quests|Quests]]",
+    "50"
+   ],
+   [
+    "[[people|People]]",
+    "32"
+   ],
+   [
+    "[[items|Items]]",
+    "308"
+   ],
+   [
+    "[[places|Places]]",
+    "23"
+   ]
+  ],
+  "more": [
+   "[[places|Places]]",
+   "[[work-stations|Work stations]]",
+   "[[gathering-places|Gathering places]]",
+   "[[how-things-work|How things work]]",
+   "[[restoring-the-masjid|Restoring the masjid]]",
+   "[[sealed-letters|Sealed Letters]]",
+   "[[money-and-trading|Money and trading]]",
+   "[[saving|Saving]]"
+  ],
+  "desc": "The Keystone Valley Wiki: skills, quests, regions, people, items and equipment, with maps, prices and guides, all taken from the game itself.",
+  "links": {
+   "skills": "skills",
+   "quests": "quests",
+   "regions": "regions",
+   "places": "places",
+   "people": "people",
+   "items": "items",
+   "items-tools": "tools",
+   "items-cloaks": "cloaks-and-capes",
+   "items-jewellery": "jewellery",
+   "items-fish": "fish",
+   "items-food": "food-and-tea",
+   "items-crops": "crops-and-wild-goods",
+   "items-furniture": "furniture",
+   "items-books": "books-and-maps",
+   "items-keepsakes": "keepsakes",
+   "items-materials": "materials",
+   "weapons": "weapons",
+   "armour": "armour",
+   "clothing": "clothing",
+   "equipment": "equipment",
+   "stations": "work-stations",
+   "gathering": "gathering-places",
+   "systems": "how-things-work"
+  }
+ },
+ "nav": {
+  "skills": {
+   "title": "[[skills|Skills]]",
+   "rows": [
+    {
+     "h": "The Smiths' Circle",
+     "links": [
+      "[[mining|Mining]]",
+      "[[smithing|Smithing]]"
+     ]
+    },
+    {
+     "h": "The Timber Circle",
+     "links": [
+      "[[woodcutting|Woodcutting]]",
+      "[[carpentry|Carpentry]]",
+      "[[construction|Construction]]"
+     ]
+    },
+    {
+     "h": "The Shore Circle",
+     "links": [
+      "[[fishing|Fishing]]",
+      "[[cooking|Cooking]]"
+     ]
+    },
+    {
+     "h": "The Field Circle",
+     "links": [
+      "[[farming|Farming]]",
+      "[[herbalism|Herbalism]]",
+      "[[animal-care|Animal Care]]",
+      "[[hunting|Hunting]]"
+     ]
+    },
+    {
+     "h": "The Circle of Letters",
+     "links": [
+      "[[scholarship|Scholarship]]",
+      "[[cartography|Cartography]]"
+     ]
+    },
+    {
+     "h": "The Market Circle",
+     "links": [
+      "[[trading|Trading]]",
+      "[[crafting|Crafting]]",
+      "[[weaving|Weaving]]"
+     ]
+    },
+    {
+     "h": "Outside the circles",
+     "links": [
+      "[[attack|Attack]]",
+      "[[strength|Strength]]",
+      "[[defence|Defence]]",
+      "[[stewardship|Stewardship]]"
+     ]
+    }
+   ]
+  },
+  "quests": {
+   "title": "[[quests|Quests]]",
+   "rows": [
+    {
+     "h": "Act 1: Home Again",
+     "links": [
+      "[[new-keys|New Keys]]",
+      "[[beams-and-nails|Beams and Nails]]",
+      "[[first-catch|First Catch]]",
+      "[[a-full-table|A Full Table]]",
+      "[[settling-in|Settling In]]",
+      "[[the-open-door|The Open Door]]"
+     ]
+    },
+    {
+     "h": "Act 2: The River Road",
+     "links": [
+      "[[first-harvest|First Harvest]]",
+      "[[the-garden-argument|The Garden Argument]]",
+      "[[the-silted-road|The Silted Road]]",
+      "[[the-first-boat|The First Boat]]",
+      "[[the-guilds-price|The Guild's Price]]",
+      "[[short-weights|Short Weights]]",
+      "[[the-guilds-notice|The Guild's Notice]]"
+     ]
+    },
+    {
+     "h": "Act 3: The Harbour and the Forge",
+     "links": [
+      "[[nets-and-sails|Nets and Sails]]",
+      "[[the-harbours-table|The Harbour's Table]]",
+      "[[the-blocked-pass|The Blocked Pass]]",
+      "[[the-forge-town|The Forge Town]]",
+      "[[the-second-fire|The Second Fire]]",
+      "[[tools-before-winter|Tools Before Winter]]"
+     ]
+    },
+    {
+     "h": "Act 4",
+     "links": [
+      "[[enforcers-on-the-road|Enforcers on the Road]]",
+      "[[water-for-the-road|Water for the Road]]",
+      "[[the-caravan-must-get-through|The Caravan Must Get Through]]",
+      "[[the-second-caravan|The Second Caravan]]",
+      "[[the-wells-again|The Wells Again]]",
+      "[[salims-condition|Salim's Condition]]"
+     ],
+     "spoiler": true
+    },
+    {
+     "h": "Act 5",
+     "links": [
+      "[[the-hunters-lesson|The Hunter's Lesson]]",
+      "[[the-town-that-closed-its-gates|The Town That Closed Its Gates]]",
+      "[[three-doors|Three Doors]]",
+      "[[the-towns-own-ledger|The Town's Own Ledger]]",
+      "[[the-guild-reckons|The Guild Reckons]]",
+      "[[the-feast-at-the-masjid|The Feast at the Masjid]]"
+     ],
+     "spoiler": true
+    },
+    {
+     "h": "Miniquests",
+     "links": [
+      "[[the-weavers-comb|The Weaver's Comb]]",
+      "[[the-copyists-satchel|The Copyist's Satchel]]",
+      "[[the-builders-level|The Builder's Level]]",
+      "[[the-even-dozen|The Even Dozen]]",
+      "[[a-cloth-for-the-long-table|A Cloth for the Long Table]]",
+      "[[the-winter-shelf|The Winter Shelf]]",
+      "[[her-grandmothers-box|Her Grandmother's Box]]",
+      "[[the-missing-quire|The Missing Quire]]",
+      "[[the-plane-she-learned-with|The Plane She Learned With]]",
+      "[[three-good-beams|Three Good Beams]]",
+      "[[the-honest-bushel|The Honest Bushel]]",
+      "[[the-cold-forge|The Cold Forge]]",
+      "[[the-far-row|The Far Row]]",
+      "[[a-net-for-two|A Net for Two]]",
+      "[[the-lead-bell|The Lead Bell]]",
+      "[[the-axe-in-the-oak|The Axe in the Oak]]",
+      "[[the-lending-shelf|The Lending Shelf]]",
+      "[[the-hollow-weight|The Hollow Weight]]"
+     ]
+    },
+    {
+     "h": "Miniquests",
+     "links": [
+      "[[thirty-years-of-dust|Thirty Years of Dust]]"
+     ],
+     "spoiler": true
+    }
+   ]
+  },
+  "regions": {
+   "title": "[[regions|Regions]]",
+   "rows": [
+    {
+     "h": "In the valley",
+     "links": [
+      "[[the-valley|The Valley]]",
+      "[[the-masjid-ground|The Masjid Ground]]",
+      "[[the-town|The Town]]",
+      "[[the-fields|The Fields]]"
+     ]
+    },
+    {
+     "h": "Beyond it",
+     "links": [
+      "[[the-port|The Port]]",
+      "[[the-mountain-pass|The Mountain Pass]]",
+      "[[the-oasis-road|The Oasis Road]]",
+      "[[the-deep-forest|The Deep Forest]]"
+     ]
+    },
+    {
+     "h": "Beyond it",
+     "links": [
+      "[[the-closed-town|The closed town]]"
+     ],
+     "spoiler": true
+    }
+   ]
+  },
+  "places": {
+   "title": "[[places|Places]]",
+   "rows": [
+    {
+     "h": "Places of note",
+     "links": [
+      "[[the-masjid|The masjid]]",
+      "[[bank-chest|Bank chest]]",
+      "[[library|Library]]",
+      "[[notice-board|Notice board]]",
+      "[[the-great-souq|The Great Souq]]",
+      "[[guild-hall|Guild Hall]]",
+      "[[lighthouse|Lighthouse]]",
+      "[[rest-house|Rest House]]",
+      "[[caravanserai|Caravanserai]]",
+      "[[the-forest-camp|The forest camp]]",
+      "[[the-sparring-yard|The sparring yard]]",
+      "[[houses-of-the-valley|Houses of the valley]]"
+     ]
+    },
+    {
+     "h": "Shops",
+     "links": [
+      "[[omars-stall|Omar's stall]]",
+      "[[the-port-market|The Port market]]",
+      "[[the-caravanserai-stall|The caravanserai stall]]",
+      "[[the-foresters-stall|The forester's stall]]"
+     ]
+    },
+    {
+     "h": "Shops",
+     "links": [
+      "[[the-closed-towns-stall|The closed town's stall]]"
+     ],
+     "spoiler": true
+    },
+    {
+     "h": "The circles",
+     "links": [
+      "[[the-smiths-circle|The Smiths' Circle]]",
+      "[[the-timber-circle|The Timber Circle]]",
+      "[[the-shore-circle|The Shore Circle]]",
+      "[[the-field-circle|The Field Circle]]",
+      "[[the-circle-of-letters|The Circle of Letters]]",
+      "[[the-market-circle|The Market Circle]]"
+     ]
+    }
+   ]
+  },
+  "people": {
+   "title": "[[people|People]]",
+   "rows": [
+    {
+     "h": "People",
+     "links": [
+      "[[imam-yusuf|Imam Yusuf]]",
+      "[[salim|Salim]]",
+      "[[fatimah|Fatimah]]",
+      "[[bilal|Bilal]]",
+      "[[khadijah|Khadijah]]",
+      "[[hassan|Hassan]]",
+      "[[aisha|Aisha]]",
+      "[[sakina|Sakina]]",
+      "[[umm-layla|Umm Layla]]",
+      "[[omar|Omar]]",
+      "[[zaynab|Zaynab]]",
+      "[[hamza|Hamza]]",
+      "[[abu-khalid|Abu Khalid]]",
+      "[[tariq|Tariq]]",
+      "[[abu-omar|Abu Omar]]",
+      "[[idris|Idris]]",
+      "[[fadi|Fadi]]",
+      "[[karim|Karim]]",
+      "[[nura|Nura]]",
+      "[[master-uthman|Master Uthman]]",
+      "[[huda|Huda]]",
+      "[[yasir|Yasir]]",
+      "[[shaykh-abdullah|Shaykh Abdullah]]",
+      "[[umm-maryam|Umm Maryam]]",
+      "[[the-barber|The barber]]",
+      "[[the-tailor|The tailor]]",
+      "[[the-ledger-keeper|The Ledger-keeper]]",
+      "[[captain-sulayman|Captain Sulayman]]",
+      "[[maroosh|Maroosh]]"
+     ]
+    },
+    {
+     "h": "People",
+     "links": [
+      "[[marwan|Marwan]]",
+      "[[the-towns-road-crew|The town's road crew]]",
+      "[[factor-hisham|Factor Hisham]]"
+     ],
+     "spoiler": true
+    }
+   ]
+  },
+  "items-tools": {
+   "title": "[[tools|Tools]]",
+   "rows": [
+    {
+     "h": "Tools",
+     "links": [
+      "[[copper-axe|Copper axe]]",
+      "[[copper-pickaxe|Copper pickaxe]]",
+      "[[folded-steel-axe|Folded steel axe]]",
+      "[[folded-steel-pickaxe|Folded steel pickaxe]]",
+      "[[gold-axe|Gold axe]]",
+      "[[gold-pickaxe|Gold pickaxe]]",
+      "[[masterwork-axe|Masterwork axe]]",
+      "[[masterwork-pickaxe|Masterwork pickaxe]]",
+      "[[iron-axe|Iron axe]]",
+      "[[iron-pickaxe|Iron pickaxe]]",
+      "[[starter-hatchet|Starter hatchet]]",
+      "[[starter-pickaxe|Starter pickaxe]]"
+     ]
+    },
+    {
+     "h": "Other types",
+     "links": [
+      "[[weapons|Weapons]]",
+      "[[cloaks-and-capes|Cloaks and capes]]",
+      "[[jewellery|Jewellery]]",
+      "[[fish|Fish]]",
+      "[[food-and-tea|Food and tea]]",
+      "[[crops-and-wild-goods|Crops and wild goods]]",
+      "[[furniture|Furniture]]",
+      "[[books-and-maps|Books and maps]]",
+      "[[keepsakes|Keepsakes]]",
+      "[[materials|Materials]]"
+     ]
+    }
+   ]
+  },
+  "items-weapons": {
+   "title": "[[weapons|Weapons]]",
+   "rows": [
+    {
+     "h": "Weapons",
+     "links": [
+      "[[hunting-bow|Hunting bow]]",
+      "[[arrows|Arrows]]",
+      "[[snare|Snare]]",
+      "[[wooden-quarterstaff|Wooden quarterstaff]]",
+      "[[shod-staff|Shod staff]]",
+      "[[copper-cudgel|Copper cudgel]]",
+      "[[iron-cudgel|Iron cudgel]]",
+      "[[steel-cudgel|Steel cudgel]]",
+      "[[folded-steel-staff|Folded-steel staff]]"
+     ]
+    },
+    {
+     "h": "Other types",
+     "links": [
+      "[[tools|Tools]]",
+      "[[cloaks-and-capes|Cloaks and capes]]",
+      "[[jewellery|Jewellery]]",
+      "[[fish|Fish]]",
+      "[[food-and-tea|Food and tea]]",
+      "[[crops-and-wild-goods|Crops and wild goods]]",
+      "[[furniture|Furniture]]",
+      "[[books-and-maps|Books and maps]]",
+      "[[keepsakes|Keepsakes]]",
+      "[[materials|Materials]]"
+     ]
+    }
+   ]
+  },
+  "items-cloaks": {
+   "title": "[[cloaks-and-capes|Cloaks and capes]]",
+   "rows": [
+    {
+     "h": "Cloaks and capes",
+     "links": [
+      "[[restorers-cloak|Restorer's cloak]]",
+      "[[valley-shawl|Valley shawl]]",
+      "[[harbour-cloak|Harbour cloak]]",
+      "[[pass-cloak|Pass cloak]]",
+      "[[oasis-shawl|Oasis shawl]]",
+      "[[forest-cloak|Forest cloak]]",
+      "[[smiths-circle-mantle|Smiths' Circle mantle]]",
+      "[[timber-circle-mantle|Timber Circle mantle]]",
+      "[[shore-circle-mantle|Shore Circle mantle]]",
+      "[[field-circle-mantle|Field Circle mantle]]",
+      "[[circle-of-letters-mantle|Circle of Letters mantle]]",
+      "[[market-circle-mantle|Market Circle mantle]]",
+      "[[mastery-cloak-of-woodcutting|Mastery Cloak of Woodcutting]]",
+      "[[mastery-cloak-of-carpentry|Mastery Cloak of Carpentry]]",
+      "[[mastery-cloak-of-mining|Mastery Cloak of Mining]]",
+      "[[mastery-cloak-of-smithing|Mastery Cloak of Smithing]]",
+      "[[mastery-cloak-of-fishing|Mastery Cloak of Fishing]]",
+      "[[mastery-cloak-of-cooking|Mastery Cloak of Cooking]]",
+      "[[mastery-cloak-of-farming|Mastery Cloak of Farming]]",
+      "[[mastery-cloak-of-animal-care|Mastery Cloak of Animal Care]]",
+      "[[mastery-cloak-of-herbalism|Mastery Cloak of Herbalism]]",
+      "[[mastery-cloak-of-crafting|Mastery Cloak of Crafting]]",
+      "[[mastery-cloak-of-weaving|Mastery Cloak of Weaving]]",
+      "[[mastery-cloak-of-construction|Mastery Cloak of Construction]]",
+      "[[mastery-cloak-of-hunting|Mastery Cloak of Hunting]]",
+      "[[mastery-cloak-of-trading|Mastery Cloak of Trading]]",
+      "[[mastery-cloak-of-cartography|Mastery Cloak of Cartography]]",
+      "[[mastery-cloak-of-scholarship|Mastery Cloak of Scholarship]]",
+      "[[mastery-cloak-of-attack|Mastery Cloak of Attack]]",
+      "[[mastery-cloak-of-strength|Mastery Cloak of Strength]]",
+      "[[mastery-cloak-of-defence|Mastery Cloak of Defence]]",
+      "[[the-valleys-cloak|The Valley's Cloak]]",
+      "[[gatherers-cape|Gatherer's Cape]]",
+      "[[artisans-cape|Artisan's Cape]]",
+      "[[citizens-cape|Citizen's Cape]]",
+      "[[combatants-cape|Combatant's Cape]]",
+      "[[stewards-cloak|Steward's Cloak]]"
+     ]
+    },
+    {
+     "h": "Cloaks and capes",
+     "links": [
+      "[[the-keepers-cloak|The Keeper's Cloak]]"
+     ],
+     "spoiler": true
+    },
+    {
+     "h": "Other types",
+     "links": [
+      "[[tools|Tools]]",
+      "[[weapons|Weapons]]",
+      "[[jewellery|Jewellery]]",
+      "[[fish|Fish]]",
+      "[[food-and-tea|Food and tea]]",
+      "[[crops-and-wild-goods|Crops and wild goods]]",
+      "[[furniture|Furniture]]",
+      "[[books-and-maps|Books and maps]]",
+      "[[keepsakes|Keepsakes]]",
+      "[[materials|Materials]]"
+     ]
+    }
+   ]
+  },
+  "items-jewellery": {
+   "title": "[[jewellery|Jewellery]]",
+   "rows": [
+    {
+     "h": "Jewellery",
+     "links": [
+      "[[silver-ring|Silver ring]]",
+      "[[silver-ring-turquoise|Silver ring (turquoise)]]",
+      "[[silver-ring-onyx|Silver ring (onyx)]]",
+      "[[silver-ring-agate|Silver ring (agate)]]",
+      "[[gold-ring|Gold ring]]",
+      "[[silver-necklace|Silver necklace]]",
+      "[[gold-necklace|Gold necklace]]"
+     ]
+    },
+    {
+     "h": "Other types",
+     "links": [
+      "[[tools|Tools]]",
+      "[[weapons|Weapons]]",
+      "[[cloaks-and-capes|Cloaks and capes]]",
+      "[[fish|Fish]]",
+      "[[food-and-tea|Food and tea]]",
+      "[[crops-and-wild-goods|Crops and wild goods]]",
+      "[[furniture|Furniture]]",
+      "[[books-and-maps|Books and maps]]",
+      "[[keepsakes|Keepsakes]]",
+      "[[materials|Materials]]"
+     ]
+    }
+   ]
+  },
+  "items-fish": {
+   "title": "[[fish|Fish]]",
+   "rows": [
+    {
+     "h": "Fish",
+     "links": [
+      "[[raw-trout|Raw trout]]",
+      "[[cooked-trout|Cooked trout]]",
+      "[[raw-mackerel|Raw mackerel]]",
+      "[[cooked-mackerel|Cooked mackerel]]",
+      "[[smoked-fish|Smoked fish]]"
+     ]
+    },
+    {
+     "h": "Other types",
+     "links": [
+      "[[tools|Tools]]",
+      "[[weapons|Weapons]]",
+      "[[cloaks-and-capes|Cloaks and capes]]",
+      "[[jewellery|Jewellery]]",
+      "[[food-and-tea|Food and tea]]",
+      "[[crops-and-wild-goods|Crops and wild goods]]",
+      "[[furniture|Furniture]]",
+      "[[books-and-maps|Books and maps]]",
+      "[[keepsakes|Keepsakes]]",
+      "[[materials|Materials]]"
+     ]
+    }
+   ]
+  },
+  "items-food": {
+   "title": "[[food-and-tea|Food and tea]]",
+   "rows": [
+    {
+     "h": "Food and tea",
+     "links": [
+      "[[bread|Bread]]",
+      "[[herb-tea|Herb tea]]",
+      "[[cooked-meat|Cooked meat]]",
+      "[[road-meal|Road meal]]",
+      "[[garden-basket|Garden basket]]"
+     ]
+    },
+    {
+     "h": "Other types",
+     "links": [
+      "[[tools|Tools]]",
+      "[[weapons|Weapons]]",
+      "[[cloaks-and-capes|Cloaks and capes]]",
+      "[[jewellery|Jewellery]]",
+      "[[fish|Fish]]",
+      "[[crops-and-wild-goods|Crops and wild goods]]",
+      "[[furniture|Furniture]]",
+      "[[books-and-maps|Books and maps]]",
+      "[[keepsakes|Keepsakes]]",
+      "[[materials|Materials]]"
+     ]
+    }
+   ]
+  },
+  "items-crops": {
+   "title": "[[crops-and-wild-goods|Crops and wild goods]]",
+   "rows": [
+    {
+     "h": "Crops and wild goods",
+     "links": [
+      "[[wheat|Wheat]]",
+      "[[herbs|Herbs]]",
+      "[[flax-item|Flax]]",
+      "[[dates|Dates]]",
+      "[[raw-meat|Raw meat]]",
+      "[[pelt|Pelt]]",
+      "[[wool|Wool]]",
+      "[[milk|Milk]]",
+      "[[birds-nest|Bird's nest]]",
+      "[[shells|Shells]]",
+      "[[olives|Olives]]",
+      "[[honey|Honey]]",
+      "[[dried-herb-bundle|Dried herb bundle]]"
+     ]
+    },
+    {
+     "h": "Other types",
+     "links": [
+      "[[tools|Tools]]",
+      "[[weapons|Weapons]]",
+      "[[cloaks-and-capes|Cloaks and capes]]",
+      "[[jewellery|Jewellery]]",
+      "[[fish|Fish]]",
+      "[[food-and-tea|Food and tea]]",
+      "[[furniture|Furniture]]",
+      "[[books-and-maps|Books and maps]]",
+      "[[keepsakes|Keepsakes]]",
+      "[[materials|Materials]]"
+     ]
+    }
+   ]
+  },
+  "items-furniture": {
+   "title": "[[furniture|Furniture]]",
+   "rows": [
+    {
+     "h": "Furniture",
+     "links": [
+      "[[wooden-bed|Wooden bed]]",
+      "[[wooden-table|Wooden table]]",
+      "[[stool|Stool]]",
+      "[[shelves|Shelves]]",
+      "[[kitchen-dresser|Kitchen dresser]]",
+      "[[woven-rug|Woven rug]]",
+      "[[wardrobe|Wardrobe]]"
+     ]
+    },
+    {
+     "h": "Other types",
+     "links": [
+      "[[tools|Tools]]",
+      "[[weapons|Weapons]]",
+      "[[cloaks-and-capes|Cloaks and capes]]",
+      "[[jewellery|Jewellery]]",
+      "[[fish|Fish]]",
+      "[[food-and-tea|Food and tea]]",
+      "[[crops-and-wild-goods|Crops and wild goods]]",
+      "[[books-and-maps|Books and maps]]",
+      "[[keepsakes|Keepsakes]]",
+      "[[materials|Materials]]"
+     ]
+    }
+   ]
+  },
+  "items-books": {
+   "title": "[[books-and-maps|Books and maps]]",
+   "rows": [
+    {
+     "h": "Books and maps",
+     "links": [
+      "[[bound-book|Bound book]]",
+      "[[sketch-map|Sketch map]]",
+      "[[route-map|Route map]]",
+      "[[valley-chart|Valley chart]]",
+      "[[copied-ledger|Copied ledger]]",
+      "[[copied-almanac|Copied almanac]]",
+      "[[pressed-atlas|Pressed atlas]]"
+     ]
+    },
+    {
+     "h": "Other types",
+     "links": [
+      "[[tools|Tools]]",
+      "[[weapons|Weapons]]",
+      "[[cloaks-and-capes|Cloaks and capes]]",
+      "[[jewellery|Jewellery]]",
+      "[[fish|Fish]]",
+      "[[food-and-tea|Food and tea]]",
+      "[[crops-and-wild-goods|Crops and wild goods]]",
+      "[[furniture|Furniture]]",
+      "[[keepsakes|Keepsakes]]",
+      "[[materials|Materials]]"
+     ]
+    }
+   ]
+  },
+  "items-keepsakes": {
+   "title": "[[keepsakes|Keepsakes]]",
+   "rows": [
+    {
+     "h": "Keepsakes",
+     "links": [
+      "[[masjid-key|Masjid key]]",
+      "[[house-key|House key]]",
+      "[[valley-lantern|Valley Lantern]]",
+      "[[port-compass|Port Compass]]",
+      "[[pass-cloak-pin|Pass Cloak-pin]]",
+      "[[oasis-flask|Oasis Flask]]",
+      "[[forest-charm|Forest Charm]]",
+      "[[brass-lamp-stand|Brass lamp stand]]",
+      "[[model-boat|Model boat]]",
+      "[[case-of-pass-stones|Case of Pass stones]]",
+      "[[sand-glass|Sand glass]]",
+      "[[oak-relief|Oak relief]]",
+      "[[weaving-comb|Weaving comb]]",
+      "[[copyists-satchel|Copyist's satchel]]",
+      "[[builders-level|Builder's level]]",
+      "[[inlaid-box|Inlaid box]]",
+      "[[bundle-of-old-leaves|Bundle of old leaves]]",
+      "[[small-smoothing-plane|Small smoothing plane]]",
+      "[[caravan-bell|Caravan bell]]",
+      "[[old-axe-head|Old axe head]]",
+      "[[hollow-weight|Hollow weight]]",
+      "[[carved-pen-case|Carved pen case]]",
+      "[[brass-ink-stand|Brass ink stand]]"
+     ]
+    },
+    {
+     "h": "Keepsakes",
+     "links": [
+      "[[glazed-ewer|Glazed ewer]]",
+      "[[brass-grain-measure|Brass grain measure]]",
+      "[[green-glass-float|Green glass float]]",
+      "[[coopers-drawknife|Coopers' drawknife]]",
+      "[[sealed-seed-jar|Sealed seed jar]]",
+      "[[builders-plumb-bob|Builders' plumb bob]]",
+      "[[blown-glass-lamp|Blown glass lamp]]",
+      "[[labelled-herb-jars|Labelled herb jars]]",
+      "[[nested-weights|Nested weights]]",
+      "[[the-water-plan|The water plan]]",
+      "[[the-one-journey-lamp|The One Journey lamp]]",
+      "[[stone-inkwell|Stone inkwell]]",
+      "[[bone-shuttle|Bone shuttle]]",
+      "[[copper-ladle|Copper ladle]]",
+      "[[shipwrights-adze|Shipwright's adze]]",
+      "[[foresters-stamp|Forester's stamp]]",
+      "[[blue-star-tile|Blue star tile]]"
+     ],
+     "spoiler": true
+    },
+    {
+     "h": "Other types",
+     "links": [
+      "[[tools|Tools]]",
+      "[[weapons|Weapons]]",
+      "[[cloaks-and-capes|Cloaks and capes]]",
+      "[[jewellery|Jewellery]]",
+      "[[fish|Fish]]",
+      "[[food-and-tea|Food and tea]]",
+      "[[crops-and-wild-goods|Crops and wild goods]]",
+      "[[furniture|Furniture]]",
+      "[[books-and-maps|Books and maps]]",
+      "[[materials|Materials]]"
+     ]
+    }
+   ]
+  },
+  "items-materials": {
+   "title": "[[materials|Materials]]",
+   "rows": [
+    {
+     "h": "Materials",
+     "links": [
+      "[[logs|Logs]]",
+      "[[stone|Stone]]",
+      "[[planks|Planks]]",
+      "[[copper-ore|Copper ore]]",
+      "[[copper-bar|Copper bar]]",
+      "[[clay|Clay]]",
+      "[[clay-pot|Clay pot]]",
+      "[[cloth|Cloth]]",
+      "[[nails|Nails]]",
+      "[[iron-ore|Iron ore]]",
+      "[[iron-bar|Iron bar]]",
+      "[[uncut-gem|Uncut gem]]",
+      "[[gold-ore|Gold ore]]",
+      "[[gold-bar|Gold bar]]",
+      "[[steel-bar|Steel bar]]",
+      "[[cut-gem|Cut gem]]",
+      "[[sailcloth|Sailcloth]]",
+      "[[silver-ore|Silver ore]]",
+      "[[silver-bar|Silver bar]]",
+      "[[turquoise|Turquoise]]",
+      "[[onyx|Onyx]]",
+      "[[agate|Agate]]",
+      "[[beam|Beam]]",
+      "[[frame|Frame]]",
+      "[[lime-plaster|Lime plaster]]",
+      "[[cut-stone|Cut stone]]",
+      "[[iron-fittings|Iron fittings]]",
+      "[[oasis-hardwood-item|Oasis hardwood]]",
+      "[[old-oak-beam|Old-oak beam]]",
+      "[[old-oak-timber|Old-oak timber]]",
+      "[[folded-hinge|Folded hinge]]",
+      "[[lattice-panel|Lattice panel]]",
+      "[[sealed-bale|Sealed bale]]",
+      "[[lamp-oil|Lamp oil]]",
+      "[[pit-props|Pit props]]"
+     ]
+    },
+    {
+     "h": "Other types",
+     "links": [
+      "[[tools|Tools]]",
+      "[[weapons|Weapons]]",
+      "[[cloaks-and-capes|Cloaks and capes]]",
+      "[[jewellery|Jewellery]]",
+      "[[fish|Fish]]",
+      "[[food-and-tea|Food and tea]]",
+      "[[crops-and-wild-goods|Crops and wild goods]]",
+      "[[furniture|Furniture]]",
+      "[[books-and-maps|Books and maps]]",
+      "[[keepsakes|Keepsakes]]"
+     ]
+    }
+   ]
+  },
+  "clothing": {
+   "title": "[[clothing|Clothing]]",
+   "rows": [
+    {
+     "h": "Work clothes",
+     "links": [
+      "[[woodcutters-outfit|Woodcutter's outfit]]",
+      "[[carpenters-outfit|Carpenter's outfit]]",
+      "[[builders-outfit|Builder's outfit]]",
+      "[[miners-outfit|Miner's outfit]]",
+      "[[smiths-outfit|Smith's outfit]]",
+      "[[fishers-outfit|Fisher's outfit]]",
+      "[[cooks-outfit|Cook's outfit]]",
+      "[[farmers-outfit|Farmer's outfit]]",
+      "[[herbalists-outfit|Herbalist's outfit]]",
+      "[[herders-outfit|Herder's outfit]]",
+      "[[hunters-outfit|Hunter's outfit]]",
+      "[[scholars-outfit|Scholar's outfit]]",
+      "[[surveyors-outfit|Surveyor's outfit]]",
+      "[[traders-outfit|Trader's outfit]]",
+      "[[crafters-outfit|Crafter's outfit]]",
+      "[[weavers-outfit|Weaver's outfit]]"
+     ]
+    },
+    {
+     "h": "Clothes for the road",
+     "links": [
+      "[[travellers-set|Traveller's Set]]"
+     ]
+    },
+    {
+     "h": "Clothes of a trade",
+     "links": [
+      "[[craftsmans-garb|Craftsman's garb]]",
+      "[[providers-garb|Provider's garb]]",
+      "[[rangers-garb|Ranger's garb]]",
+      "[[merchants-garb|Merchant's garb]]",
+      "[[students-garb|Student's garb]]",
+      "[[sailors-garb|Sailor's garb]]"
+     ]
+    }
+   ]
+  },
+  "armour": {
+   "title": "[[armour|Armour]]",
+   "rows": [
+    {
+     "h": "Armour",
+     "links": [
+      "[[padded-cloth-armour|Padded cloth armour]]",
+      "[[leather-armour|Leather armour]]",
+      "[[copper-armour|Copper armour]]",
+      "[[iron-armour|Iron armour]]",
+      "[[steel-armour|Steel armour]]",
+      "[[folded-steel-armour|Folded steel armour]]"
+     ]
+    }
+   ]
+  },
+  "stations": {
+   "title": "[[work-stations|Work stations]]",
+   "rows": [
+    {
+     "h": "Work stations",
+     "links": [
+      "[[bilals-workbench|Bilal's workbench]]",
+      "[[town-furnace|Town furnace]]",
+      "[[fatimahs-kettle|Fatimah's kettle]]",
+      "[[umm-laylas-loom|Umm Layla's loom]]",
+      "[[sakinas-pottery-wheel|Sakina's pottery wheel]]",
+      "[[great-furnace|Great furnace]]",
+      "[[sail-loft|Sail loft]]",
+      "[[house-kitchen|House kitchen]]",
+      "[[book-table|Book table]]",
+      "[[lime-kiln|Lime kiln]]",
+      "[[stonecutters-block|Stonecutter's block]]",
+      "[[hewing-trestle|Hewing trestle]]",
+      "[[map-table|Map table]]",
+      "[[copyists-desk|Copyist's desk]]",
+      "[[folding-bench|Folding bench]]",
+      "[[joinery-bench|Joinery bench]]",
+      "[[smoking-rack|Smoking rack]]",
+      "[[drying-rack|Drying rack]]",
+      "[[book-press|Book press]]",
+      "[[baling-table|Baling table]]",
+      "[[aishas-binding-table|Aisha's binding table]]",
+      "[[hamzas-anvil|Hamza's anvil]]",
+      "[[pass-forge|Pass forge]]",
+      "[[bakery-oven|Bakery oven]]",
+      "[[study-desk|Study desk]]"
+     ]
+    }
+   ]
+  },
+  "gathering": {
+   "title": "[[gathering-places|Gathering places]]",
+   "rows": [
+    {
+     "h": "Woodcutting",
+     "links": [
+      "[[tree|Tree]]",
+      "[[old-oak|Old oak]]",
+      "[[oasis-hardwood|Oasis hardwood]]"
+     ]
+    },
+    {
+     "h": "Mining",
+     "links": [
+      "[[rock-pile|Rock pile]]",
+      "[[copper-rock|Copper rock]]",
+      "[[clay-pit|Clay pit]]",
+      "[[iron-rock|Iron rock]]",
+      "[[gem-rock|Gem rock]]",
+      "[[gold-rock|Gold rock]]",
+      "[[silver-rock|Silver rock]]",
+      "[[shell-bed|Shell bed]]"
+     ]
+    },
+    {
+     "h": "Fishing",
+     "links": [
+      "[[fishing-spot|Fishing spot]]",
+      "[[deep-water-fishing-spot|Deep-water fishing spot]]",
+      "[[net-floats|Net floats]]"
+     ]
+    },
+    {
+     "h": "Herbalism",
+     "links": [
+      "[[herb-patch|Herb patch]]",
+      "[[desert-herb|Desert herb]]",
+      "[[rare-herbs|Rare herbs]]"
+     ]
+    },
+    {
+     "h": "Weaving",
+     "links": [
+      "[[flax|Flax]]"
+     ]
+    },
+    {
+     "h": "Farming",
+     "links": [
+      "[[date-palm|Date palm]]",
+      "[[terrace-olive|Terrace olive]]",
+      "[[farm-plot|Farm plot]]"
+     ]
+    },
+    {
+     "h": "Hunting",
+     "links": [
+      "[[game-trail|Game trail]]",
+      "[[desert-trail|Desert trail]]",
+      "[[fowlers-net|Fowler's net]]"
+     ]
+    },
+    {
+     "h": "Animal Care",
+     "links": [
+      "[[sheep|Sheep]]",
+      "[[goat|Goat]]",
+      "[[beehive|Beehive]]"
+     ]
+    }
+   ]
+  },
+  "systems": {
+   "title": "[[how-things-work|How things work]]",
+   "rows": [
+    {
+     "h": "Everyday life",
+     "links": [
+      "[[housing|Housing]]",
+      "[[restoring-the-masjid|Restoring the masjid]]",
+      "[[quest-points|Quest Points]]",
+      "[[resolve|Resolve]]",
+      "[[walking-and-running|Walking and running]]",
+      "[[time-prayer-and-weather|Time, prayer and weather]]",
+      "[[saving|Saving]]"
+     ]
+    },
+    {
+     "h": "Everyday life",
+     "links": [
+      "[[completionist-key|Completionist Key]]"
+     ],
+     "spoiler": true
+    },
+    {
+     "h": "Your traveller",
+     "links": [
+      "[[trades|Trades]]",
+      "[[where-you-come-from|Where you come from]]",
+      "[[how-hard-the-valley-is|How hard the valley is]]"
+     ]
+    },
+    {
+     "h": "Trade",
+     "links": [
+      "[[money-and-trading|Money and trading]]",
+      "[[caravans|Caravans]]",
+      "[[standing-orders|Standing orders]]"
+     ]
+    },
+    {
+     "h": "Things to do",
+     "links": [
+      "[[regard|Regard]]",
+      "[[sealed-letters|Sealed Letters]]",
+      "[[the-valley-record|The Valley Record]]",
+      "[[region-tasks|Region tasks]]",
+      "[[the-collectors-ledger|The Collector's Ledger]]",
+      "[[grand-projects-and-commissions|Grand projects and commissions]]",
+      "[[mastery-cloaks-and-capes|Mastery Cloaks and capes]]",
+      "[[companions|Companions]]",
+      "[[events|Events]]",
+      "[[the-stewards-works|The steward's works]]",
+      "[[survey-posts-and-builders-marks|Survey posts and builders' marks]]"
+     ]
+    },
+    {
+     "h": "Things to do",
+     "links": [
+      "[[the-old-cistern|The old cistern]]"
+     ],
+     "spoiler": true
+    },
+    {
+     "h": "Holding your ground",
+     "links": [
+      "[[ways-of-hunting|Ways of hunting]]",
+      "[[trouble-jobs-and-walks|Trouble jobs and walks]]",
+      "[[highwaymen|Highwaymen]]",
+      "[[foes|Foes]]",
+      "[[caravan-defence|Caravan defence]]"
+     ]
+    }
+   ]
+  },
+  "combat": {
+   "title": "[[combat-guide|Combat guide]]",
+   "rows": [
+    {
+     "h": "Holding your ground",
+     "links": [
+      "[[ways-of-hunting|Ways of hunting]]",
+      "[[trouble-jobs-and-walks|Trouble jobs and walks]]",
+      "[[highwaymen|Highwaymen]]",
+      "[[foes|Foes]]",
+      "[[caravan-defence|Caravan defence]]"
+     ]
+    },
+    {
+     "h": "Equipment",
+     "links": [
+      "[[weapons|Weapons]]",
+      "[[armour|Armour]]",
+      "[[the-sparring-yard|The sparring yard]]"
+     ]
+    },
+    {
+     "h": "Skills",
+     "links": [
+      "[[attack|Attack]]",
+      "[[strength|Strength]]",
+      "[[defence|Defence]]"
+     ]
+    }
+   ]
+  },
+  "guides": {
+   "title": "Guides",
+   "rows": [
+    {
+     "h": "Guides",
+     "links": [
+      "[[getting-started|Getting Started]]",
+      "[[controls|Controls]]",
+      "[[combat-guide|Combat guide]]"
+     ]
+    }
+   ]
+  }
+ },
+ "cats": {
+  "skills": {
+   "title": "Skills",
+   "pages": [
+    "animal-care",
+    "attack",
+    "carpentry",
+    "cartography",
+    "construction",
+    "cooking",
+    "crafting",
+    "defence",
+    "farming",
+    "fishing",
+    "herbalism",
+    "hunting",
+    "mining",
+    "scholarship",
+    "smithing",
+    "stewardship",
+    "strength",
+    "trading",
+    "weaving",
+    "woodcutting"
+   ],
+   "desc": "Skills. Every page of the Keystone Valley Wiki in this category, in order of the alphabet, with links to each one. By Miftah Studios. All are listed."
+  },
+  "combat": {
+   "title": "Combat",
+   "pages": [
+    "attack",
+    "caravan-defence",
+    "combat-guide",
+    "copper-armour",
+    "defence",
+    "foes",
+    "folded-steel-armour",
+    "highwaymen",
+    "iron-armour",
+    "leather-armour",
+    "padded-cloth-armour",
+    "steel-armour",
+    "strength",
+    "trouble-jobs-and-walks",
+    "ways-of-hunting"
+   ],
+   "desc": "Combat. Every page of the Keystone Valley Wiki in this category, in order of the alphabet, with links to each one. By Miftah Studios. All are listed."
+  },
+  "quests": {
+   "title": "Quests",
+   "pages": [
+    "a-cloth-for-the-long-table",
+    "a-full-table",
+    "a-net-for-two",
+    "beams-and-nails",
+    "enforcers-on-the-road",
+    "first-catch",
+    "first-harvest",
+    "her-grandmothers-box",
+    "nets-and-sails",
+    "new-keys",
+    "salims-condition",
+    "settling-in",
+    "short-weights",
+    "the-axe-in-the-oak",
+    "the-blocked-pass",
+    "the-builders-level",
+    "the-caravan-must-get-through",
+    "the-cold-forge",
+    "the-copyists-satchel",
+    "the-even-dozen",
+    "the-far-row",
+    "the-feast-at-the-masjid",
+    "the-first-boat",
+    "the-forge-town",
+    "the-garden-argument",
+    "the-guild-reckons",
+    "the-guilds-notice",
+    "the-guilds-price",
+    "the-harbours-table",
+    "the-hollow-weight",
+    "the-honest-bushel",
+    "the-hunters-lesson",
+    "the-lead-bell",
+    "the-lending-shelf",
+    "the-missing-quire",
+    "the-open-door",
+    "the-plane-she-learned-with",
+    "the-second-caravan",
+    "the-second-fire",
+    "the-silted-road",
+    "the-town-that-closed-its-gates",
+    "the-towns-own-ledger",
+    "the-weavers-comb",
+    "the-wells-again",
+    "the-winter-shelf",
+    "thirty-years-of-dust",
+    "three-doors",
+    "three-good-beams",
+    "tools-before-winter",
+    "water-for-the-road"
+   ],
+   "desc": "Quests. Every page of the Keystone Valley Wiki in this category, in order of the alphabet, with links to each one. By Miftah Studios. All are listed."
+  },
+  "act-1": {
+   "title": "Act 1: Home Again",
+   "pages": [
+    "a-full-table",
+    "beams-and-nails",
+    "first-catch",
+    "new-keys",
+    "settling-in",
+    "the-open-door"
+   ],
+   "desc": "Act 1: Home Again. Every page of the Keystone Valley Wiki in this category, in order of the alphabet, with links to each one. By Miftah Studios."
+  },
+  "act-2": {
+   "title": "Act 2: The River Road",
+   "pages": [
+    "first-harvest",
+    "short-weights",
+    "the-first-boat",
+    "the-garden-argument",
+    "the-guilds-notice",
+    "the-guilds-price",
+    "the-silted-road"
+   ],
+   "desc": "Act 2: The River Road. Every page of the Keystone Valley Wiki in this category, in order of the alphabet, with links to each one. By Miftah Studios."
+  },
+  "act-3": {
+   "title": "Act 3: The Harbour and the Forge",
+   "pages": [
+    "nets-and-sails",
+    "the-blocked-pass",
+    "the-forge-town",
+    "the-harbours-table",
+    "the-second-fire",
+    "tools-before-winter"
+   ],
+   "desc": "Act 3: The Harbour and the Forge. Every page of the Keystone Valley Wiki in this category, in order of the alphabet, with links to each one. By Miftah…"
+  },
+  "act-4": {
+   "title": "Act 4",
+   "pages": [
+    "enforcers-on-the-road",
+    "salims-condition",
+    "the-caravan-must-get-through",
+    "the-second-caravan",
+    "the-wells-again",
+    "water-for-the-road"
+   ],
+   "desc": "Act 4. Every page of the Keystone Valley Wiki in this category, in order of the alphabet, with links to each one. By Miftah Studios. All are listed."
+  },
+  "act-5": {
+   "title": "Act 5",
+   "pages": [
+    "the-feast-at-the-masjid",
+    "the-guild-reckons",
+    "the-hunters-lesson",
+    "the-town-that-closed-its-gates",
+    "the-towns-own-ledger",
+    "three-doors"
+   ],
+   "desc": "Act 5. Every page of the Keystone Valley Wiki in this category, in order of the alphabet, with links to each one. By Miftah Studios. All are listed."
+  },
+  "miniquests": {
+   "title": "Miniquests",
+   "pages": [
+    "a-cloth-for-the-long-table",
+    "a-net-for-two",
+    "her-grandmothers-box",
+    "the-axe-in-the-oak",
+    "the-builders-level",
+    "the-cold-forge",
+    "the-copyists-satchel",
+    "the-even-dozen",
+    "the-far-row",
+    "the-hollow-weight",
+    "the-honest-bushel",
+    "the-lead-bell",
+    "the-lending-shelf",
+    "the-missing-quire",
+    "the-plane-she-learned-with",
+    "the-weavers-comb",
+    "the-winter-shelf",
+    "thirty-years-of-dust",
+    "three-good-beams"
+   ],
+   "desc": "Miniquests. Every page of the Keystone Valley Wiki in this category, in order of the alphabet, with links to each one. By Miftah Studios. All are listed."
+  },
+  "regions": {
+   "title": "Regions",
+   "pages": [
+    "the-deep-forest",
+    "the-fields",
+    "the-masjid-ground",
+    "the-mountain-pass",
+    "the-oasis-road",
+    "the-port",
+    "the-town",
+    "the-valley",
+    "the-closed-town"
+   ],
+   "desc": "Regions. Every page of the Keystone Valley Wiki in this category, in order of the alphabet, with links to each one. By Miftah Studios. All are listed."
+  },
+  "masjid": {
+   "title": "The Masjid Ground",
+   "pages": [
+    "fatimah",
+    "imam-yusuf",
+    "maroosh",
+    "salim",
+    "shaykh-abdullah",
+    "the-masjid-ground",
+    "the-masjid"
+   ],
+   "desc": "The Masjid Ground. Every page of the Keystone Valley Wiki in this category, in order of the alphabet, with links to each one. By Miftah Studios."
+  },
+  "town": {
+   "title": "The Town",
+   "pages": [
+    "aisha",
+    "bilal",
+    "captain-sulayman",
+    "hamza",
+    "hassan",
+    "idris",
+    "khadijah",
+    "library",
+    "notice-board",
+    "omar",
+    "omars-stall",
+    "sakina",
+    "the-circle-of-letters",
+    "the-market-circle",
+    "the-town",
+    "the-barber",
+    "the-sparring-yard",
+    "the-tailor",
+    "umm-layla",
+    "umm-maryam",
+    "zaynab"
+   ],
+   "desc": "The Town. Every page of the Keystone Valley Wiki in this category, in order of the alphabet, with links to each one. By Miftah Studios. All are listed."
+  },
+  "fields": {
+   "title": "The Fields",
+   "pages": [
+    "abu-khalid",
+    "abu-omar",
+    "tariq",
+    "the-field-circle",
+    "the-fields"
+   ],
+   "desc": "The Fields. Every page of the Keystone Valley Wiki in this category, in order of the alphabet, with links to each one. By Miftah Studios. All are listed."
+  },
+  "port": {
+   "title": "The Port",
+   "pages": [
+    "factor-hisham",
+    "fadi",
+    "guild-hall",
+    "karim",
+    "lighthouse",
+    "nets-and-sails",
+    "nura",
+    "short-weights",
+    "the-great-souq",
+    "the-guilds-notice",
+    "the-guilds-price",
+    "the-hollow-weight",
+    "the-ledger-keeper",
+    "the-plane-she-learned-with",
+    "the-port",
+    "the-port-market",
+    "the-shore-circle"
+   ],
+   "desc": "The Port. Every page of the Keystone Valley Wiki in this category, in order of the alphabet, with links to each one. By Miftah Studios. All are listed."
+  },
+  "pass": {
+   "title": "The Mountain Pass",
+   "pages": [
+    "master-uthman",
+    "the-mountain-pass",
+    "the-second-fire",
+    "the-smiths-circle",
+    "tools-before-winter"
+   ],
+   "desc": "The Mountain Pass. Every page of the Keystone Valley Wiki in this category, in order of the alphabet, with links to each one. By Miftah Studios."
+  },
+  "oasis": {
+   "title": "The Oasis Road",
+   "pages": [
+    "caravanserai",
+    "huda",
+    "marwan",
+    "the-caravan-must-get-through",
+    "the-lead-bell",
+    "the-oasis-road",
+    "the-second-caravan",
+    "the-town-that-closed-its-gates",
+    "the-wells-again",
+    "the-caravanserai-stall",
+    "the-towns-road-crew",
+    "yasir"
+   ],
+   "desc": "The Oasis Road. Every page of the Keystone Valley Wiki in this category, in order of the alphabet, with links to each one. By Miftah Studios."
+  },
+  "forest": {
+   "title": "The Deep Forest",
+   "pages": [
+    "the-deep-forest",
+    "the-timber-circle",
+    "the-forest-camp",
+    "the-foresters-stall"
+   ],
+   "desc": "The Deep Forest. Every page of the Keystone Valley Wiki in this category, in order of the alphabet, with links to each one. By Miftah Studios."
+  },
+  "places": {
+   "title": "Places",
+   "pages": [
+    "bank-chest",
+    "caravanserai",
+    "guild-hall",
+    "houses-of-the-valley",
+    "library",
+    "lighthouse",
+    "notice-board",
+    "omars-stall",
+    "rest-house",
+    "the-circle-of-letters",
+    "the-field-circle",
+    "the-great-souq",
+    "the-market-circle",
+    "the-port-market",
+    "the-shore-circle",
+    "the-smiths-circle",
+    "the-timber-circle",
+    "the-caravanserai-stall",
+    "the-closed-towns-stall",
+    "the-forest-camp",
+    "the-foresters-stall",
+    "the-masjid",
+    "the-sparring-yard"
+   ],
+   "desc": "Places. Every page of the Keystone Valley Wiki in this category, in order of the alphabet, with links to each one. By Miftah Studios. All are listed."
+  },
+  "circles": {
+   "title": "The circles",
+   "pages": [
+    "the-circle-of-letters",
+    "the-field-circle",
+    "the-market-circle",
+    "the-shore-circle",
+    "the-smiths-circle",
+    "the-timber-circle"
+   ],
+   "desc": "The circles. Every page of the Keystone Valley Wiki in this category, in order of the alphabet, with links to each one. By Miftah Studios. All are listed."
+  },
+  "people": {
+   "title": "People",
+   "pages": [
+    "abu-khalid",
+    "abu-omar",
+    "aisha",
+    "bilal",
+    "captain-sulayman",
+    "factor-hisham",
+    "fadi",
+    "fatimah",
+    "hamza",
+    "hassan",
+    "huda",
+    "idris",
+    "imam-yusuf",
+    "karim",
+    "khadijah",
+    "maroosh",
+    "marwan",
+    "master-uthman",
+    "nura",
+    "omar",
+    "sakina",
+    "salim",
+    "shaykh-abdullah",
+    "tariq",
+    "the-ledger-keeper",
+    "the-barber",
+    "the-tailor",
+    "the-towns-road-crew",
+    "umm-layla",
+    "umm-maryam",
+    "yasir",
+    "zaynab"
+   ],
+   "desc": "People. Every page of the Keystone Valley Wiki in this category, in order of the alphabet, with links to each one. By Miftah Studios. All are listed."
+  },
+  "items": {
+   "title": "Items",
+   "pages": [
+    "agate",
+    "arrows",
+    "artisans-cape",
+    "beam",
+    "birds-nest",
+    "blown-glass-lamp",
+    "blue-star-tile",
+    "bone-shuttle",
+    "bound-book",
+    "brass-grain-measure",
+    "brass-ink-stand",
+    "brass-lamp-stand",
+    "bread",
+    "builders-level",
+    "builders-plumb-bob",
+    "bundle-of-old-leaves",
+    "caravan-bell",
+    "carved-pen-case",
+    "case-of-pass-stones",
+    "circle-of-letters-mantle",
+    "citizens-cape",
+    "clay",
+    "clay-pot",
+    "cloth",
+    "combatants-cape",
+    "cooked-mackerel",
+    "cooked-meat",
+    "cooked-trout",
+    "coopers-drawknife",
+    "copied-almanac",
+    "copied-ledger",
+    "copper-axe",
+    "copper-bar",
+    "copper-cudgel",
+    "copper-ladle",
+    "copper-ore",
+    "copper-pickaxe",
+    "copyists-satchel",
+    "cut-gem",
+    "cut-stone",
+    "dates",
+    "dried-herb-bundle",
+    "field-circle-mantle",
+    "flax-item",
+    "folded-hinge",
+    "folded-steel-axe",
+    "folded-steel-pickaxe",
+    "folded-steel-staff",
+    "forest-charm",
+    "forest-cloak",
+    "foresters-stamp",
+    "frame",
+    "garden-basket",
+    "gatherers-cape",
+    "glazed-ewer",
+    "gold-axe",
+    "gold-bar",
+    "gold-necklace",
+    "gold-ore",
+    "gold-pickaxe",
+    "gold-ring",
+    "green-glass-float",
+    "harbour-cloak",
+    "herb-tea",
+    "herbs",
+    "hollow-weight",
+    "honey",
+    "house-key",
+    "hunting-bow",
+    "inlaid-box",
+    "iron-axe",
+    "iron-bar",
+    "iron-cudgel",
+    "iron-fittings",
+    "iron-ore",
+    "iron-pickaxe",
+    "kitchen-dresser",
+    "labelled-herb-jars",
+    "lamp-oil",
+    "lattice-panel",
+    "lime-plaster",
+    "logs",
+    "market-circle-mantle",
+    "masjid-key",
+    "masterwork-axe",
+    "masterwork-pickaxe",
+    "mastery-cloak-of-animal-care",
+    "mastery-cloak-of-attack",
+    "mastery-cloak-of-carpentry",
+    "mastery-cloak-of-cartography",
+    "mastery-cloak-of-construction",
+    "mastery-cloak-of-cooking",
+    "mastery-cloak-of-crafting",
+    "mastery-cloak-of-defence",
+    "mastery-cloak-of-farming",
+    "mastery-cloak-of-fishing",
+    "mastery-cloak-of-herbalism",
+    "mastery-cloak-of-hunting",
+    "mastery-cloak-of-mining",
+    "mastery-cloak-of-scholarship",
+    "mastery-cloak-of-smithing",
+    "mastery-cloak-of-strength",
+    "mastery-cloak-of-trading",
+    "mastery-cloak-of-weaving",
+    "mastery-cloak-of-woodcutting",
+    "milk",
+    "model-boat",
+    "nails",
+    "nested-weights",
+    "oak-relief",
+    "oasis-flask",
+    "oasis-hardwood-item",
+    "oasis-shawl",
+    "old-axe-head",
+    "old-oak-beam",
+    "old-oak-timber",
+    "olives",
+    "onyx",
+    "pass-cloak-pin",
+    "pass-cloak",
+    "pelt",
+    "pit-props",
+    "planks",
+    "port-compass",
+    "pressed-atlas",
+    "raw-mackerel",
+    "raw-meat",
+    "raw-trout",
+    "restorers-cloak",
+    "road-meal",
+    "route-map",
+    "sailcloth",
+    "sand-glass",
+    "sealed-bale",
+    "sealed-seed-jar",
+    "shells",
+    "shelves",
+    "shipwrights-adze",
+    "shod-staff",
+    "shore-circle-mantle",
+    "silver-bar",
+    "silver-necklace",
+    "silver-ore",
+    "silver-ring",
+    "silver-ring-agate",
+    "silver-ring-onyx",
+    "silver-ring-turquoise",
+    "sketch-map",
+    "small-smoothing-plane",
+    "smiths-circle-mantle",
+    "smoked-fish",
+    "snare",
+    "starter-hatchet",
+    "starter-pickaxe",
+    "steel-bar",
+    "steel-cudgel",
+    "stewards-cloak",
+    "stone",
+    "stone-inkwell",
+    "stool",
+    "the-keepers-cloak",
+    "the-one-journey-lamp",
+    "the-valleys-cloak",
+    "the-water-plan",
+    "timber-circle-mantle",
+    "turquoise",
+    "uncut-gem",
+    "valley-lantern",
+    "valley-chart",
+    "valley-shawl",
+    "wardrobe",
+    "weaving-comb",
+    "wheat",
+    "wooden-bed",
+    "wooden-quarterstaff",
+    "wooden-table",
+    "wool",
+    "woven-rug"
+   ],
+   "desc": "Items. Every page of the Keystone Valley Wiki in this category, in order of the alphabet, with links to each one. By Miftah Studios. All are listed."
+  },
+  "tools": {
+   "title": "Tools",
+   "pages": [
+    "copper-axe",
+    "copper-pickaxe",
+    "folded-steel-axe",
+    "folded-steel-pickaxe",
+    "gold-axe",
+    "gold-pickaxe",
+    "iron-axe",
+    "iron-pickaxe",
+    "masterwork-axe",
+    "masterwork-pickaxe",
+    "starter-hatchet",
+    "starter-pickaxe"
+   ],
+   "desc": "Tools. Every page of the Keystone Valley Wiki in this category, in order of the alphabet, with links to each one. By Miftah Studios. All are listed."
+  },
+  "weapons": {
+   "title": "Weapons",
+   "pages": [
+    "arrows",
+    "copper-cudgel",
+    "folded-steel-staff",
+    "hunting-bow",
+    "iron-cudgel",
+    "shod-staff",
+    "snare",
+    "steel-cudgel",
+    "wooden-quarterstaff"
+   ],
+   "desc": "Weapons. Every page of the Keystone Valley Wiki in this category, in order of the alphabet, with links to each one. By Miftah Studios. All are listed."
+  },
+  "cloaks": {
+   "title": "Cloaks and capes",
+   "pages": [
+    "artisans-cape",
+    "circle-of-letters-mantle",
+    "citizens-cape",
+    "combatants-cape",
+    "field-circle-mantle",
+    "forest-cloak",
+    "gatherers-cape",
+    "harbour-cloak",
+    "market-circle-mantle",
+    "mastery-cloak-of-animal-care",
+    "mastery-cloak-of-attack",
+    "mastery-cloak-of-carpentry",
+    "mastery-cloak-of-cartography",
+    "mastery-cloak-of-construction",
+    "mastery-cloak-of-cooking",
+    "mastery-cloak-of-crafting",
+    "mastery-cloak-of-defence",
+    "mastery-cloak-of-farming",
+    "mastery-cloak-of-fishing",
+    "mastery-cloak-of-herbalism",
+    "mastery-cloak-of-hunting",
+    "mastery-cloak-of-mining",
+    "mastery-cloak-of-scholarship",
+    "mastery-cloak-of-smithing",
+    "mastery-cloak-of-strength",
+    "mastery-cloak-of-trading",
+    "mastery-cloak-of-weaving",
+    "mastery-cloak-of-woodcutting",
+    "oasis-shawl",
+    "pass-cloak",
+    "restorers-cloak",
+    "shore-circle-mantle",
+    "smiths-circle-mantle",
+    "stewards-cloak",
+    "the-keepers-cloak",
+    "the-valleys-cloak",
+    "timber-circle-mantle",
+    "valley-shawl"
+   ],
+   "desc": "Cloaks and capes. Every page of the Keystone Valley Wiki in this category, in order of the alphabet, with links to each one. By Miftah Studios."
+  },
+  "jewellery": {
+   "title": "Jewellery",
+   "pages": [
+    "gold-necklace",
+    "gold-ring",
+    "silver-necklace",
+    "silver-ring",
+    "silver-ring-agate",
+    "silver-ring-onyx",
+    "silver-ring-turquoise"
+   ],
+   "desc": "Jewellery. Every page of the Keystone Valley Wiki in this category, in order of the alphabet, with links to each one. By Miftah Studios. All are listed."
+  },
+  "fish": {
+   "title": "Fish",
+   "pages": [
+    "cooked-mackerel",
+    "cooked-trout",
+    "raw-mackerel",
+    "raw-trout",
+    "smoked-fish"
+   ],
+   "desc": "Fish. Every page of the Keystone Valley Wiki in this category, in order of the alphabet, with links to each one. By Miftah Studios. All are listed."
+  },
+  "food": {
+   "title": "Food and tea",
+   "pages": [
+    "bread",
+    "cooked-meat",
+    "garden-basket",
+    "herb-tea",
+    "road-meal"
+   ],
+   "desc": "Food and tea. Every page of the Keystone Valley Wiki in this category, in order of the alphabet, with links to each one. By Miftah Studios. All are listed."
+  },
+  "crops": {
+   "title": "Crops and wild goods",
+   "pages": [
+    "birds-nest",
+    "dates",
+    "dried-herb-bundle",
+    "flax-item",
+    "herbs",
+    "honey",
+    "milk",
+    "olives",
+    "pelt",
+    "raw-meat",
+    "shells",
+    "wheat",
+    "wool"
+   ],
+   "desc": "Crops and wild goods. Every page of the Keystone Valley Wiki in this category, in order of the alphabet, with links to each one. By Miftah Studios."
+  },
+  "furniture": {
+   "title": "Furniture",
+   "pages": [
+    "kitchen-dresser",
+    "shelves",
+    "stool",
+    "wardrobe",
+    "wooden-bed",
+    "wooden-table",
+    "woven-rug"
+   ],
+   "desc": "Furniture. Every page of the Keystone Valley Wiki in this category, in order of the alphabet, with links to each one. By Miftah Studios. All are listed."
+  },
+  "books": {
+   "title": "Books and maps",
+   "pages": [
+    "bound-book",
+    "copied-almanac",
+    "copied-ledger",
+    "pressed-atlas",
+    "route-map",
+    "sketch-map",
+    "valley-chart"
+   ],
+   "desc": "Books and maps. Every page of the Keystone Valley Wiki in this category, in order of the alphabet, with links to each one. By Miftah Studios."
+  },
+  "keepsakes": {
+   "title": "Keepsakes",
+   "pages": [
+    "blown-glass-lamp",
+    "blue-star-tile",
+    "bone-shuttle",
+    "brass-grain-measure",
+    "brass-ink-stand",
+    "brass-lamp-stand",
+    "builders-level",
+    "builders-plumb-bob",
+    "bundle-of-old-leaves",
+    "caravan-bell",
+    "carved-pen-case",
+    "case-of-pass-stones",
+    "coopers-drawknife",
+    "copper-ladle",
+    "copyists-satchel",
+    "forest-charm",
+    "foresters-stamp",
+    "glazed-ewer",
+    "green-glass-float",
+    "hollow-weight",
+    "house-key",
+    "inlaid-box",
+    "labelled-herb-jars",
+    "masjid-key",
+    "model-boat",
+    "nested-weights",
+    "oak-relief",
+    "oasis-flask",
+    "old-axe-head",
+    "pass-cloak-pin",
+    "port-compass",
+    "sand-glass",
+    "sealed-seed-jar",
+    "shipwrights-adze",
+    "small-smoothing-plane",
+    "stone-inkwell",
+    "the-one-journey-lamp",
+    "the-water-plan",
+    "valley-lantern",
+    "weaving-comb"
+   ],
+   "desc": "Keepsakes. Every page of the Keystone Valley Wiki in this category, in order of the alphabet, with links to each one. By Miftah Studios. All are listed."
+  },
+  "materials": {
+   "title": "Materials",
+   "pages": [
+    "agate",
+    "beam",
+    "clay",
+    "clay-pot",
+    "cloth",
+    "copper-bar",
+    "copper-ore",
+    "cut-gem",
+    "cut-stone",
+    "folded-hinge",
+    "frame",
+    "gold-bar",
+    "gold-ore",
+    "iron-bar",
+    "iron-fittings",
+    "iron-ore",
+    "lamp-oil",
+    "lattice-panel",
+    "lime-plaster",
+    "logs",
+    "nails",
+    "oasis-hardwood-item",
+    "old-oak-beam",
+    "old-oak-timber",
+    "onyx",
+    "pit-props",
+    "planks",
+    "sailcloth",
+    "sealed-bale",
+    "silver-bar",
+    "silver-ore",
+    "steel-bar",
+    "stone",
+    "turquoise",
+    "uncut-gem"
+   ],
+   "desc": "Materials. Every page of the Keystone Valley Wiki in this category, in order of the alphabet, with links to each one. By Miftah Studios. All are listed."
+  },
+  "clothing": {
+   "title": "Clothing",
+   "pages": [
+    "builders-outfit",
+    "carpenters-outfit",
+    "cooks-outfit",
+    "crafters-outfit",
+    "craftsmans-garb",
+    "farmers-outfit",
+    "fishers-outfit",
+    "herbalists-outfit",
+    "herders-outfit",
+    "hunters-outfit",
+    "merchants-garb",
+    "miners-outfit",
+    "providers-garb",
+    "rangers-garb",
+    "sailors-garb",
+    "scholars-outfit",
+    "smiths-outfit",
+    "students-garb",
+    "surveyors-outfit",
+    "traders-outfit",
+    "travellers-set",
+    "weavers-outfit",
+    "woodcutters-outfit"
+   ],
+   "desc": "Clothing. Every page of the Keystone Valley Wiki in this category, in order of the alphabet, with links to each one. By Miftah Studios. All are listed."
+  },
+  "work-clothes": {
+   "title": "Work clothes",
+   "pages": [
+    "builders-outfit",
+    "carpenters-outfit",
+    "cooks-outfit",
+    "crafters-outfit",
+    "farmers-outfit",
+    "fishers-outfit",
+    "herbalists-outfit",
+    "herders-outfit",
+    "hunters-outfit",
+    "miners-outfit",
+    "scholars-outfit",
+    "smiths-outfit",
+    "surveyors-outfit",
+    "traders-outfit",
+    "weavers-outfit",
+    "woodcutters-outfit"
+   ],
+   "desc": "Work clothes. Every page of the Keystone Valley Wiki in this category, in order of the alphabet, with links to each one. By Miftah Studios. All are listed."
+  },
+  "trade-clothes": {
+   "title": "Clothes of a trade",
+   "pages": [
+    "craftsmans-garb",
+    "merchants-garb",
+    "providers-garb",
+    "rangers-garb",
+    "sailors-garb",
+    "students-garb"
+   ],
+   "desc": "Clothes of a trade. Every page of the Keystone Valley Wiki in this category, in order of the alphabet, with links to each one. By Miftah Studios."
+  },
+  "armour": {
+   "title": "Armour",
+   "pages": [
+    "copper-armour",
+    "folded-steel-armour",
+    "iron-armour",
+    "leather-armour",
+    "padded-cloth-armour",
+    "steel-armour"
+   ],
+   "desc": "Armour. Every page of the Keystone Valley Wiki in this category, in order of the alphabet, with links to each one. By Miftah Studios. All are listed."
+  },
+  "stations": {
+   "title": "Work stations",
+   "pages": [
+    "aishas-binding-table",
+    "bakery-oven",
+    "baling-table",
+    "bilals-workbench",
+    "book-press",
+    "book-table",
+    "copyists-desk",
+    "drying-rack",
+    "fatimahs-kettle",
+    "folding-bench",
+    "great-furnace",
+    "hamzas-anvil",
+    "hewing-trestle",
+    "house-kitchen",
+    "joinery-bench",
+    "lime-kiln",
+    "map-table",
+    "pass-forge",
+    "sail-loft",
+    "sakinas-pottery-wheel",
+    "smoking-rack",
+    "stonecutters-block",
+    "study-desk",
+    "town-furnace",
+    "umm-laylas-loom"
+   ],
+   "desc": "Work stations. Every page of the Keystone Valley Wiki in this category, in order of the alphabet, with links to each one. By Miftah Studios."
+  },
+  "gathering": {
+   "title": "Gathering places",
+   "pages": [
+    "beehive",
+    "clay-pit",
+    "copper-rock",
+    "date-palm",
+    "deep-water-fishing-spot",
+    "desert-herb",
+    "desert-trail",
+    "farm-plot",
+    "fishing-spot",
+    "flax",
+    "fowlers-net",
+    "game-trail",
+    "gem-rock",
+    "goat",
+    "gold-rock",
+    "herb-patch",
+    "iron-rock",
+    "net-floats",
+    "oasis-hardwood",
+    "old-oak",
+    "rare-herbs",
+    "rock-pile",
+    "sheep",
+    "shell-bed",
+    "silver-rock",
+    "terrace-olive",
+    "tree"
+   ],
+   "desc": "Gathering places. Every page of the Keystone Valley Wiki in this category, in order of the alphabet, with links to each one. By Miftah Studios."
+  },
+  "systems": {
+   "title": "How things work",
+   "pages": [
+    "caravan-defence",
+    "caravans",
+    "companions",
+    "completionist-key",
+    "events",
+    "foes",
+    "grand-projects-and-commissions",
+    "highwaymen",
+    "housing",
+    "how-hard-the-valley-is",
+    "mastery-cloaks-and-capes",
+    "money-and-trading",
+    "quest-points",
+    "regard",
+    "region-tasks",
+    "resolve",
+    "restoring-the-masjid",
+    "saving",
+    "sealed-letters",
+    "standing-orders",
+    "survey-posts-and-builders-marks",
+    "the-collectors-ledger",
+    "the-valley-record",
+    "the-old-cistern",
+    "the-stewards-works",
+    "time-prayer-and-weather",
+    "trades",
+    "trouble-jobs-and-walks",
+    "walking-and-running",
+    "ways-of-hunting",
+    "where-you-come-from"
+   ],
+   "desc": "How things work. Every page of the Keystone Valley Wiki in this category, in order of the alphabet, with links to each one. By Miftah Studios."
+  },
+  "trade": {
+   "title": "Money and trading",
+   "pages": [
+    "caravans",
+    "money-and-trading",
+    "standing-orders"
+   ],
+   "desc": "Money and trading. Every page of the Keystone Valley Wiki in this category, in order of the alphabet, with links to each one. By Miftah Studios."
+  },
+  "guides": {
+   "title": "Guides",
+   "pages": [
+    "combat-guide",
+    "controls",
+    "getting-started"
+   ],
+   "desc": "Guides. Every page of the Keystone Valley Wiki in this category, in order of the alphabet, with links to each one. By Miftah Studios. All are listed."
+  },
+  "indexes": {
+   "title": "Lists",
+   "pages": [
+    "armour",
+    "books-and-maps",
+    "cloaks-and-capes",
+    "clothing",
+    "crops-and-wild-goods",
+    "equipment",
+    "fish",
+    "food-and-tea",
+    "furniture",
+    "gathering-places",
+    "how-things-work",
+    "items",
+    "jewellery",
+    "keepsakes",
+    "materials",
+    "people",
+    "places",
+    "quests",
+    "regions",
+    "skills",
+    "tools",
+    "weapons",
+    "work-stations"
+   ],
+   "desc": "Lists. Every page of the Keystone Valley Wiki in this category, in order of the alphabet, with links to each one. By Miftah Studios. All are listed."
+  }
+ },
+ "titles": {
+  "woodcutting": "Woodcutting",
+  "carpentry": "Carpentry",
+  "mining": "Mining",
+  "smithing": "Smithing",
+  "fishing": "Fishing",
+  "cooking": "Cooking",
+  "farming": "Farming",
+  "animal-care": "Animal Care",
+  "herbalism": "Herbalism",
+  "crafting": "Crafting",
+  "weaving": "Weaving",
+  "construction": "Construction",
+  "hunting": "Hunting",
+  "trading": "Trading",
+  "cartography": "Cartography",
+  "scholarship": "Scholarship",
+  "attack": "Attack",
+  "strength": "Strength",
+  "defence": "Defence",
+  "stewardship": "Stewardship",
+  "the-valley": "The Valley",
+  "the-masjid-ground": "The Masjid Ground",
+  "the-town": "The Town",
+  "the-fields": "The Fields",
+  "the-port": "The Port",
+  "the-mountain-pass": "The Mountain Pass",
+  "the-oasis-road": "The Oasis Road",
+  "the-deep-forest": "The Deep Forest",
+  "the-closed-town": "The closed town",
+  "skills": "Skills",
+  "quests": "Quests",
+  "regions": "Regions",
+  "places": "Places",
+  "people": "People",
+  "items": "Items",
+  "tools": "Tools",
+  "cloaks-and-capes": "Cloaks and capes",
+  "jewellery": "Jewellery",
+  "fish": "Fish",
+  "food-and-tea": "Food and tea",
+  "crops-and-wild-goods": "Crops and wild goods",
+  "furniture": "Furniture",
+  "books-and-maps": "Books and maps",
+  "keepsakes": "Keepsakes",
+  "materials": "Materials",
+  "weapons": "Weapons",
+  "armour": "Armour",
+  "clothing": "Clothing",
+  "equipment": "Equipment",
+  "work-stations": "Work stations",
+  "gathering-places": "Gathering places",
+  "how-things-work": "How things work",
+  "getting-started": "Getting Started",
+  "controls": "Controls",
+  "combat-guide": "Combat guide",
+  "housing": "Housing",
+  "restoring-the-masjid": "Restoring the masjid",
+  "quest-points": "Quest Points",
+  "completionist-key": "Completionist Key",
+  "money-and-trading": "Money and trading",
+  "saving": "Saving",
+  "resolve": "Resolve",
+  "walking-and-running": "Walking and running",
+  "caravans": "Caravans",
+  "regard": "Regard",
+  "sealed-letters": "Sealed Letters",
+  "the-valley-record": "The Valley Record",
+  "region-tasks": "Region tasks",
+  "the-collectors-ledger": "The Collector's Ledger",
+  "standing-orders": "Standing orders",
+  "grand-projects-and-commissions": "Grand projects and commissions",
+  "mastery-cloaks-and-capes": "Mastery Cloaks and capes",
+  "companions": "Companions",
+  "events": "Events",
+  "the-stewards-works": "The steward's works",
+  "survey-posts-and-builders-marks": "Survey posts and builders' marks",
+  "time-prayer-and-weather": "Time, prayer and weather",
+  "trades": "Trades",
+  "where-you-come-from": "Where you come from",
+  "how-hard-the-valley-is": "How hard the valley is",
+  "ways-of-hunting": "Ways of hunting",
+  "trouble-jobs-and-walks": "Trouble jobs and walks",
+  "highwaymen": "Highwaymen",
+  "foes": "Foes",
+  "caravan-defence": "Caravan defence",
+  "the-old-cistern": "The old cistern",
+  "the-masjid": "The masjid",
+  "bank-chest": "Bank chest",
+  "omars-stall": "Omar's stall",
+  "the-port-market": "The Port market",
+  "the-caravanserai-stall": "The caravanserai stall",
+  "the-closed-towns-stall": "The closed town's stall",
+  "the-foresters-stall": "The forester's stall",
+  "library": "Library",
+  "notice-board": "Notice board",
+  "the-great-souq": "The Great Souq",
+  "guild-hall": "Guild Hall",
+  "lighthouse": "Lighthouse",
+  "rest-house": "Rest House",
+  "caravanserai": "Caravanserai",
+  "the-forest-camp": "The forest camp",
+  "the-sparring-yard": "The sparring yard",
+  "houses-of-the-valley": "Houses of the valley",
+  "the-smiths-circle": "The Smiths' Circle",
+  "the-timber-circle": "The Timber Circle",
+  "the-shore-circle": "The Shore Circle",
+  "the-field-circle": "The Field Circle",
+  "the-circle-of-letters": "The Circle of Letters",
+  "the-market-circle": "The Market Circle",
+  "imam-yusuf": "Imam Yusuf",
+  "salim": "Salim",
+  "fatimah": "Fatimah",
+  "bilal": "Bilal",
+  "khadijah": "Khadijah",
+  "hassan": "Hassan",
+  "aisha": "Aisha",
+  "sakina": "Sakina",
+  "umm-layla": "Umm Layla",
+  "omar": "Omar",
+  "zaynab": "Zaynab",
+  "hamza": "Hamza",
+  "abu-khalid": "Abu Khalid",
+  "tariq": "Tariq",
+  "abu-omar": "Abu Omar",
+  "idris": "Idris",
+  "fadi": "Fadi",
+  "karim": "Karim",
+  "nura": "Nura",
+  "master-uthman": "Master Uthman",
+  "huda": "Huda",
+  "yasir": "Yasir",
+  "marwan": "Marwan",
+  "the-towns-road-crew": "The town's road crew",
+  "shaykh-abdullah": "Shaykh Abdullah",
+  "umm-maryam": "Umm Maryam",
+  "factor-hisham": "Factor Hisham",
+  "the-barber": "The barber",
+  "the-tailor": "The tailor",
+  "the-ledger-keeper": "The Ledger-keeper",
+  "captain-sulayman": "Captain Sulayman",
+  "maroosh": "Maroosh",
+  "new-keys": "New Keys",
+  "beams-and-nails": "Beams and Nails",
+  "first-catch": "First Catch",
+  "a-full-table": "A Full Table",
+  "settling-in": "Settling In",
+  "the-open-door": "The Open Door",
+  "first-harvest": "First Harvest",
+  "the-garden-argument": "The Garden Argument",
+  "the-silted-road": "The Silted Road",
+  "the-first-boat": "The First Boat",
+  "the-guilds-price": "The Guild's Price",
+  "short-weights": "Short Weights",
+  "the-guilds-notice": "The Guild's Notice",
+  "nets-and-sails": "Nets and Sails",
+  "the-harbours-table": "The Harbour's Table",
+  "the-blocked-pass": "The Blocked Pass",
+  "the-forge-town": "The Forge Town",
+  "the-second-fire": "The Second Fire",
+  "tools-before-winter": "Tools Before Winter",
+  "enforcers-on-the-road": "Enforcers on the Road",
+  "water-for-the-road": "Water for the Road",
+  "the-caravan-must-get-through": "The Caravan Must Get Through",
+  "the-second-caravan": "The Second Caravan",
+  "the-wells-again": "The Wells Again",
+  "salims-condition": "Salim's Condition",
+  "the-hunters-lesson": "The Hunter's Lesson",
+  "the-town-that-closed-its-gates": "The Town That Closed Its Gates",
+  "three-doors": "Three Doors",
+  "the-towns-own-ledger": "The Town's Own Ledger",
+  "the-guild-reckons": "The Guild Reckons",
+  "the-feast-at-the-masjid": "The Feast at the Masjid",
+  "the-weavers-comb": "The Weaver's Comb",
+  "the-copyists-satchel": "The Copyist's Satchel",
+  "the-builders-level": "The Builder's Level",
+  "the-even-dozen": "The Even Dozen",
+  "a-cloth-for-the-long-table": "A Cloth for the Long Table",
+  "the-winter-shelf": "The Winter Shelf",
+  "her-grandmothers-box": "Her Grandmother's Box",
+  "the-missing-quire": "The Missing Quire",
+  "the-plane-she-learned-with": "The Plane She Learned With",
+  "three-good-beams": "Three Good Beams",
+  "the-honest-bushel": "The Honest Bushel",
+  "the-cold-forge": "The Cold Forge",
+  "the-far-row": "The Far Row",
+  "a-net-for-two": "A Net for Two",
+  "the-lead-bell": "The Lead Bell",
+  "the-axe-in-the-oak": "The Axe in the Oak",
+  "thirty-years-of-dust": "Thirty Years of Dust",
+  "the-lending-shelf": "The Lending Shelf",
+  "the-hollow-weight": "The Hollow Weight",
+  "woodcutters-outfit": "Woodcutter's outfit",
+  "carpenters-outfit": "Carpenter's outfit",
+  "builders-outfit": "Builder's outfit",
+  "miners-outfit": "Miner's outfit",
+  "smiths-outfit": "Smith's outfit",
+  "fishers-outfit": "Fisher's outfit",
+  "cooks-outfit": "Cook's outfit",
+  "farmers-outfit": "Farmer's outfit",
+  "herbalists-outfit": "Herbalist's outfit",
+  "herders-outfit": "Herder's outfit",
+  "hunters-outfit": "Hunter's outfit",
+  "scholars-outfit": "Scholar's outfit",
+  "surveyors-outfit": "Surveyor's outfit",
+  "traders-outfit": "Trader's outfit",
+  "crafters-outfit": "Crafter's outfit",
+  "weavers-outfit": "Weaver's outfit",
+  "travellers-set": "Traveller's Set",
+  "craftsmans-garb": "Craftsman's garb",
+  "providers-garb": "Provider's garb",
+  "rangers-garb": "Ranger's garb",
+  "merchants-garb": "Merchant's garb",
+  "students-garb": "Student's garb",
+  "sailors-garb": "Sailor's garb",
+  "padded-cloth-armour": "Padded cloth armour",
+  "leather-armour": "Leather armour",
+  "copper-armour": "Copper armour",
+  "iron-armour": "Iron armour",
+  "steel-armour": "Steel armour",
+  "folded-steel-armour": "Folded steel armour",
+  "bilals-workbench": "Bilal's workbench",
+  "town-furnace": "Town furnace",
+  "fatimahs-kettle": "Fatimah's kettle",
+  "umm-laylas-loom": "Umm Layla's loom",
+  "sakinas-pottery-wheel": "Sakina's pottery wheel",
+  "great-furnace": "Great furnace",
+  "sail-loft": "Sail loft",
+  "house-kitchen": "House kitchen",
+  "book-table": "Book table",
+  "lime-kiln": "Lime kiln",
+  "stonecutters-block": "Stonecutter's block",
+  "hewing-trestle": "Hewing trestle",
+  "map-table": "Map table",
+  "copyists-desk": "Copyist's desk",
+  "folding-bench": "Folding bench",
+  "joinery-bench": "Joinery bench",
+  "smoking-rack": "Smoking rack",
+  "drying-rack": "Drying rack",
+  "book-press": "Book press",
+  "baling-table": "Baling table",
+  "aishas-binding-table": "Aisha's binding table",
+  "hamzas-anvil": "Hamza's anvil",
+  "pass-forge": "Pass forge",
+  "bakery-oven": "Bakery oven",
+  "study-desk": "Study desk",
+  "tree": "Tree",
+  "rock-pile": "Rock pile",
+  "fishing-spot": "Fishing spot",
+  "herb-patch": "Herb patch",
+  "flax": "Flax",
+  "copper-rock": "Copper rock",
+  "clay-pit": "Clay pit",
+  "deep-water-fishing-spot": "Deep-water fishing spot",
+  "iron-rock": "Iron rock",
+  "gem-rock": "Gem rock",
+  "date-palm": "Date palm",
+  "desert-herb": "Desert herb",
+  "old-oak": "Old oak",
+  "rare-herbs": "Rare herbs",
+  "game-trail": "Game trail",
+  "gold-rock": "Gold rock",
+  "silver-rock": "Silver rock",
+  "shell-bed": "Shell bed",
+  "oasis-hardwood": "Oasis hardwood",
+  "net-floats": "Net floats",
+  "terrace-olive": "Terrace olive",
+  "desert-trail": "Desert trail",
+  "fowlers-net": "Fowler's net",
+  "sheep": "Sheep",
+  "goat": "Goat",
+  "beehive": "Beehive",
+  "farm-plot": "Farm plot",
+  "logs": "Logs",
+  "stone": "Stone",
+  "raw-trout": "Raw trout",
+  "cooked-trout": "Cooked trout",
+  "bread": "Bread",
+  "masjid-key": "Masjid key",
+  "planks": "Planks",
+  "wheat": "Wheat",
+  "herbs": "Herbs",
+  "herb-tea": "Herb tea",
+  "copper-ore": "Copper ore",
+  "copper-bar": "Copper bar",
+  "clay": "Clay",
+  "clay-pot": "Clay pot",
+  "flax-item": "Flax",
+  "cloth": "Cloth",
+  "bound-book": "Bound book",
+  "nails": "Nails",
+  "copper-axe": "Copper axe",
+  "copper-pickaxe": "Copper pickaxe",
+  "raw-mackerel": "Raw mackerel",
+  "cooked-mackerel": "Cooked mackerel",
+  "iron-ore": "Iron ore",
+  "iron-bar": "Iron bar",
+  "uncut-gem": "Uncut gem",
+  "gold-ore": "Gold ore",
+  "gold-bar": "Gold bar",
+  "steel-bar": "Steel bar",
+  "folded-steel-axe": "Folded steel axe",
+  "folded-steel-pickaxe": "Folded steel pickaxe",
+  "gold-axe": "Gold axe",
+  "gold-pickaxe": "Gold pickaxe",
+  "masterwork-axe": "Masterwork axe",
+  "masterwork-pickaxe": "Masterwork pickaxe",
+  "restorers-cloak": "Restorer's cloak",
+  "cut-gem": "Cut gem",
+  "sailcloth": "Sailcloth",
+  "iron-axe": "Iron axe",
+  "iron-pickaxe": "Iron pickaxe",
+  "dates": "Dates",
+  "raw-meat": "Raw meat",
+  "cooked-meat": "Cooked meat",
+  "pelt": "Pelt",
+  "wool": "Wool",
+  "milk": "Milk",
+  "starter-hatchet": "Starter hatchet",
+  "starter-pickaxe": "Starter pickaxe",
+  "house-key": "House key",
+  "silver-ore": "Silver ore",
+  "silver-bar": "Silver bar",
+  "turquoise": "Turquoise",
+  "onyx": "Onyx",
+  "agate": "Agate",
+  "birds-nest": "Bird's nest",
+  "beam": "Beam",
+  "frame": "Frame",
+  "lime-plaster": "Lime plaster",
+  "cut-stone": "Cut stone",
+  "iron-fittings": "Iron fittings",
+  "oasis-hardwood-item": "Oasis hardwood",
+  "old-oak-beam": "Old-oak beam",
+  "wooden-bed": "Wooden bed",
+  "wooden-table": "Wooden table",
+  "stool": "Stool",
+  "shelves": "Shelves",
+  "kitchen-dresser": "Kitchen dresser",
+  "woven-rug": "Woven rug",
+  "road-meal": "Road meal",
+  "shells": "Shells",
+  "old-oak-timber": "Old-oak timber",
+  "wardrobe": "Wardrobe",
+  "olives": "Olives",
+  "honey": "Honey",
+  "sketch-map": "Sketch map",
+  "route-map": "Route map",
+  "valley-chart": "Valley chart",
+  "copied-ledger": "Copied ledger",
+  "copied-almanac": "Copied almanac",
+  "valley-lantern": "Valley Lantern",
+  "port-compass": "Port Compass",
+  "pass-cloak-pin": "Pass Cloak-pin",
+  "oasis-flask": "Oasis Flask",
+  "forest-charm": "Forest Charm",
+  "brass-lamp-stand": "Brass lamp stand",
+  "valley-shawl": "Valley shawl",
+  "model-boat": "Model boat",
+  "harbour-cloak": "Harbour cloak",
+  "case-of-pass-stones": "Case of Pass stones",
+  "pass-cloak": "Pass cloak",
+  "sand-glass": "Sand glass",
+  "oasis-shawl": "Oasis shawl",
+  "oak-relief": "Oak relief",
+  "forest-cloak": "Forest cloak",
+  "folded-hinge": "Folded hinge",
+  "lattice-panel": "Lattice panel",
+  "smoked-fish": "Smoked fish",
+  "dried-herb-bundle": "Dried herb bundle",
+  "pressed-atlas": "Pressed atlas",
+  "sealed-bale": "Sealed bale",
+  "smiths-circle-mantle": "Smiths' Circle mantle",
+  "timber-circle-mantle": "Timber Circle mantle",
+  "shore-circle-mantle": "Shore Circle mantle",
+  "field-circle-mantle": "Field Circle mantle",
+  "circle-of-letters-mantle": "Circle of Letters mantle",
+  "market-circle-mantle": "Market Circle mantle",
+  "mastery-cloak-of-woodcutting": "Mastery Cloak of Woodcutting",
+  "mastery-cloak-of-carpentry": "Mastery Cloak of Carpentry",
+  "mastery-cloak-of-mining": "Mastery Cloak of Mining",
+  "mastery-cloak-of-smithing": "Mastery Cloak of Smithing",
+  "mastery-cloak-of-fishing": "Mastery Cloak of Fishing",
+  "mastery-cloak-of-cooking": "Mastery Cloak of Cooking",
+  "mastery-cloak-of-farming": "Mastery Cloak of Farming",
+  "mastery-cloak-of-animal-care": "Mastery Cloak of Animal Care",
+  "mastery-cloak-of-herbalism": "Mastery Cloak of Herbalism",
+  "mastery-cloak-of-crafting": "Mastery Cloak of Crafting",
+  "mastery-cloak-of-weaving": "Mastery Cloak of Weaving",
+  "mastery-cloak-of-construction": "Mastery Cloak of Construction",
+  "mastery-cloak-of-hunting": "Mastery Cloak of Hunting",
+  "mastery-cloak-of-trading": "Mastery Cloak of Trading",
+  "mastery-cloak-of-cartography": "Mastery Cloak of Cartography",
+  "mastery-cloak-of-scholarship": "Mastery Cloak of Scholarship",
+  "mastery-cloak-of-attack": "Mastery Cloak of Attack",
+  "mastery-cloak-of-strength": "Mastery Cloak of Strength",
+  "mastery-cloak-of-defence": "Mastery Cloak of Defence",
+  "the-valleys-cloak": "The Valley's Cloak",
+  "gatherers-cape": "Gatherer's Cape",
+  "artisans-cape": "Artisan's Cape",
+  "citizens-cape": "Citizen's Cape",
+  "combatants-cape": "Combatant's Cape",
+  "the-keepers-cloak": "The Keeper's Cloak",
+  "weaving-comb": "Weaving comb",
+  "copyists-satchel": "Copyist's satchel",
+  "builders-level": "Builder's level",
+  "lamp-oil": "Lamp oil",
+  "pit-props": "Pit props",
+  "glazed-ewer": "Glazed ewer",
+  "brass-grain-measure": "Brass grain measure",
+  "green-glass-float": "Green glass float",
+  "coopers-drawknife": "Coopers' drawknife",
+  "sealed-seed-jar": "Sealed seed jar",
+  "builders-plumb-bob": "Builders' plumb bob",
+  "blown-glass-lamp": "Blown glass lamp",
+  "labelled-herb-jars": "Labelled herb jars",
+  "nested-weights": "Nested weights",
+  "the-water-plan": "The water plan",
+  "inlaid-box": "Inlaid box",
+  "bundle-of-old-leaves": "Bundle of old leaves",
+  "small-smoothing-plane": "Small smoothing plane",
+  "caravan-bell": "Caravan bell",
+  "old-axe-head": "Old axe head",
+  "hollow-weight": "Hollow weight",
+  "the-one-journey-lamp": "The One Journey lamp",
+  "stewards-cloak": "Steward's Cloak",
+  "carved-pen-case": "Carved pen case",
+  "brass-ink-stand": "Brass ink stand",
+  "stone-inkwell": "Stone inkwell",
+  "bone-shuttle": "Bone shuttle",
+  "copper-ladle": "Copper ladle",
+  "shipwrights-adze": "Shipwright's adze",
+  "foresters-stamp": "Forester's stamp",
+  "blue-star-tile": "Blue star tile",
+  "hunting-bow": "Hunting bow",
+  "arrows": "Arrows",
+  "snare": "Snare",
+  "garden-basket": "Garden basket",
+  "wooden-quarterstaff": "Wooden quarterstaff",
+  "shod-staff": "Shod staff",
+  "copper-cudgel": "Copper cudgel",
+  "iron-cudgel": "Iron cudgel",
+  "steel-cudgel": "Steel cudgel",
+  "folded-steel-staff": "Folded-steel staff",
+  "silver-ring": "Silver ring",
+  "silver-ring-turquoise": "Silver ring (turquoise)",
+  "silver-ring-onyx": "Silver ring (onyx)",
+  "silver-ring-agate": "Silver ring (agate)",
+  "gold-ring": "Gold ring",
+  "silver-necklace": "Silver necklace",
+  "gold-necklace": "Gold necklace"
+ },
+ "late": [
+  "the-closed-town",
+  "completionist-key",
+  "the-old-cistern",
+  "the-closed-towns-stall",
+  "marwan",
+  "the-towns-road-crew",
+  "factor-hisham",
+  "enforcers-on-the-road",
+  "water-for-the-road",
+  "the-caravan-must-get-through",
+  "the-second-caravan",
+  "the-wells-again",
+  "salims-condition",
+  "the-hunters-lesson",
+  "the-town-that-closed-its-gates",
+  "three-doors",
+  "the-towns-own-ledger",
+  "the-guild-reckons",
+  "the-feast-at-the-masjid",
+  "thirty-years-of-dust",
+  "the-keepers-cloak",
+  "glazed-ewer",
+  "brass-grain-measure",
+  "green-glass-float",
+  "coopers-drawknife",
+  "sealed-seed-jar",
+  "builders-plumb-bob",
+  "blown-glass-lamp",
+  "labelled-herb-jars",
+  "nested-weights",
+  "the-water-plan",
+  "the-one-journey-lamp",
+  "stone-inkwell",
+  "bone-shuttle",
+  "copper-ladle",
+  "shipwrights-adze",
+  "foresters-stamp",
+  "blue-star-tile"
+ ],
+ "labels": {
+  "skill": {
+   "opens": "Opens",
+   "top": "Top level",
+   "xp": "XP to the top",
+   "hall": "Circle",
+   "trades": "Trades",
+   "from": "Backgrounds",
+   "outfit": "Outfit",
+   "cloak": "Cloak",
+   "pal": "Companion"
+  },
+  "station": {
+   "where": "Where",
+   "skills": "Skills",
+   "stage": "Opens"
+  },
+  "node": {
+   "skill": "Skill",
+   "level": "Level",
+   "tool": "Tool",
+   "gives": "Gives",
+   "xp": "XP",
+   "where": "Where"
+  },
+  "quest": {
+   "act": "Act",
+   "giver": "Given by",
+   "place": "Where",
+   "skills": "Skills",
+   "after": "After",
+   "road": "Road",
+   "regard": "Regard",
+   "qp": "Quest Points",
+   "coins": "Coins",
+   "xp": "XP",
+   "prev": "Before it",
+   "next": "After it"
+  },
+  "item": {
+   "type": "Type",
+   "slot": "Slot",
+   "level": "Level",
+   "accuracy": "Accuracy",
+   "strength": "Strength",
+   "hands": "Hands",
+   "weight": "Weight",
+   "material": "Material",
+   "food": "Food",
+   "buy": "Costs",
+   "sell": "Sells for"
+  },
+  "set": {
+   "kind": "Kind",
+   "skill": "Skill",
+   "trade": "Trade",
+   "pieces": "Pieces",
+   "price": "Price",
+   "at": "Sold at"
+  },
+  "armour": {
+   "level": "Level",
+   "pieces": "Pieces",
+   "armour": "Armour",
+   "weight": "Weight",
+   "material": "Material",
+   "at": "Made at",
+   "weapon": "Weapons"
+  },
+  "person": {
+   "role": "Role",
+   "where": "Region",
+   "home": "Home",
+   "shop": "Shop",
+   "circle": "Circle",
+   "quests": "Quests",
+   "regard": "Regard"
+  },
+  "region": {
+   "parts": "Parts",
+   "road": "Road",
+   "open": "Opens",
+   "post": "Caravan post",
+   "bank": "Bank",
+   "rest": "Rest",
+   "tasks": "Tasks"
+  },
+  "place": {
+   "region": "Region",
+   "keeper": "Kept by",
+   "skills": "Skills",
+   "entry": "Opens at level",
+   "stages": "Restoration",
+   "pal": "Companion"
+  },
+  "system": {
+   "region": "Region",
+   "key": "Key from",
+   "skill": "Skill",
+   "where": "Where",
+   "stages": "Stages",
+   "works": "Works",
+   "total": "In all",
+   "quests": "Quests",
+   "parts": "Parts",
+   "men": "For brothers",
+   "women": "For sisters",
+   "shops": "Shops",
+   "slots": "Saves",
+   "most": "Most",
+   "bed": "After a bed",
+   "tea": "After tea",
+   "pace": "Running pace",
+   "lasts": "Energy lasts",
+   "posts": "Posts",
+   "people": "People",
+   "kinds": "Kinds",
+   "renown": "Renown",
+   "regions": "Regions",
+   "projects": "Projects",
+   "commissions": "Commissions",
+   "cloaks": "Cloaks",
+   "capes": "Capes",
+   "level": "Level",
+   "opens": "Opens",
+   "marks": "Marks",
+   "hour": "An hour",
+   "start": "A game begins at",
+   "week": "Each week",
+   "milestone": "Rare reward every",
+   "chambers": "Chambers"
+  },
+  "guide": {
+   "begins": "You begin at",
+   "first": "First quest",
+   "time": "The clock starts at",
+   "controls": "Controls",
+   "keys": "Keyboard and mouse",
+   "touch": "Touch",
+   "skills": "Skills",
+   "teacher": "Teacher",
+   "beat": "A hold every",
+   "yard": "Practise at"
+  },
+  "index": {}
+ },
+ "types": {
+  "skill": "Skill",
+  "quest": "Quest",
+  "region": "Region",
+  "place": "Place",
+  "person": "Person",
+  "item": "Item",
+  "set": "Clothing set",
+  "armour": "Armour set",
+  "system": "How it works",
+  "guide": "Guide",
+  "station": "Work station",
+  "node": "Gathering place",
+  "index": "List",
+  "category": "Category"
+ },
+ "words": {
+  "wiki": "Keystone Valley Wiki",
+  "short": "Wiki",
+  "line": "Everything in the valley, taken from the game itself.",
+  "tally": "What the wiki covers",
+  "path": "New to the valley?",
+  "browse": "Browse the wiki",
+  "more": "More to read",
+  "find": "Search the wiki",
+  "ask": "A skill, a quest, a person, a thing",
+  "none": "Nothing here by that name.",
+  "broken": "The search did not load. Try again, or use the lists.",
+  "found": "{n} found",
+  "menu": "Wiki menu",
+  "guides": "Guides",
+  "valley": "The valley",
+  "things": "Things",
+  "home": "Wiki front page",
+  "contents": "Contents",
+  "categories": "Categories",
+  "every": "All categories",
+  "catsdesc": "Every category of the Keystone Valley Wiki, from skills and quests to regions, people, items and equipment, with the number of pages in each of them.",
+  "category": "Category",
+  "pages": "{n} pages",
+  "page": "{n} page",
+  "sort": "Sort by",
+  "late": "Late in the story",
+  "fold": "Spoiler: {name}",
+  "foldmore": "Spoiler: more from late in the story",
+  "warn": "This page tells of things from late in the story.",
+  "stub": "These words are still to be written.",
+  "source": "Taken from the data of Keystone Valley, as the game stands today."
+ }
+}

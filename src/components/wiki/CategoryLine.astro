@@ -1,0 +1,7 @@
+---
+/** The categories a page belongs to, on the last line. */
+import { url } from '../../lib/url';
+import { catPath, say, site } from '../../lib/wiki';
+interface Props { cats: string[] }
+---
+<div class="wiki-cats"><a href={url('/wiki/category/')}>{say('categories')}</a><ul>{Astro.props.cats.map((c) => <li><a href={url(catPath(c))}>{site.cats[c].title}</a></li>)}</ul></div>

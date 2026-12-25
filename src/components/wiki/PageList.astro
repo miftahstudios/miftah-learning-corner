@@ -1,0 +1,11 @@
+---
+/** Pages by the alphabet, in columns, under their first letters. Those from late in the story are behind a fold. */
+import { bySlug, late, say, wikiUrl } from '../../lib/wiki';
+import Fold from './Fold.astro';
+interface Props { slugs: string[] }
+const { slugs } = Astro.props;
+const name = (s: string) => bySlug.get(s)!.title, key = (s: string) => name(s).replace(/^(The|A|An) /, ''), order = (L: string[]) => [...L].sort((a, b) => key(a).localeCompare(key(b), 'en'));
+const open = order(slugs.filter((s) => !late.has(s))), hidden = order(slugs.filter((s) => late.has(s))), letters = [...new Set(open.map((s) => key(s)[0].toUpperCase()))];
+---
+{open.length > 0 && <div class="wiki-letters">{letters.map((l) => <div><h2>{l}</h2><ul>{open.filter((s) => key(s)[0].toUpperCase() === l).map((s) => <li><a href={wikiUrl(s)}>{name(s)}</a></li>)}</ul></div>)}</div>}
+{hidden.length > 0 && <Fold title={say('foldmore')}><ul class="wiki-late">{hidden.map((s) => <li><a href={wikiUrl(s)}>{name(s)}</a></li>)}</ul></Fold>}

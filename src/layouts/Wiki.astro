@@ -1,0 +1,21 @@
+---
+/** The frame of every wiki page, inside the site's own: the search on top, the menu beside, the page in the middle. */
+import '../styles/wiki.css';
+import Base from './Base.astro';
+import Menu from '../components/wiki/Menu.astro';
+import Search from '../components/wiki/Search.astro';
+import { say, wikiUrl } from '../lib/wiki';
+interface Props { title: string; description: string; path: string; crumbs?: { name: string; path: string }[]; here?: string; front?: boolean }
+const { title, description, path, crumbs, here, front } = Astro.props;
+---
+<Base title={title} description={description} path={path} crumbs={crumbs}>
+  <div class="wiki">
+    {!front && <div class="wiki-bar"><a class="wiki-mark" href={wikiUrl()}>{say('wiki')}</a><Search /></div>}
+    <details class="wiki-menu-phone"><summary>{say('menu')}</summary><nav aria-label={say('menu')}><Menu here={here} /></nav></details>
+    <div class="wiki-cols">
+      <nav class="wiki-menu" aria-label={say('browse')}><Menu here={here} /></nav>
+      <div class="wiki-main"><slot /></div>
+    </div>
+  </div>
+  <script>import '../scripts/wiki';</script>
+</Base>

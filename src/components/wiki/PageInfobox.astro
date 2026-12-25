@@ -1,0 +1,20 @@
+---
+/** Picks the infobox that belongs to a kind of page. The lists have none. */
+import type { WikiPage } from '../../lib/wiki';
+import SkillInfobox from './infobox/SkillInfobox.astro';
+import QuestInfobox from './infobox/QuestInfobox.astro';
+import RegionInfobox from './infobox/RegionInfobox.astro';
+import PlaceInfobox from './infobox/PlaceInfobox.astro';
+import PersonInfobox from './infobox/PersonInfobox.astro';
+import ItemInfobox from './infobox/ItemInfobox.astro';
+import ClothingSetInfobox from './infobox/ClothingSetInfobox.astro';
+import ArmourSetInfobox from './infobox/ArmourSetInfobox.astro';
+import SystemInfobox from './infobox/SystemInfobox.astro';
+import GuideInfobox from './infobox/GuideInfobox.astro';
+import StationInfobox from './infobox/StationInfobox.astro';
+import NodeInfobox from './infobox/NodeInfobox.astro';
+interface Props { page: WikiPage }
+const { page } = Astro.props;
+const Box = ({ skill: SkillInfobox, quest: QuestInfobox, region: RegionInfobox, place: PlaceInfobox, person: PersonInfobox, item: ItemInfobox, set: ClothingSetInfobox, armour: ArmourSetInfobox, system: SystemInfobox, guide: GuideInfobox, station: StationInfobox, node: NodeInfobox } as Record<string, typeof SkillInfobox>)[page.type];
+---
+{Box && <Box page={page} />}

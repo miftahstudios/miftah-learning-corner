@@ -1,0 +1,17 @@
+---
+/** One category: every page in it. The list makes itself from the pages. */
+import Wiki from '../../../layouts/Wiki.astro';
+import PageList from '../../../components/wiki/PageList.astro';
+import { catPath, docTitle, say, site, type Category } from '../../../lib/wiki';
+
+export const getStaticPaths = () => Object.entries(site.cats).map(([cat, c]) => ({ params: { cat }, props: { cat, c } }));
+const { cat, c } = Astro.props as { cat: string; c: Category };
+const name = `${say('category')}: ${c.title}`;
+---
+<Wiki title={docTitle(name)} description={c.desc} path={catPath(cat)} crumbs={[{ name: say('short'), path: '/wiki/' }, { name: say('categories'), path: '/wiki/category/' }, { name: c.title, path: catPath(cat) }]} here="category">
+  <article class="wiki-page wiki-category">
+    <h1>{name}</h1>
+    <div class="wiki-lead"><p>{say(c.pages.length === 1 ? 'page' : 'pages', { n: c.pages.length })}</p></div>
+    <PageList slugs={c.pages} />
+  </article>
+</Wiki>

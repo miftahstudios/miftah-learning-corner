@@ -1,0 +1,13 @@
+---
+/** The search box. It reads /wiki/search.json, which is made when the site is built, and works entirely in the browser. */
+import { url } from '../../lib/url';
+import { say } from '../../lib/wiki';
+interface Props { big?: boolean }
+const { big } = Astro.props;
+---
+<div class:list={['wiki-search', { big }]} data-index={url('/wiki/search.json')} data-base={url('/wiki/')} data-none={say('none')} data-broken={say('broken')} data-found={say('found')} data-late={say('late')}>
+  <label for="wiki-q">{say('find')}</label>
+  <input id="wiki-q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder={say('ask')} role="combobox" aria-expanded="false" aria-controls="wiki-found" aria-autocomplete="list" />
+  <div class="wiki-found" hidden><ul id="wiki-found" role="listbox" aria-label={say('find')}></ul><p class="wiki-none" hidden></p></div>
+  <p class="wiki-said" role="status"></p>
+</div>

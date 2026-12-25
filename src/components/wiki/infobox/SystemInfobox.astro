@@ -1,0 +1,10 @@
+---
+/** The infobox of one of the systems of the game. */
+import Infobox from '../Infobox.astro';
+import { site, type WikiPage } from '../../../lib/wiki';
+interface Props { page: WikiPage }
+/** Its lines, in the order they stand. A line is left out where the game has nothing to put in it. */
+const order = ['region', 'key', 'skill', 'where', 'stages', 'works', 'total', 'quests', 'parts', 'men', 'women', 'shops', 'slots', 'most', 'bed', 'tea', 'pace', 'lasts', 'posts', 'people', 'kinds', 'renown', 'regions', 'projects', 'commissions', 'cloaks', 'capes', 'level', 'opens', 'marks', 'hour', 'start', 'week', 'milestone', 'chambers'];
+const fields = Object.fromEntries(order.map((k) => [k, site.labels.system[k]]));
+---
+<Infobox page={Astro.props.page} kind="system" fields={fields} />

@@ -1,0 +1,36 @@
+---
+/** The front page of the wiki: what it is, the search, the way in for a new player, and a door to every part. */
+import Wiki from '../../layouts/Wiki.astro';
+import Search from '../../components/wiki/Search.astro';
+import { docTitle, html, picture, say, site } from '../../lib/wiki';
+const { home } = site;
+const href = (s: string) => /href="([^"]+)"/.exec(html(s))![1];
+---
+<Wiki title={say('wiki')} description={home.desc} path="/wiki/" crumbs={[{ name: say('short'), path: '/wiki/' }]} here="" front>
+  <article class="wiki-front">
+    <header class="wiki-hero">
+      <div>
+        <h1>{say('wiki')}</h1>
+        <p class="lede">{say('line')}</p>
+        {home.welcome.filter((b) => b.t === 'p').map((b) => <p set:html={html(b.text!)} />)}
+        <Search big />
+        <ul class="wiki-tally" aria-label={say('tally')}>{home.counts.map(([l, n]) => <li><strong>{n}</strong> <span set:html={html(l)} /></li>)}</ul>
+      </div>
+      <figure class="wiki-frame"><img src={picture('views/town.webp')} alt={site.titles[Object.keys(site.titles).find((s) => s === 'the-town')!]} width="960" height="540" decoding="async" /></figure>
+    </header>
+    <section class="wiki-path" aria-labelledby="path">
+      <h2 id="path">{say('path')}</h2>
+      <ol>{home.path.map((s) => <li set:html={html(s)} />)}</ol>
+    </section>
+    <section aria-labelledby="browse">
+      <h2 id="browse">{say('browse')}</h2>
+      <ul class="wiki-tiles">
+        {home.tiles.map((t) => <li><a href={href(t.link)}><img src={picture(t.img)} alt="" width="72" height="72" loading="lazy" decoding="async" class:list={{ icon: t.img.startsWith('icons/') }} /><span><strong>{t.title}</strong><span>{t.text}</span></span></a></li>)}
+      </ul>
+    </section>
+    <section aria-labelledby="more">
+      <h2 id="more">{say('more')}</h2>
+      <ul class="wiki-more">{home.more.map((s) => <li set:html={html(s)} />)}</ul>
+    </section>
+  </article>
+</Wiki>

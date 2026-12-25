@@ -1,0 +1,10 @@
+---
+/** The infobox of a work station. */
+import Infobox from '../Infobox.astro';
+import { site, type WikiPage } from '../../../lib/wiki';
+interface Props { page: WikiPage }
+/** Its lines, in the order they stand. A line is left out where the game has nothing to put in it. */
+const order = ['where', 'skills', 'stage'];
+const fields = Object.fromEntries(order.map((k) => [k, site.labels.station[k]]));
+---
+<Infobox page={Astro.props.page} kind="station" fields={fields} />

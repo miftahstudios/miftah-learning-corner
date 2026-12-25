@@ -1,0 +1,10 @@
+---
+/** The infobox of a quest or a miniquest. */
+import Infobox from '../Infobox.astro';
+import { site, type WikiPage } from '../../../lib/wiki';
+interface Props { page: WikiPage }
+/** Its lines, in the order they stand. A line is left out where the game has nothing to put in it. */
+const order = ['act', 'giver', 'place', 'skills', 'after', 'road', 'regard', 'qp', 'coins', 'xp', 'prev', 'next'];
+const fields = Object.fromEntries(order.map((k) => [k, site.labels.quest[k]]));
+---
+<Infobox page={Astro.props.page} kind="quest" fields={fields} />

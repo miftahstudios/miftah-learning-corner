@@ -1,0 +1,33 @@
+---
+/**
+ * One table. On a wide screen it is a table; on a phone a table of four columns or more turns each row into a card,
+ * with the name of the column in front of every value. A table that can be sorted has a button in each heading.
+ */
+import { html, picture, plain, rowIcon, say, type Block } from '../../lib/wiki';
+interface Props { table: Block; compact?: boolean }
+const { table: t, compact } = Astro.props;
+const cols = t.cols!, rows = t.rows!, wide = cols.length > 3;
+const numeric = cols.map((_, c) => c > 0 && rows.some((r) => r[c] !== '–') && rows.every((r) => /^(–|[\d.,]+(%|×| XP| coins)?)$/.test(r[c])));
+---
+<div class="wiki-table-wrap">
+  <table class:list={['wiki-table', { 'is-wide': wide, 'is-levels': compact, 'is-figures': wide && numeric.slice(1).every(Boolean) }]} data-sort={t.sort ? say('sort') : undefined}>
+    {t.cap && <caption set:html={html(t.cap)} />}
+    <thead>
+      <tr>{cols.map((c, n) => <th scope="col" class:list={[{ num: numeric[n] }]}>{t.sort ? <button type="button" data-col={n}>{c}</button> : c}</th>)}</tr>
+    </thead>
+    <tbody>
+      {rows.map((r, n) => {
+        const icon = t.icons?.[n] ?? rowIcon(r[0]);
+        return (
+          <tr>
+            {r.map((c, i) => (
+              <td data-label={plain(cols[i])} class:list={[{ num: numeric[i], none: c === '–' }]}>
+                {i === 0 && icon ? <span class="wiki-thing"><img src={picture(icon)} alt="" width="28" height="28" loading="lazy" decoding="async" /><span set:html={html(c)} /></span> : <span set:html={html(c)} />}
+              </td>
+            ))}
+          </tr>
+        );
+      })}
+    </tbody>
+  </table>
+</div>

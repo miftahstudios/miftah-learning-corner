@@ -1,0 +1,40 @@
+---
+/** Every page of the wiki that is about something: a skill, a quest, a place, a person, a thing or a list of them. */
+import Wiki from '../../layouts/Wiki.astro';
+import Blocks from '../../components/wiki/Blocks.astro';
+import Fold from '../../components/wiki/Fold.astro';
+import Navbox from '../../components/wiki/Navbox.astro';
+import PageInfobox from '../../components/wiki/PageInfobox.astro';
+import CategoryLine from '../../components/wiki/CategoryLine.astro';
+import { crumbs, docTitle, pages, say, type WikiPage } from '../../lib/wiki';
+
+export const getStaticPaths = () => pages.map((page) => ({ params: { slug: page.slug }, props: { page } }));
+const { page } = Astro.props as { page: WikiPage };
+---
+<Wiki title={docTitle(page.title)} description={page.desc} path={`/wiki/${page.slug}/`} crumbs={crumbs(page)} here={page.slug}>
+  <article class={`wiki-page wiki-${page.type}`}>
+    <h1>{page.title}</h1>
+    {page.spoiler && <p class="wiki-warn">{say('warn')}</p>}
+    <PageInfobox page={page} />
+    <div class="wiki-lead"><Blocks blocks={page.lead} /></div>
+    {page.sections.length > 3 && (
+      <nav class="wiki-toc" aria-label={say('contents')}>
+        <details open data-wide>
+          <summary>{say('contents')}</summary>
+          <ol>{page.sections.map((s) => <li><a href={`#${s.id}`}>{s.h}</a></li>)}</ol>
+        </details>
+      </nav>
+    )}
+    {page.sections.map((s) => (
+      <section aria-labelledby={s.id}>
+        <h2 id={s.id}>{s.h}</h2>
+        {s.spoiler ? <Fold title={say('fold', { name: s.h })}><Blocks blocks={s.blocks.map((b) => ({ ...b, spoiler: false }))} /></Fold> : <Blocks blocks={s.blocks} compact={page.type === 'skill' && s.id === 'unlocks'} />}
+      </section>
+    ))}
+  </article>
+  <footer class="wiki-foot">
+    {page.nav.map((id) => <Navbox id={id} here={page.slug} />)}
+    <CategoryLine cats={page.cats} />
+    <p class="wiki-source">{say('source')}</p>
+  </footer>
+</Wiki>

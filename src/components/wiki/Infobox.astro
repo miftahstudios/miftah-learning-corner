@@ -1,0 +1,16 @@
+---
+/** The frame every infobox shares: the name, the picture and one line for each fact the page has. What the lines are is decided by the kind of page. */
+import { html, picture, type WikiPage } from '../../lib/wiki';
+interface Props { page: WikiPage; fields: Record<string, string>; kind: string }
+const { page, fields, kind } = Astro.props;
+const lines = Object.entries(fields).filter(([k]) => page.facts[k]);
+const img = page.img;
+---
+{(lines.length > 0 || img) && (
+  <aside class:list={['infobox', `infobox-${kind}`]} aria-label={page.title}>
+    <p class="infobox-name">{page.title}</p>
+    {img && <div class:list={['infobox-pic', { small: img.w < 200 }]}><img src={picture(img.src)} alt={img.alt} width={img.w} height={img.h} decoding="async" /></div>}
+    <slot />
+    {lines.length > 0 && <dl>{lines.map(([k, label]) => <div class={`fact-${k}`}><dt>{label}</dt><dd set:html={html(page.facts[k])} /></div>)}</dl>}
+  </aside>
+)}

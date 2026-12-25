@@ -1,0 +1,10 @@
+---
+/** The infobox of a clothing set. */
+import Infobox from '../Infobox.astro';
+import { site, type WikiPage } from '../../../lib/wiki';
+interface Props { page: WikiPage }
+/** Its lines, in the order they stand. A line is left out where the game has nothing to put in it. */
+const order = ['kind', 'skill', 'trade', 'pieces', 'price', 'at'];
+const fields = Object.fromEntries(order.map((k) => [k, site.labels.set[k]]));
+---
+<Infobox page={Astro.props.page} kind="set" fields={fields} />
