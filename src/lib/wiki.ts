@@ -20,6 +20,10 @@ export interface WikiPage {
 export interface NavBox { title: string; rows: { h: string; links: string[]; spoiler?: boolean }[] }
 export interface Category { title: string; pages: string[]; desc: string }
 interface Site {
+  /** Where the game itself is played. */
+  game: string;
+  /** The page a new player reads first. */
+  start: string;
   home: { welcome: Block[]; path: string[]; tiles: { title: string; link: string; text: string; img: string }[]; counts: [string, string][]; more: string[]; desc: string; links: Record<string, string> };
   nav: Record<string, NavBox>; cats: Record<string, Category>; titles: Record<string, string>; late: string[];
   labels: Record<string, Record<string, string>>; types: Record<string, string>; words: Record<string, string>;

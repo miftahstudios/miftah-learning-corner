@@ -1,0 +1,7 @@
+---
+/** The way from the wiki to the game itself: a button on the front page and on Getting Started, a line in the menu. */
+import { say, site } from '../../lib/wiki';
+interface Props { button?: boolean }
+const { button } = Astro.props;
+---
+<a class:list={[{ 'btn btn-gold wiki-play': button }]} href={site.game} target="_blank" rel="noopener" aria-label={say('playnew')}>{say('play')}</a>

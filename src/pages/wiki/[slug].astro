@@ -5,8 +5,9 @@ import Blocks from '../../components/wiki/Blocks.astro';
 import Fold from '../../components/wiki/Fold.astro';
 import Navbox from '../../components/wiki/Navbox.astro';
 import PageInfobox from '../../components/wiki/PageInfobox.astro';
+import Play from '../../components/wiki/Play.astro';
 import CategoryLine from '../../components/wiki/CategoryLine.astro';
-import { crumbs, docTitle, pages, say, type WikiPage } from '../../lib/wiki';
+import { crumbs, docTitle, pages, say, site, type WikiPage } from '../../lib/wiki';
 
 export const getStaticPaths = () => pages.map((page) => ({ params: { slug: page.slug }, props: { page } }));
 const { page } = Astro.props as { page: WikiPage };
@@ -16,7 +17,7 @@ const { page } = Astro.props as { page: WikiPage };
     <h1>{page.title}</h1>
     {page.spoiler && <p class="wiki-warn">{say('warn')}</p>}
     <PageInfobox page={page} />
-    <div class="wiki-lead"><Blocks blocks={page.lead} /></div>
+    <div class="wiki-lead"><Blocks blocks={page.lead} />{page.slug === site.start && <Play button />}</div>
     {page.sections.length > 3 && (
       <nav class="wiki-toc" aria-label={say('contents')}>
         <details open data-wide>

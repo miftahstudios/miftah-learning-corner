@@ -144,6 +144,7 @@
 .wiki-hero h1 { font-size: clamp(2.1rem, 5vw, 3.2rem); text-wrap: balance; }
 .wiki-hero .lede { margin: 12px 0 22px; }
 .wiki-tally { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 20px; color: var(--muted); }
+.wiki-play { margin-top: 20px; }
 .wiki-tally strong { color: var(--cream); font-variant-numeric: tabular-nums; }
 .wiki-front section { margin-top: 40px; }
 .wiki-front h2 { margin-bottom: 14px; }

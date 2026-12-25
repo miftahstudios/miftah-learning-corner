@@ -2,6 +2,7 @@
 /** The front page of the wiki: what it is, the search, the way in for a new player, and a door to every part. */
 import Wiki from '../../layouts/Wiki.astro';
 import Search from '../../components/wiki/Search.astro';
+import Play from '../../components/wiki/Play.astro';
 import { docTitle, html, picture, say, site } from '../../lib/wiki';
 const { home } = site;
 const href = (s: string) => /href="([^"]+)"/.exec(html(s))![1];
@@ -15,6 +16,7 @@ const href = (s: string) => /href="([^"]+)"/.exec(html(s))![1];
         {home.welcome.filter((b) => b.t === 'p').map((b) => <p set:html={html(b.text!)} />)}
         <Search big />
         <ul class="wiki-tally" aria-label={say('tally')}>{home.counts.map(([l, n]) => <li><strong>{n}</strong> <span set:html={html(l)} /></li>)}</ul>
+        <Play button />
       </div>
       <figure class="wiki-frame"><img src={picture('views/town.webp')} alt={site.titles[Object.keys(site.titles).find((s) => s === 'the-town')!]} width="960" height="540" decoding="async" /></figure>
     </header>

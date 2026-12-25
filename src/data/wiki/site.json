@@ -1,4 +1,6 @@
 {
+ "game": "https://miftahstudios.github.io/keystone-valley/",
+ "start": "getting-started",
  "home": {
   "welcome": [
    {
@@ -2862,6 +2864,8 @@
   "category": "Category"
  },
  "words": {
+  "play": "Play the game",
+  "playnew": "Play the game (opens in a new tab)",
   "wiki": "Keystone Valley Wiki",
   "short": "Wiki",
   "line": "Everything in the valley, taken from the game itself.",
