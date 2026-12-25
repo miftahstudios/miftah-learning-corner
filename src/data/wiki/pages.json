@@ -295,7 +295,7 @@
     "blocks": [
      {
       "t": "p",
-      "text": "Saw and join at the workbench [[the-town|in Town]]."
+      "text": "Saw and join at the workbench in [[the-town|Town]]."
      },
      {
       "t": "table",
@@ -2370,7 +2370,7 @@
     "blocks": [
      {
       "t": "p",
-      "text": "Cook at the oven [[the-town|in Town]]."
+      "text": "Cook at the oven in [[the-town|Town]]."
      },
      {
       "t": "table",
@@ -4025,7 +4025,7 @@
     "blocks": [
      {
       "t": "p",
-      "text": "Weave at the loom [[the-town|in Town]]."
+      "text": "Weave at the loom in [[the-town|Town]]."
      },
      {
       "t": "table",
@@ -6665,7 +6665,7 @@
      {
       "t": "ol",
       "items": [
-       "Get your tools from [[bilal|Bilal]] the smith, at the workbench [[the-town|in Town]]. Follow the road east to Town and talk to [[bilal|Bilal]]. You are given 1 [[starter-hatchet|starter hatchet]], 1 [[starter-pickaxe|starter pickaxe]].",
+       "Get your tools from [[bilal|Bilal]] the smith, at the workbench in [[the-town|Town]]. Follow the road east to Town and talk to [[bilal|Bilal]]. You are given 1 [[starter-hatchet|starter hatchet]], 1 [[starter-pickaxe|starter pickaxe]].",
        "Chop a [[tree|tree]] and mine a rock: 1 log and 1 stone. Return to [[imam-yusuf|Imam Yusuf]], by [[the-masjid|the masjid]]. Trees stand round the courtyard; the rocks are by [[the-old-cistern|the old cistern]], south-west."
       ]
      }
@@ -6728,7 +6728,7 @@
   "facts": {
    "act": "1: Home Again",
    "giver": "[[bilal|Bilal]]",
-   "place": "At his workbench [[the-town|in Town]]",
+   "place": "At his workbench in [[the-town|Town]]",
    "after": "[[new-keys|New Keys]]",
    "qp": "1",
    "coins": "150 coins",
@@ -6760,9 +6760,9 @@
      {
       "t": "ol",
       "items": [
-       "Gather 5 [[planks|planks]] and 3 stone for [[bilal|Bilal]]. Take the [[planks|planks]] and stone to [[bilal|Bilal]], at his workbench [[the-town|in Town]]. Saw [[logs|logs]] into [[planks|planks]] at the workbench. Stone is by [[the-old-cistern|the old cistern]].",
+       "Gather 5 [[planks|planks]] and 3 stone for [[bilal|Bilal]]. Take the [[planks|planks]] and stone to [[bilal|Bilal]], at his workbench in [[the-town|Town]]. Saw [[logs|logs]] into [[planks|planks]] at the workbench. Stone is by [[the-old-cistern|the old cistern]].",
        "Set the rails of the courtyard fence, by [[the-masjid|the masjid]]. Click the fence and work.",
-       "Tell [[bilal|Bilal]] the fence is mended. He is at his workbench [[the-town|in Town]]."
+       "Tell [[bilal|Bilal]] the fence is mended. He is at his workbench in [[the-town|Town]]."
       ]
      }
     ],
@@ -6924,7 +6924,7 @@
   "facts": {
    "act": "1: Home Again",
    "giver": "[[hassan|Hassan]]",
-   "place": "By the market [[the-town|in Town]]",
+   "place": "By the market in [[the-town|Town]]",
    "after": "[[first-catch|First Catch]]",
    "qp": "1",
    "coins": "120 coins",
@@ -6957,8 +6957,8 @@
       "t": "ol",
       "items": [
        "Catch 3 trout at the pond by [[the-masjid|the masjid]]. Click a [[fishing-spot|fishing spot]] by the dock.",
-       "Cook 3 trout at [[khadijah|Khadijah]]'s [[bakery-oven|bakery oven]] [[the-town|in Town]]. Click the oven with the trout in your pack.",
-       "Ask [[khadijah|Khadijah]] for [[bread|bread]] for the meal. She is beside the [[bakery-oven|bakery oven]] [[the-town|in Town]]. You are given 2 [[bread|bread]].",
+       "Cook 3 trout at [[khadijah|Khadijah]]'s [[bakery-oven|bakery oven]] in [[the-town|Town]]. Click the oven with the trout in your pack.",
+       "Ask [[khadijah|Khadijah]] for [[bread|bread]] for the meal. She is beside the [[bakery-oven|bakery oven]] in [[the-town|Town]]. You are given 2 [[bread|bread]].",
        "Bring [[hassan|Hassan]] 3 [[cooked-trout|cooked trout]] and 2 [[bread|bread]]. Bring the trout and the [[bread|bread]] to [[hassan|Hassan]], by the market. [[khadijah|Khadijah]] has more [[bread|bread]] if yours is gone."
       ]
      }
@@ -7125,7 +7125,7 @@
   "facts": {
    "act": "1: Home Again",
    "giver": "[[umm-layla|Umm Layla]]",
-   "place": "By her house, [[the-town|in Town]]",
+   "place": "By her house, in [[the-town|Town]]",
    "skills": "[[cooking|Cooking]] 10",
    "after": "[[settling-in|Settling In]]",
    "qp": "1",
@@ -7357,7 +7357,7 @@
      {
       "t": "ol",
       "items": [
-       "Hear [[umm-layla|Umm Layla]]'s side. She is by her house [[the-town|in Town]], west of the market.",
+       "Hear [[umm-layla|Umm Layla]]'s side. She is by her house in [[the-town|Town]], west of the market.",
        "Rebuild the shared fence in the fields. It takes 3 [[planks|planks]] and 2 stone. The fence stands beside [[abu-omar|Abu Omar]]'s garden.",
        "Return to [[abu-omar|Abu Omar]] in the fields."
       ]
@@ -7786,7 +7786,7 @@
       "items": [
        "Sell 60 goods at [[the-port|the Port]] market, to [[fadi|Fadi]].",
        "Ask [[karim|Karim]] about the weights, by [[guild-hall|the guild hall]].",
-       "Ask [[omar|Omar]] to try the weights on his own scale, [[the-town|in Town]].",
+       "Ask [[omar|Omar]] to try the weights on his own scale, in [[the-town|Town]].",
        "Tell [[fadi|Fadi]] what the scale said."
       ]
      }
@@ -7990,7 +7990,7 @@
      {
       "t": "ol",
       "items": [
-       "Weave 3 [[sailcloth|sailcloth]] at the [[sail-loft|sail loft]] by [[the-port|the Port]]. Each takes 2 [[cloth|cloth]]. The loom [[the-town|in Town]] makes cloth from [[flax|flax]].",
+       "Weave 3 [[sailcloth|sailcloth]] at the [[sail-loft|sail loft]] by [[the-port|the Port]]. Each takes 2 [[cloth|cloth]]. The loom in [[the-town|Town]] makes cloth from [[flax|flax]].",
        "Catch 5 mackerel at the deep-water spots off the docks.",
        "Bring [[nura|Nura]] 3 [[sailcloth|sailcloth]] and 5 [[raw-mackerel|raw mackerel]]."
       ]
@@ -8175,7 +8175,7 @@
       "t": "ol",
       "items": [
        "Clear the rockfall across the north road, past the market. The rock itself asks [[mining|Mining]] 20 and [[smithing|Smithing]] 12.",
-       "Return to [[hamza|Hamza]] [[the-town|in Town]]."
+       "Return to [[hamza|Hamza]] in [[the-town|Town]]."
       ]
      }
     ],
@@ -8275,7 +8275,7 @@
       "t": "ol",
       "items": [
        "Speak with [[master-uthman|Master Uthman]] at the forge town in the [[the-mountain-pass|Mountain Pass]].",
-       "Mine 5 [[iron-ore|iron ore]] from the dark rocks of [[the-mountain-pass|the Pass]]. Iron asks for a [[copper-pickaxe|copper pickaxe]] or better: 2 copper bars at the anvil [[the-town|in Town]].",
+       "Mine 5 [[iron-ore|iron ore]] from the dark rocks of [[the-mountain-pass|the Pass]]. Iron asks for a [[copper-pickaxe|copper pickaxe]] or better: 2 copper bars at the anvil in [[the-town|Town]].",
        "Smelt 3 iron bars at the [[great-furnace|great furnace]]. Each takes 2 [[iron-ore|iron ore]].",
        "Bring [[master-uthman|Master Uthman]] 3 iron bars."
       ]
@@ -8484,11 +8484,11 @@
      {
       "t": "ol",
       "items": [
-       "Throw 40 crucibles at the wheel [[the-town|in Town]]. For each: 1 [[clay|clay]].",
+       "Throw 40 crucibles at the wheel in [[the-town|Town]]. For each: 1 [[clay|clay]].",
        "Smelt 16 steel bars at the [[great-furnace|great furnace]]. For each: 2 [[iron-bar|iron bar]].",
        "Square 40 blocks at the stonecutter's. For each: 2 [[stone|stone]].",
        "Bring [[master-uthman|Master Uthman]] 40 crucibles, 16 steel bars and 40 [[cut-stone|cut stone]].",
-       "Take word of the forge town to [[hamza|Hamza]], [[the-town|in Town]]."
+       "Take word of the forge town to [[hamza|Hamza]], in [[the-town|Town]]."
       ]
      }
     ],
@@ -9562,7 +9562,7 @@
      {
       "t": "ol",
       "items": [
-       "Copy 12 ledgers at the copying desk [[the-town|in Town]]. For each: 1 [[bound-book|bound book]].",
+       "Copy 12 ledgers at the copying desk in [[the-town|Town]]. For each: 1 [[bound-book|bound book]].",
        "Ask [[aisha|Aisha]] to check the copies, by [[library|the library]].",
        "Bring [[marwan|Marwan]] the 12 ledgers.",
        "Leave the last three households what they ask for. The doors stand along the lanes of the town in the east. The work takes 40 [[herb-tea|herb tea]], 32 [[iron-fittings|iron fittings]], 30 [[nails|nails]], 30 [[cooked-mackerel|cooked mackerel]], 20 [[bread|bread]]. Step of a healer's house: 40 [[herb-tea|herb tea]]. Step of a smith's house: 32 [[iron-fittings|iron fittings]], 30 [[nails|nails]]. Step of a wide house: 30 [[cooked-mackerel|cooked mackerel]], 20 [[bread|bread]].",
@@ -9812,7 +9812,7 @@
   "facts": {
    "act": "Miniquest",
    "giver": "[[umm-layla|Umm Layla]]",
-   "place": "By her house, [[the-town|in Town]]",
+   "place": "By her house, in [[the-town|Town]]",
    "after": "[[the-garden-argument|The Garden Argument]]",
    "coins": "120 coins",
    "xp": "150 [[weaving|Weaving]] XP",
@@ -9894,7 +9894,7 @@
   "facts": {
    "act": "Miniquest",
    "giver": "[[aisha|Aisha]]",
-   "place": "By [[library|the library]], [[the-town|in Town]]",
+   "place": "By [[library|the library]], in [[the-town|Town]]",
    "after": "[[the-guilds-price|The Guild's Price]]",
    "road": "The Port road",
    "coins": "180 coins",
@@ -9980,7 +9980,7 @@
   "facts": {
    "act": "Miniquest",
    "giver": "[[hamza|Hamza]]",
-   "place": "At the road works, [[the-town|in Town]]",
+   "place": "At the road works, in [[the-town|Town]]",
    "after": "[[the-forge-town|The Forge Town]]",
    "road": "The Mountain Pass road",
    "coins": "240 coins",
@@ -10066,7 +10066,7 @@
   "facts": {
    "act": "Miniquest",
    "giver": "[[sakina|Sakina]]",
-   "place": "By the wheel, [[the-town|in Town]]",
+   "place": "By the wheel, in [[the-town|Town]]",
    "regard": "75",
    "coins": "500 coins",
    "xp": "1,500 [[crafting|Crafting]] XP",
@@ -10152,7 +10152,7 @@
   "facts": {
    "act": "Miniquest",
    "giver": "[[umm-layla|Umm Layla]]",
-   "place": "By her house, [[the-town|in Town]]",
+   "place": "By her house, in [[the-town|Town]]",
    "regard": "75",
    "coins": "550 coins",
    "xp": "1,700 [[weaving|Weaving]] XP",
@@ -10413,7 +10413,7 @@
   "facts": {
    "act": "Miniquest",
    "giver": "[[aisha|Aisha]]",
-   "place": "By [[library|the library]], [[the-town|in Town]]",
+   "place": "By [[library|the library]], in [[the-town|Town]]",
    "road": "The Port road",
    "regard": "75",
    "coins": "600 coins",
@@ -10592,7 +10592,7 @@
   "facts": {
    "act": "Miniquest",
    "giver": "[[bilal|Bilal]]",
-   "place": "At the workshop, [[the-town|in Town]]",
+   "place": "At the workshop, in [[the-town|Town]]",
    "regard": "75",
    "coins": "550 coins",
    "xp": "1,700 [[carpentry|Carpentry]] XP",
@@ -10678,7 +10678,7 @@
   "facts": {
    "act": "Miniquest",
    "giver": "[[omar|Omar]]",
-   "place": "At his shop, [[the-town|in Town]]",
+   "place": "At his shop, in [[the-town|Town]]",
    "regard": "75",
    "coins": "500 coins",
    "xp": "1,700 [[trading|Trading]] XP",
@@ -10764,7 +10764,7 @@
   "facts": {
    "act": "Miniquest",
    "giver": "[[hamza|Hamza]]",
-   "place": "By the forge, [[the-town|in Town]]",
+   "place": "By the forge, in [[the-town|Town]]",
    "road": "The Mountain Pass road",
    "regard": "75",
    "coins": "650 coins",
@@ -11414,7 +11414,7 @@
       "items": [
        "Find the brass weight that went into the harbour.",
        "Sell fifteen goods at [[the-port|the Port]] market, with every one of them weighed true.",
-       "Ask [[omar|Omar]] to weigh it on his own scale, [[the-town|in Town]].",
+       "Ask [[omar|Omar]] to weigh it on his own scale, in [[the-town|Town]].",
        "Smelt 190 copper bars, for a set of true weights. For each: 1 [[copper-ore|copper ore]].",
        "Sell 245 goods at [[the-port|the Port]] market, against the true weights.",
        "Forge 55 [[iron-fittings|iron fittings]], for scales to hang them from. For each: 1 [[iron-bar|iron bar]].",
@@ -13578,7 +13578,7 @@
      {
       "t": "ul",
       "items": [
-       "[[the-tailor|The tailor]] [[the-town|in Town]] sells it to a traveller whose trade is Craftsman.",
+       "[[the-tailor|The tailor]] in [[the-town|Town]] sells it to a traveller whose trade is Craftsman.",
        "The clothes your traveller sets out in are chosen with the trade."
       ]
      }
@@ -13696,7 +13696,7 @@
      {
       "t": "ul",
       "items": [
-       "[[the-tailor|The tailor]] [[the-town|in Town]] sells it to a traveller whose trade is Provider.",
+       "[[the-tailor|The tailor]] in [[the-town|Town]] sells it to a traveller whose trade is Provider.",
        "The clothes your traveller sets out in are chosen with the trade."
       ]
      }
@@ -13814,7 +13814,7 @@
      {
       "t": "ul",
       "items": [
-       "[[the-tailor|The tailor]] [[the-town|in Town]] sells it to a traveller whose trade is Ranger.",
+       "[[the-tailor|The tailor]] in [[the-town|Town]] sells it to a traveller whose trade is Ranger.",
        "The clothes your traveller sets out in are chosen with the trade."
       ]
      }
@@ -13932,7 +13932,7 @@
      {
       "t": "ul",
       "items": [
-       "[[the-tailor|The tailor]] [[the-town|in Town]] sells it to a traveller whose trade is Merchant.",
+       "[[the-tailor|The tailor]] in [[the-town|Town]] sells it to a traveller whose trade is Merchant.",
        "The clothes your traveller sets out in are chosen with the trade."
       ]
      }
@@ -14050,7 +14050,7 @@
      {
       "t": "ul",
       "items": [
-       "[[the-tailor|The tailor]] [[the-town|in Town]] sells it to a traveller whose trade is Student.",
+       "[[the-tailor|The tailor]] in [[the-town|Town]] sells it to a traveller whose trade is Student.",
        "The clothes your traveller sets out in are chosen with the trade."
       ]
      }
@@ -14168,7 +14168,7 @@
      {
       "t": "ul",
       "items": [
-       "[[the-tailor|The tailor]] [[the-town|in Town]] sells it to a traveller whose trade is Sailor.",
+       "[[the-tailor|The tailor]] in [[the-town|Town]] sells it to a traveller whose trade is Sailor.",
        "The clothes your traveller sets out in are chosen with the trade."
       ]
      }
@@ -43705,7 +43705,7 @@
         "[[karim|Karim]] made his peace, and Port open",
         "10:00–15:00",
         "His stall",
-        "One day a week with his nephew [[omar|Omar]] [[the-town|in Town]]"
+        "One day a week with his nephew [[omar|Omar]] in [[the-town|Town]]"
        ]
       ],
       "sort": false
@@ -45679,7 +45679,7 @@
   "lead": [
    {
     "t": "p",
-    "text": "Your house stands [[the-town|in Town]]. You get its key in [[new-keys|New Keys]], and everything in it is yours to choose."
+    "text": "Your house stands in [[the-town|Town]]. You get its key in [[new-keys|New Keys]], and everything in it is yours to choose."
    }
   ],
   "facts": {
@@ -47586,7 +47586,7 @@
        "Riddle. I was built round, to hold the rain, / And held it once, and may again. / The pond is near, [[the-masjid|the masjid]] nearer; / Stand at my rim: the way is clearer. Between two stones of [[the-old-cistern|the old cistern]]'s rim is a folded [[cloth|cloth]] map.",
        "Map. A field, a road, and a cross where somebody stands who never sits down. Under the scarecrow's post is a bronze seed measure with a farmer's mark on it.",
        "Bearing.",
-       "Errand. Show what you have found to [[aisha|Aisha]], by [[library|the library]], [[the-town|in Town]].",
+       "Errand. Show what you have found to [[aisha|Aisha]], by [[library|the library]], in [[the-town|Town]].",
        "Map. A sketch, and a cross on it.",
        "Bearing.",
        "Errand. The mark on the measure is [[abu-khalid|Abu Khalid]]'s. Take it back to him, in the fields. You put the seed measure in Abu Khalid's hand. He turns it over, finds the mark, and is quiet for a moment."

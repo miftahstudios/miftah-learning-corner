@@ -187,12 +187,11 @@
   .wiki-page > .infobox { order: 2; }
   .infobox-pic:not(.small) img { max-height: 240px; object-fit: cover; }
   .infobox-person .infobox-pic img, .infobox-quest .infobox-pic img { width: 168px; }
-  .infobox dl > div { grid-template-columns: 116px minmax(0, 1fr); }
+  .infobox dl > div { grid-template-columns: 116px minmax(0, 1fr); align-items: baseline; }
   .infobox dd a, .navbox a, .wiki-cats a, .wiki-toc a, .wiki-letters a, .wiki-late a { display: inline-block; padding-block: 6px; }
   .wiki-toc { display: block; margin-top: 18px; }
   .navbox-row { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .wiki-hero { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  .wiki-hero figure { order: -1; }
 
   /* three columns or fewer stay a table; the rest become one card for each row */
   .wiki-table:not(.is-wide) { width: 100%; min-width: 0; }
