@@ -88,7 +88,7 @@ Prophet Shith spent his life in the honorable city of Makkah performing Hajj and
 </div>
 
 <nav class="series-nav">
-<p><strong>Dear Youth series:</strong> Session 4 of 8 · Previous: <a href="/articles/dear-youth-session-3/">Session 3 — God Does Not Make a Mistake</a> · Next: Session 5</p>
+<p><strong>Dear Youth series:</strong> Session 4 of 8 · Previous: <a href="/articles/dear-youth-session-3/">Session 3 — God Does Not Make a Mistake</a> · Next: <a href="/articles/dear-youth-session-5/">Session 5 — Revelation Is Only for Prophets</a></p>
 </nav>
 
 *[Dear Youth](/articles/) is a series of lessons for young Muslims published by the Association of Islamic Charitable Projects (AICP). This is Session 4, adapted for the Miftah Read page.*
