@@ -28,7 +28,7 @@ export const KEY_TO_LIGHT = {
   released: '2026-12-18',
   presave: 'https://distrokid.com/hyperfollow/miftah/key-to-light-2',
   spotify: 'https://open.spotify.com/album/7pdU6tD3DhLD5oRuFWcuYx',
-  apple: '',
+  apple: 'https://music.apple.com/us/album/key-to-light/6850246250',
 };
 
 /** Verified press contact. */

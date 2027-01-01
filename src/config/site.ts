@@ -41,7 +41,7 @@ export const ALBUM_BANNER: {
   spotifyUrl: string;
   appleUrl: string;
 } = {
-  release: 'out',
+  release: 'off',
   albumTitle: 'Key To Light',
   artist: 'MIFTAH',
   releaseDate: '2026-12-18',
