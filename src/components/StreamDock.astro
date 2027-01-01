@@ -5,7 +5,8 @@
 // and the home page). Then one Twitch player is created and kept for the rest of the visit:
 //   - on a page with a stream slot it sits over the slot at full size;
 //   - on every other page it docks as a mini player (title, play/pause, close).
-// Close (X) removes the player entirely; it comes back only when play is pressed again.
+// Close (X) removes the player entirely and latches it shut for the rest of the visit;
+// it comes back only when the visitor presses play in a stream slot again.
 //
 // Why the player is mounted on <html>, outside <body>: the ClientRouter swaps <body> on
 // every navigation. `transition:persist` moves a persisted element into the new body,
@@ -55,7 +56,7 @@
       if (!player) return;
       player.isPaused() ? player.play() : player.pause();
     });
-    dock.querySelector('[data-sd-close]')!.addEventListener('click', close);
+    dock.querySelector('[data-sd-close]')!.addEventListener('click', () => close(true));
     // Bottom padding while the mini player is open, so it never covers content or the footer.
     // Lives on <html> too, so page swaps don't remove it.
     pad = document.createElement('style');
@@ -70,7 +71,17 @@
     b.setAttribute('aria-label', paused ? 'Play' : 'Pause');
   }
 
+  // Once the visitor closes the player it stays closed for the rest of the visit:
+  // nothing brings it back except a fresh press on a stream slot's play button.
+  // The latch lives in sessionStorage so it holds even if this script re-runs.
+  const CLOSED_KEY = 'miftah-stream-closed';
+  const userClosed = () => { try { return sessionStorage.getItem(CLOSED_KEY) === '1'; } catch { return false; } };
+  const setClosed = (v: boolean) => { try { v ? sessionStorage.setItem(CLOSED_KEY, '1') : sessionStorage.removeItem(CLOSED_KEY); } catch { /* private mode */ } };
+  let deliberateStart = false;
+
   async function start(slot: HTMLElement) {
+    if (userClosed() && !deliberateStart) return; // closed stays closed
+    if (deliberateStart) setClosed(false); // a fresh press on a play button reopens it
     // One player at a time: the stream replaces the music player (see MusicDock).
     document.dispatchEvent(new CustomEvent('miftah:stream-start'));
     if (player) return layout();
@@ -103,7 +114,8 @@
     if (btn) { btn.disabled = false; btn.textContent = 'Load the stream here'; }
   }
 
-  function close() {
+  function close(byVisitor = false) {
+    if (byVisitor) setClosed(true);
     try { player?.pause(); } catch { /* player already gone */ }
     player = null;
     if (dock) {
@@ -152,7 +164,7 @@
   document.addEventListener('click', (e) => {
     const btn = (e.target as HTMLElement).closest<HTMLElement>('[data-stream-play]');
     const slot = btn?.closest<HTMLElement>('[data-stream-slot]');
-    if (slot) start(slot);
+    if (slot) { deliberateStart = true; start(slot); deliberateStart = false; }
   });
   // Starting music closes the stream player (and vice versa, in start()).
   document.addEventListener('miftah:music-start', () => { if (player) close(); });
