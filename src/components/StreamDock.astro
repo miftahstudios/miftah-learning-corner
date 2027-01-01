@@ -162,7 +162,7 @@
 
 <style is:global>
   .stream-dock {
-    z-index: 40; /* above the header and phone tab bar: Twitch requires the player is never covered */
+    z-index: 4; /* below the sticky header (z-index 5): the player scrolls with the page and passes under the navigation instead of over it */
     background: var(--bg);
     border: 1px solid var(--gold);
     border-radius: 16px;
